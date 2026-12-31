@@ -112,6 +112,11 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
 .pbg{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px;}.pfill{height:100%;background:var(--teal);}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:200;max-width:92vw;text-align:center;}
 .err-box{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:9px;padding:9px 10px;font-size:12px;font-weight:700;margin-top:10px;}
+.ci-photo-box{border:2px dashed #94a3b8;border-radius:12px;padding:12px;background:#f8fafc;margin:10px 0;text-align:center;transition:border-color .15s,background .15s;}
+.ci-photo-box.ready{border-style:solid;border-color:var(--teal);background:#f0fdfa;}
+.ci-photo-box.err{border-color:var(--red);background:#fef2f2;}
+.ci-prev-img{width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;display:block;margin:0 auto 8px;}
+.ci-thumb{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;cursor:pointer;display:inline-block;vertical-align:middle;}
 .warn-box{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:8px 0;line-height:1.5;}
 @media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
 @media print{.hdr,.back,.nav-bar,.no-print{display:none!important;}.wrap{padding:0;max-width:100%;}}
@@ -224,19 +229,35 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     </div>
   </section>
 
-  <!-- 1.2 SELF GPS CHECK-IN -->
+  <!-- 1.2 SELF GPS & PHOTO CHECK-IN -->
   <section id="pane-in-gps" class="pane">
     <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card" style="text-align:center;">
-      <div style="font-size:11px;font-weight:800;color:#64748b;">1.2 SELF GPS CHECK-IN (250m)</div>
+      <div style="font-size:11px;font-weight:800;color:#64748b;">1.2 PHOTO &amp; GPS CHECK-IN (250m)</div>
       <div id="clock" style="font-size:32px;font-weight:800;margin:6px 0;color:var(--navy);">--:--:--</div>
       <div id="gpsPill" class="pill a" style="margin-bottom:10px;">Not checked in</div>
-      <div style="max-width:340px;margin:0 auto;">
-        <input id="gpsNote" class="inp" placeholder="Optional note" style="margin-bottom:8px;" />
-        <button type="button" class="btn teal w100" onclick="doCheckIn(this)">📍 Tap GPS Check-In</button>
+      <div style="max-width:360px;margin:0 auto;">
+        <div id="ciPhotoBox" class="ci-photo-box">
+          <input id="gpsSelfieInp" type="file" accept="image/*" capture="user" class="hidden" onchange="handleCheckInPhoto(this)" />
+          <input id="gpsSiteCamInp" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCheckInPhoto(this)" />
+          <div id="ciPhotoEmpty">
+            <div style="font-size:26px;margin-bottom:4px;">📸</div>
+            <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px;">Check-In Photo Required</div>
+            <div class="g2">
+              <button type="button" class="btn sm" onclick="document.getElementById('gpsSelfieInp').click()">🤳 Selfie</button>
+              <button type="button" class="btn sm ghost" onclick="document.getElementById('gpsSiteCamInp').click()">📷 Site Cam</button>
+            </div>
+          </div>
+          <div id="ciPhotoPreviewWrap" class="hidden">
+            <img id="ciPhotoPreviewImg" class="ci-prev-img" alt="Check-in photo" />
+            <button type="button" class="btn sm ghost" onclick="clearCheckInPhoto()">🔄 Retake Photo</button>
+          </div>
+        </div>
+        <input id="gpsNote" class="inp" placeholder="Optional note (e.g. Morning roll call)" style="margin-bottom:8px;" />
+        <button id="btnDoCheckIn" type="button" class="btn teal w100" onclick="doCheckIn(this)">📍 Check In with Photo</button>
       </div>
     </div>
-    <div class="card"><div class="chdr"><span>🕒 History</span></div><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>Time</th><th>Proj</th><th>Status</th></tr></thead><tbody id="gpsBody"></tbody></table></div></div>
+    <div class="card"><div class="chdr"><span>🕒 Check-In History</span></div><div class="tbl-w"><table class="xl"><thead><tr><th class="c">📷</th><th>Date</th><th>Time</th><th>Proj</th><th>Status</th></tr></thead><tbody id="gpsBody"></tbody></table></div></div>
   </section>
 
   <!-- 1.3 OPEN PAY & EARLY PAYROLL -->
@@ -297,7 +318,7 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     </div>
 
     <div id="clipList"></div>
-    <div class="card"><div class="chdr"><span>📍 Staff GPS Audit</span></div><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>Time</th><th>Staff</th><th>Proj</th><th>Status</th></tr></thead><tbody id="apGpsBody"></tbody></table></div></div>
+    <div class="card"><div class="chdr"><span>📍 Staff GPS &amp; Photo Audit</span></div><div class="tbl-w"><table class="xl"><thead><tr><th class="c">📷</th><th>Date</th><th>Time</th><th>Staff</th><th>Proj</th><th>Status</th></tr></thead><tbody id="apGpsBody"></tbody></table></div></div>
   </section>
 
   <!-- 2.2 REPORT OF THE MONEY -->
@@ -426,6 +447,15 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
   </div>
 </div>
 
+<!-- CHECK-IN PHOTO LIGHTBOX MODAL -->
+<div id="photoViewMod" class="overlay hidden" onclick="if(event.target===this)hide('photoViewMod')">
+  <div class="modal" style="max-width:460px;text-align:center;">
+    <div class="chdr"><span id="pvTitle">📷 Check-In Photo</span><button type="button" class="btn sm ghost" onclick="hide('photoViewMod')">✕</button></div>
+    <img id="pvImg" style="width:100%;max-height:66vh;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#0f172a;" alt="Check-in photo" />
+    <div id="pvMeta" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -437,7 +467,7 @@ const TG_INIT_DATA=(TG&&TG.initData)?String(TG.initData):'';
 const IS_GAS=(typeof google!=='undefined'&&google.script&&google.script.run);
 const API_URL=(window.ATTENDANCE_API_URL||'').trim();
 let TOKEN=localStorage.getItem('ATT_WEB_TOKEN')||'';
-let S=null, SPLIT_WID='', SP_STATE={mode:'full',am:'',pm:''}, PROOF_B64='', WORKER_B64='', SEL_PAY={}, CFM_CB=null;
+let S=null, SPLIT_WID='', SP_STATE={mode:'full',am:'',pm:''}, PROOF_B64='', WORKER_B64='', GPS_PHOTO_B64='', SEL_PAY={}, CFM_CB=null;
 
 const iso=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const $=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -650,7 +680,7 @@ function render(){
     <button type="button" class="mcard green" onclick="go('ap-money')"><div class="micon">💰</div><div><div class="mtitle">2.2 Money Report</div><div class="msub">Budget • Top-Ups • Audit Payouts • CSV</div></div></button>
   `:`
     <button type="button" class="mcard" onclick="go('in-att')"><div class="micon">📋</div><div><div class="mtitle">1.1 Roll Call</div><div class="msub">${totPres}/${totRos} workers • Work • OT • Borrow • ⇄ Split</div></div></button>
-    <button type="button" class="mcard teal" onclick="go('in-gps')"><div class="micon">📍</div><div><div class="mtitle">1.2 Check-In</div><div class="msub">${gpsOk?'Checked in today ✓':'Tap to verify GPS inside 250m'}</div></div></button>
+    <button type="button" class="mcard teal" onclick="go('in-gps')"><div class="micon">📍</div><div><div class="mtitle">1.2 Check-In</div><div class="msub">${gpsOk?'Checked in today ✓':'Take photo + GPS check-in (250m)'}</div></div></button>
     <button type="button" class="mcard amber" onclick="go('in-pay')"><div class="micon">💵</div><div><div class="mtitle">1.3 Open Pay</div><div class="msub">${$(need)} unpaid • Cash Handover • ⚡ Early • Slips</div></div></button>
     <button type="button" class="mcard green" onclick="go('in-cash')"><div class="micon">🏦</div><div><div class="mtitle">1.4 Petty Cash</div><div class="msub">${$(cash)} on hand • Req Top-Up</div></div></button>
   `;
@@ -802,17 +832,103 @@ async function saveNewW(btn){
   }finally{if(btn)btn.disabled=false;}
 }
 
-/* ---- 1.2 SELF GPS ---- */
+/* ---- 1.2 SELF PHOTO & GPS CHECK-IN ---- */
+function stampAndCompressCheckIn(file,cb){
+  if(!file){cb('');return;}
+  const r=new FileReader();
+  r.onload=ev=>{
+    const im=new Image();
+    im.onload=()=>{
+      const maxPx=720, sc=Math.min(1,maxPx/Math.max(im.width,im.height));
+      const w=Math.round(im.width*sc), h=Math.round(im.height*sc);
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d');
+      ctx.drawImage(im,0,0,w,h);
+      const proj=document.getElementById('hdrProj').value==='ALL'?(S&&S.projects&&S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
+      const who=(S&&S.user&&S.user.name)?S.user.name:'Staff';
+      const ts=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      const barH=Math.max(30,Math.round(h*0.075));
+      ctx.fillStyle='rgba(15,23,42,0.72)';
+      ctx.fillRect(0,h-barH,w,barH);
+      ctx.fillStyle='#ffffff';
+      ctx.font='700 '+Math.max(12,Math.round(barH*0.46))+'px sans-serif';
+      ctx.textBaseline='middle';
+      ctx.fillText(`${iso(0)} ${ts}  •  ${proj}  •  ${who}`,10,h-barH/2);
+      cb(c.toDataURL('image/jpeg',0.78));
+    };
+    im.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+function handleCheckInPhoto(inp){
+  const f=inp.files&&inp.files[0];
+  if(!f)return;
+  stampAndCompressCheckIn(f,b64=>{
+    GPS_PHOTO_B64=b64;
+    const box=document.getElementById('ciPhotoBox');
+    box.classList.remove('err');
+    box.classList.add('ready');
+    document.getElementById('ciPhotoPreviewImg').src=b64;
+    hide('ciPhotoEmpty');
+    show('ciPhotoPreviewWrap');
+  });
+}
+function clearCheckInPhoto(){
+  GPS_PHOTO_B64='';
+  document.getElementById('gpsSelfieInp').value='';
+  document.getElementById('gpsSiteCamInp').value='';
+  const box=document.getElementById('ciPhotoBox');
+  box.classList.remove('ready','err');
+  hide('ciPhotoPreviewWrap');
+  show('ciPhotoEmpty');
+}
+function viewCheckInPhoto(url,title,meta){
+  if(!url)return;
+  document.getElementById('pvTitle').textContent='📷 '+(title||'Check-In Photo');
+  document.getElementById('pvImg').src=url;
+  document.getElementById('pvMeta').textContent=meta||'';
+  show('photoViewMod');
+}
+function photoThumbHtml(g){
+  if(!g.photoUrl)return '<span style="color:#94a3b8;">—</span>';
+  const meta=`${g.date} ${g.time} • ${g.project} • ${g.gpsStatus}`;
+  return `<img class="ci-thumb" src="${esc(g.photoUrl)}" alt="Photo" onclick="viewCheckInPhoto('${esc(g.photoUrl)}','${esc(g.by||'Check-In')}','${esc(meta)}')" />`;
+}
 function renderGps(){
   const t=S.selfCheckins.find(g=>g.date===S.date&&(!S.user.name||String(g.by||'').toLowerCase()===S.user.name.toLowerCase()));
   const p=document.getElementById('gpsPill');p.className='pill '+(t?'g':'a');p.textContent=t?`${t.time} • ${t.gpsStatus}`:'Not checked in';
-  document.getElementById('gpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="c">-</td></tr>';
+  document.getElementById('gpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td class="c">${photoThumbHtml(g)}</td><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="5" class="c">-</td></tr>';
 }
 function doCheckIn(btn){
-  if(btn){btn.disabled=true;btn.textContent='Getting GPS...';}
+  if(!GPS_PHOTO_B64){
+    document.getElementById('ciPhotoBox').classList.add('err');
+    toast('📷 Please take a check-in photo first!');
+    return;
+  }
+  if(btn){btn.disabled=true;btn.textContent='📍 Getting GPS & Uploading...';}
   const send=async(lat,lng)=>{
-    try{const r=await rpc('POST',{api:'self_checkin',clientReqId:'G'+Date.now(),date:S.date,project:document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value,note:document.getElementById('gpsNote').value,lat,lng});if(r&&r.ok){S=r;render();toast(r.message);}}
-    finally{if(btn){btn.disabled=false;btn.textContent='📍 Tap GPS Check-In';}}
+    try{
+      const r=await rpc('POST',{
+        api:'self_checkin',
+        clientReqId:'G'+Date.now(),
+        date:S.date,
+        project:document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value,
+        note:document.getElementById('gpsNote').value,
+        photoBase64:GPS_PHOTO_B64,
+        lat,lng
+      });
+      if(r&&r.ok){
+        S=r;
+        clearCheckInPhoto();
+        document.getElementById('gpsNote').value='';
+        render();
+        toast(r.message||'Checked in with photo!');
+      }else{
+        toast((r&&r.message)||'Check-in failed');
+      }
+    }finally{
+      if(btn){btn.disabled=false;btn.textContent='📍 Check In with Photo';}
+    }
   };
   if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>send(p.coords.latitude,p.coords.longitude),()=>send(null,null),{enableHighAccuracy:true,timeout:7000});else send(null,null);
 }
@@ -971,7 +1087,7 @@ function renderApAtt(){
       }).join('')||'<tr><td colspan="8" class="c">-</td></tr>'}
     </tbody></table></div></div></div>`;
   }).join('');
-  document.getElementById('apGpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.by)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('');
+  document.getElementById('apGpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td class="c">${photoThumbHtml(g)}</td><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td><b>${esc(g.by)}</b>${g.note?`<div style="font-size:10px;color:#64748b;">${esc(g.note)}</div>`:''}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="c">-</td></tr>';
 }
 async function apOne(id,dec){const r=await rpc('POST',{api:'approve_attendance',clientReqId:'AP'+id+dec+Date.now(),date:S.date,logIds:[id],decision:dec});if(r&&r.ok){S=r;render();toast(r.message);}}
 async function apProj(code,dec){
@@ -1088,6 +1204,7 @@ function openDailyPdf(proj){
   document.getElementById('pdfModTitle').textContent=`DAR-${proj}-${S.date}.pdf`;
   document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">DAILY ATTENDANCE REPORT</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • របាយការណ៍វត្តមាន • ${S.date}</div></div><div class="a4-stamp ${allOk?'':'pend'}">${allOk?'CHECKED ✓<br>APPROVED':'PENDING<br>REVIEW'}</div></div>
     <h2>១. WORKER ATTENDANCE (${esc(proj)})</h2><table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Proj</th><th class="r">Cost</th></tr></thead><tbody>${tr||'<tr><td colspan="7" class="c">No records today</td></tr>'}</tbody><tfoot><tr><td colspan="2"><b>TOTAL</b></td><td class="c"><b>${tw.toFixed(1)}d</b></td><td class="c"><b>${to.toFixed(1)}h</b></td><td class="r"><b>${$(tb)}</b></td><td></td><td class="r"><b>${$(tc)}</b></td></tr></tfoot></table>
+    <h2>២. STAFF PHOTO &amp; GPS CHECK-IN</h2><table class="xl"><thead><tr><th class="c">Photo</th><th>Staff</th><th class="c">Time</th><th class="c">Geofence</th></tr></thead><tbody>${S.selfCheckins.filter(g=>g.date===S.date&&g.project===proj).map(g=>`<tr><td class="c">${g.photoUrl?`<img src="${esc(g.photoUrl)}" style="width:36px;height:36px;object-fit:cover;border-radius:4px;"/>`:'—'}</td><td><b>${esc(g.by)}</b></td><td class="c">${esc(g.time)}</td><td class="c">${esc(g.gpsStatus)}</td></tr>`).join('')||'<tr><td colspan="4" class="c">No check-in logged</td></tr>'}</tbody></table>
     <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">ហត្ថលេខា</div></div></div></div>`;
   show('pdfMod');
 }
