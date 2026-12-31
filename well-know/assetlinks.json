@@ -1,0 +1,6 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.panhaieng587_commits.twa",
+        "sha256_cert_fingerprints": ["58:97:CD:7B:28:8A:E3:B6:58:C1:35:4C:79:B4:BA:11:3B:14:03:0E:3F:DD:D5:5E:A4:85:5F:13:88:EC:54:43"]}
+    }]
