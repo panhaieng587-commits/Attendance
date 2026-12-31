@@ -2,144 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>DACMEP Site Command — Attendance &amp; Payroll</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f172a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DACMEP Pay" />
+<title>DACMEP Attendance &amp; 2-Week Salary</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="config.js" onerror="window.ATTENDANCE_API_URL=window.ATTENDANCE_API_URL||''"></script>
 <style>
-:root{--navy:#172554;--navy2:#1e3a8a;--blue:#1d4ed8;--teal:#0f766e;--green:#15803d;--amber:#d97706;--red:#dc2626;--purple:#6d28d9;--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--r:14px;}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;min-height:100vh;}
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#cbd5e1; --line-soft:#e2e8f0;
+  --bg:#f1f5f9; --card:#ffffff; --navy:#0f172a; --accent:#1d4ed8;
+  --teal:#0f766e; --green:#15803d; --amber:#b45309; --red:#b91c1c;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;min-height:100vh;}
 .hidden{display:none!important;}
 input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:none;}
 
-/* Full-screen Sign In & Connecting screens */
-.auth-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;}
-.auth-card{background:#fff;border-radius:18px;width:100%;max-width:390px;padding:24px 20px;box-shadow:0 22px 50px rgba(0,0,0,.35);}
-.auth-brand{text-align:center;margin-bottom:18px;}
-.auth-logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:#fff;font-size:20px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 16px rgba(23,37,84,.25);}
-.auth-title{font-size:18px;font-weight:800;color:var(--ink);}
+/* Auth Screens */
+.auth-screen{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;}
+.auth-card{background:#fff;border-radius:14px;width:100%;max-width:375px;padding:26px 22px;box-shadow:0 22px 50px rgba(0,0,0,.35);}
+.auth-brand{text-align:center;margin-bottom:16px;}
+.auth-logo{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);color:#fff;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.auth-title{font-size:17px;font-weight:800;color:var(--ink);margin:0;}
 .auth-sub{font-size:12px;color:var(--muted);margin-top:2px;}
 .pw-wrap{position:relative;display:flex;align-items:center;}
-.pw-wrap .inp{padding-right:44px;}
-.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;padding:0;}
+.pw-wrap .inp{padding-right:40px;}
+.pw-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
 .pw-eye:hover{background:#f1f5f9;color:var(--ink);}
-.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px;}
+.spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 10px;}
 @keyframes sp{to{transform:rotate(360deg);}}
 
-/* App Shell */
-.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(15,23,42,.18);}
-.hdr-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.brand{font-size:16px;font-weight:800;letter-spacing:-.2px;}
-.sub{font-size:11px;color:#cbd5e1;margin-top:1px;}
-.hdr-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;}
-.h-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);cursor:pointer;font-family:inherit;}
-.h-pill.live{background:rgba(16,185,129,.22);border-color:rgba(110,231,183,.55);color:#d1fae5;cursor:default;}
-.h-pill.warn{background:rgba(239,68,68,.26);border-color:rgba(252,165,165,.55);}
-.h-sel{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:700;font-family:inherit;}
-.h-sel option{color:#0f172a;}
-.wrap{padding:12px;max-width:980px;margin:0 auto;padding-bottom:44px;}
+/* Top Bar */
+.topbar{background:#0f172a;color:#fff;padding:10px 16px;position:sticky;top:0;z-index:30;border-bottom:1px solid #1e293b;}
+.top-inner{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.2px;}
+.brand-sub{font-size:11px;color:#94a3b8;margin-top:1px;}
+.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* Tabs Bar */
+.tabs-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:53px;z-index:25;}
+.tabs-inner{max-width:1360px;margin:0 auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto;}
+.tab-btn{border:none;background:transparent;padding:11px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;font-family:inherit;}
+.tab-btn:hover{color:var(--ink);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700;}
+.tab-cnt{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:11px;background:#f1f5f9;color:#475569;}
+.tab-btn.active .tab-cnt{background:#dbeafe;color:var(--accent);}
+.tab-cnt.warn{background:#fef3c7;color:#b45309;}
+
+/* Workspace */
+.wrap{max-width:1360px;margin:0 auto;padding:14px 12px 48px;}
 .pane{display:none;}.pane.active{display:block;}
-.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 4px 14px rgba(23,37,84,.2);}
-.hero-kicker{font-size:10px;opacity:.8;letter-spacing:.7px;font-weight:800;text-transform:uppercase;}
-.hero-title{font-size:19px;font-weight:800;margin:2px 0;}
-.hero-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05);}
+.panel-hdr{padding:11px 14px;background:#fff;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.panel-title{font-size:14.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.toolbar{padding:9px 14px;background:#f8fafc;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 
-/* KPI Grid — static vs clickable */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px;}
-.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:10px;text-align:left;font-family:inherit;width:100%;}
-.kpi.clickable{cursor:pointer;transition:transform .12s,box-shadow .12s;}
-.kpi.clickable:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,.09);}
-.kpi.static{cursor:default;}
-.kpi.teal{border-top-color:var(--teal);}.kpi.green{border-top-color:var(--green);}.kpi.amber{border-top-color:var(--amber);}.kpi.red{border-top-color:var(--red);}.kpi.purple{border-top-color:var(--purple);}
-.kl{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
-.kv{font-size:18px;font-weight:800;margin:2px 0;color:var(--ink);}
-.ks{font-size:10.5px;color:var(--muted);}
+/* Tables */
+.tbl-wrap{overflow-x:auto;}
+table.roll{width:100%;border-collapse:collapse;font-size:13px;background:#fff;}
+table.roll th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.3px;padding:9px 10px;border-bottom:1.5px solid var(--line-soft);white-space:nowrap;text-align:left;}
+table.roll td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle;}
+table.roll tbody tr:hover{background:#f8fafc;}
 
-.mcard{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(15,23,42,.05);font-family:inherit;}
-.mcard.teal{border-left-color:var(--teal);}.mcard.amber{border-left-color:var(--amber);}.mcard.green{border-left-color:var(--green);}
-.micon{width:44px;height:44px;border-radius:12px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
-.mcard.amber .micon{background:#fffbeb;}.mcard.teal .micon{background:#f0fdfa;}.mcard.green .micon{background:#f0fdf4;}
-.mtitle{font-size:14.5px;font-weight:800;color:var(--ink);}.msub{font-size:11.5px;color:var(--muted);margin-top:1px;}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px;margin-bottom:11px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
-.chdr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:13.5px;margin-bottom:9px;flex-wrap:wrap;}
-.nav-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
-.back{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);}
-.back.primary{background:#eff6ff;border-color:#93c5fd;color:var(--blue);}
-.btn{border:none;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;}
-.btn:disabled{opacity:.55;cursor:not-allowed;}
-.btn.w100{width:100%;}.btn.teal{background:var(--teal);}.btn.green{background:var(--green);}.btn.amber{background:var(--amber);}.btn.red{background:var(--red);}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1;}.btn.sm{padding:5px 9px;font-size:11.5px;border-radius:8px;}
-.inp{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none;}
-.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15);}
-.inp-sm{padding:5px 7px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-family:inherit;}
-.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 4px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.tbl-w{overflow-x:auto;}
-table.xl{width:100%;border-collapse:collapse;font-size:12px;}
-table.xl th{background:#f8fafc;color:#475569;font-weight:800;padding:7px 6px;border-bottom:2px solid var(--line);white-space:nowrap;font-size:10.5px;text-transform:uppercase;text-align:left;}
-table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8 0%,#0f766e 100%);color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.3px;}
+
+/* Merged WORK / PROJECT Pill */
+.wp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:136px;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;border:1.5px solid var(--line);transition:filter .12s;}
+.wp-btn:hover{filter:brightness(.96);}
+.wp-full{background:#dcfce7;color:#166534;border-color:#86efac;}
+.wp-half{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+.wp-split{background:#0f766e;color:#ffffff;border-color:#0f766e;}
+.wp-abs{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+
+.num-inp{width:68px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-family:inherit;text-align:center;background:#fff;color:var(--ink);}
+.num-inp.r{text-align:right;width:78px;}
+.num-inp:focus{border-color:var(--accent);outline:none;background:#eff6ff;}
+
+/* 2-Week Payroll Summary Matrix */
+table.sheet{width:100%;border-collapse:collapse;font-size:12px;background:#fff;}
+table.sheet th{background:#f1f5f9;color:#1e293b;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.25px;padding:7px 6px;border:1px solid var(--line);white-space:nowrap;text-align:left;}
+table.sheet td{padding:7px 6px;border:1px solid var(--line-soft);vertical-align:middle;}
+table.sheet tbody tr:hover{background:#f8fafc;}
+table.sheet tfoot td{background:#f1f5f9;font-weight:800;border:1px solid #94a3b8;padding:8px 6px;}
+.th-w1{background:#e0e7ff!important;color:#1e3a8a!important;text-align:center!important;}
+.th-w2{background:#ccfbf1!important;color:#115e59!important;text-align:center!important;}
+.th-tot{background:#e2e8f0!important;color:#0f172a!important;text-align:center!important;}
+.th-day{cursor:pointer;text-align:center!important;min-width:34px;font-size:11px!important;}
+.th-day:hover{background:#dbeafe!important;}
+.th-day.active-col{background:#1d4ed8!important;color:#fff!important;}
+.td-day{cursor:pointer;text-align:center!important;font-weight:700;font-variant-numeric:tabular-nums;position:relative;}
+.td-day:hover{background:#eff6ff!important;}
+.td-day.active-col{background:#eff6ff;}
+.d-full{color:#15803d;}
+.d-half{color:#b45309;}
+.d-abs{color:#cbd5e1;font-weight:500;}
+.dot-ot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#1d4ed8;position:absolute;top:3px;right:3px;}
+.dot-brw{display:inline-block;width:5px;height:5px;border-radius:50%;background:#dc2626;position:absolute;bottom:3px;right:3px;}
+
 .c{text-align:center!important;}.r{text-align:right!important;}
-.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;object-fit:cover;}
-.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap;}
-.pill.g{background:#dcfce7;color:#15803d;}.pill.a{background:#fef3c7;color:#b45309;}.pill.r{background:#fee2e2;color:#b91c1c;}.pill.b{background:#dbeafe;color:#1d4ed8;}
-.wbtn{padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:11.5px;font-weight:800;cursor:pointer;min-width:68px;font-family:inherit;}
-.w1{background:#dcfce7;color:#166534;border-color:#86efac;}.w05{background:#fef3c7;color:#92400e;border-color:#fcd34d;}.w0{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+.num{font-variant-numeric:tabular-nums;}
 
-/* Split Project Selector Chips */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e2e8f0;padding:4px;border-radius:10px;margin-bottom:10px;}
-.seg button{border:none;background:transparent;padding:8px 6px;border-radius:8px;font-size:12px;font-weight:800;color:#475569;cursor:pointer;font-family:inherit;}
-.seg button.on{background:var(--navy);color:#fff;}
+/* Summary Strip */
+.sum-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line-soft);background:#fff;}
+.sum-cell{padding:10px 14px;border-right:1px solid var(--line-soft);}
+.sum-cell:last-child{border-right:none;}
+.sum-k{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);}
+.sum-v{font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;}
+.sum-s{font-size:11px;color:var(--muted);}
+
+/* Inputs & Buttons */
+.lbl{display:block;font-size:11.5px;font-weight:700;color:#475569;margin:10px 0 4px;}
+.inp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none;}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(29,78,216,.15);}
+.ctl{padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;background:#fff;color:var(--ink);}
+
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;white-space:nowrap;}
+.btn:hover{filter:brightness(.95);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn.dark{background:var(--navy);border-color:var(--navy);}
+.btn.teal{background:var(--teal);border-color:var(--teal);}
+.btn.green{background:var(--green);border-color:var(--green);}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+.btn.ghost:hover{background:#f1f5f9;}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:7px;}
+.btn.top-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);}
+
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#f1f5f9;color:#334155;white-space:nowrap;}
+.tag.g{background:#dcfce7;color:#15803d;}
+.tag.a{background:#fef3c7;color:#b45309;}
+.tag.b{background:#dbeafe;color:#1d4ed8;}
+
+.foot-actions{padding:10px 14px;background:#f8fafc;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+/* 4-Mode Work/Project Assignment Modal */
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e2e8f0;padding:4px;border-radius:10px;margin-bottom:10px;}
+.seg4 button{border:none;background:transparent;padding:8px 4px;border-radius:7px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit;}
+.seg4 button.on{background:#0f172a;color:#fff;}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;}
 .chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
-.chip.on{background:var(--teal);color:#fff;border-color:var(--teal);}
-.chip.on-blue{background:var(--blue);color:#fff;border-color:var(--blue);}
-.split-preview{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 11px;font-size:12px;color:#115e59;margin-top:9px;}
+.chip.on-blue{background:var(--accent);color:#fff;border-color:var(--accent);}
+.chip.on-teal{background:var(--teal);color:#fff;border-color:var(--teal);}
 
-.clip{border:1px solid #cbd5e1;border-radius:12px;margin-bottom:9px;overflow:hidden;background:#fff;}
-.clip-hdr{padding:11px 13px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;gap:8px;flex-wrap:wrap;}
-.clip-body{padding:10px;border-top:1px solid var(--line);}
-.overlay{position:fixed;inset:0;background:rgba(15,23,42,.74);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;}
-.modal{background:#fff;border-radius:15px;max-width:540px;width:100%;padding:16px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 45px rgba(0,0,0,.3);}
-.modal.wide{max-width:800px;}
-.a4{border:1px solid #94a3b8;padding:16px;background:#fff;font-size:11px;line-height:1.45;color:#1e293b;}
-.a4 h2{font-size:11px;border-bottom:1.5px solid #334155;padding-bottom:2px;margin:10px 0 5px;}
-.a4-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #172554;padding-bottom:7px;margin-bottom:8px;}
-.a4-stamp{border:2px solid #15803d;color:#15803d;background:#f0fdf4;padding:4px 8px;border-radius:4px;font-weight:800;font-size:10px;text-align:center;}
-.a4-stamp.pend{border-color:#d97706;color:#b45309;background:#fffbeb;}
-.sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:center;font-size:10.5px;}
-.sigl{margin-top:30px;border-top:1px solid #64748b;padding-top:3px;font-weight:700;}
-.pbg{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px;}.pfill{height:100%;background:var(--teal);}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:200;max-width:92vw;text-align:center;}
-.err-box{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:9px;padding:9px 10px;font-size:12px;font-weight:700;margin-top:10px;}
-.ci-photo-box{border:2px dashed #94a3b8;border-radius:12px;padding:12px;background:#f8fafc;margin:10px 0;text-align:center;transition:border-color .15s,background .15s;}
-.ci-photo-box.ready{border-style:solid;border-color:var(--teal);background:#f0fdfa;}
-.ci-photo-box.err{border-color:var(--red);background:#fef2f2;}
-.ci-prev-img{width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;display:block;margin:0 auto 8px;}
-.ci-thumb{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;cursor:pointer;display:inline-block;vertical-align:middle;}
-.warn-box{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:8px 0;line-height:1.5;}
-@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-@media print{.hdr,.back,.nav-bar,.no-print{display:none!important;}.wrap{padding:0;max-width:100%;}}
+/* Modals & A4 Print */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.68);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;}
+.modal{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:18px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 45px rgba(0,0,0,.3);}
+.modal.wide{max-width:920px;}
+.mhdr{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line-soft);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.err-box{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:10px;}
+.info-box{background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;margin:10px 0;}
+.a4{border:1px solid #94a3b8;padding:16px;background:#fff;font-size:10.5px;line-height:1.45;color:#0f172a;}
+.a4-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;}
+.sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;text-align:center;font-size:10.5px;}
+.sigl{margin-top:32px;border-top:1px solid #475569;padding-top:4px;font-weight:700;}
+.toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;font-size:12.5px;font-weight:600;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+
+@media(max-width:720px){
+  .sum-strip{grid-template-columns:1fr 1fr;}
+  .sum-cell{border-bottom:1px solid var(--line-soft);}
+  .g2{grid-template-columns:1fr;}
+}
+@media print{
+  .topbar,.tabs-bar,.toolbar,.foot-actions,.no-print{display:none!important;}
+  .wrap{padding:0;max-width:100%;}
+  .panel{border:none;box-shadow:none;}
+}
 </style>
 </head>
 <body>
 
-<!-- ==================== CONNECTING SPLASH ==================== -->
+<!-- CONNECTING -->
 <div id="bootScreen" class="auth-screen hidden">
   <div style="text-align:center;color:#fff;">
     <div class="spin"></div>
-    <div style="font-size:15px;font-weight:800;">DACMEP Site Command</div>
-    <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Connecting...</div>
+    <div style="font-size:15px;font-weight:800;">DACMEP Attendance &amp; Salary</div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Loading 2-week payroll...</div>
   </div>
 </div>
 
-<!-- ==================== CLEAN SIGN IN SCREEN ==================== -->
+<!-- CLEAN SIGN IN -->
 <div id="loginScreen" class="auth-screen hidden">
   <form class="auth-card" onsubmit="event.preventDefault();liveLogin();">
     <div class="auth-brand">
       <div class="auth-logo">DM</div>
-      <div class="auth-title">DACMEP Site Command</div>
-      <div class="auth-sub">Attendance &amp; Payroll</div>
+      <h1 class="auth-title">DACMEP Attendance &amp; Salary</h1>
+      <div class="auth-sub">2-Week Payroll &amp; Roll Call</div>
     </div>
 
     <label class="lbl" for="lUser">Username</label>
@@ -148,1134 +201,985 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     <label class="lbl" for="lPass">Password</label>
     <div class="pw-wrap">
       <input id="lPass" class="inp" type="password" placeholder="Enter password" autocomplete="current-password" required />
-      <button id="pwToggleBtn" type="button" class="pw-eye" onclick="togglePw()" title="Show / Hide password" aria-label="Show password">👁️</button>
+      <button id="pwEye" type="button" class="pw-eye" onclick="togglePw()" aria-label="Show password">
+        <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
     </div>
 
     <div id="lErr" class="err-box hidden"></div>
-
-    <button id="btnLiveLogin" type="submit" class="btn w100" style="margin-top:16px;padding:12px;">Sign In</button>
+    <button id="btnLogin" type="submit" class="btn dark" style="width:100%;margin-top:16px;padding:11px;">Sign In</button>
   </form>
 </div>
 
-<!-- ==================== TELEGRAM ACCESS SCREEN ==================== -->
-<div id="tgDeniedScreen" class="auth-screen hidden">
-  <div class="auth-card" style="text-align:center;">
-    <div style="font-size:30px;margin-bottom:4px;">🔒</div>
-    <div class="auth-title">Telegram Access Needed</div>
-    <div id="tgDeniedMsg" class="err-box" style="text-align:left;"></div>
-    <div id="tgIdCopyWrap" class="hidden" style="margin:12px 0;">
-      <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Your Telegram User ID:</div>
-      <div style="display:flex;gap:6px;justify-content:center;">
-        <input id="tgIdVal" class="inp" readonly style="max-width:190px;text-align:center;font-weight:800;" />
-        <button type="button" class="btn sm teal" onclick="copyTgId()">📋 Copy ID</button>
-      </div>
-    </div>
-    <button type="button" class="btn w100" style="margin-top:10px;" onclick="showLogin()">Sign In with Username &amp; Password</button>
-  </div>
-</div>
-
-<!-- ==================== MAIN APP HEADER ==================== -->
-<header id="appHdr" class="hdr no-print hidden">
-  <div class="hdr-row">
+<!-- TOP BAR -->
+<header id="appBar" class="topbar no-print hidden">
+  <div class="top-inner">
     <div>
-      <div class="brand">DACMEP Site Command</div>
-      <div class="sub" id="hdrSub">Attendance &amp; Payroll</div>
+      <div class="brand" id="companyTitle">DACMEP Construction</div>
+      <div class="brand-sub" id="userMeta">2-Week Attendance &amp; Payroll</div>
     </div>
-    <select id="hdrProj" class="h-sel" onchange="onProjChange()"></select>
-  </div>
-  <div class="hdr-meta">
-    <input id="hdrDate" type="date" class="h-sel" onchange="refreshAll()" />
-    <span id="syncPill" class="h-pill live">🔒 Live</span>
-    <button type="button" class="h-pill" onclick="openPdfHub()">📄 PDFs</button>
-    <button type="button" class="h-pill warn" onclick="liveLogout()">↪ Logout</button>
+    <div class="top-right">
+      <select id="projSel" class="ctl" onchange="onFilterChange()"></select>
+      <button id="btnInstallPwa" type="button" class="btn sm teal hidden" onclick="installPwa()">Install App</button>
+      <button type="button" class="btn sm top-ghost" onclick="refreshAll()">Refresh</button>
+      <button type="button" class="btn sm top-ghost" onclick="liveLogout()">Logout</button>
+    </div>
   </div>
 </header>
 
-<!-- ==================== MAIN APP CONTENT ==================== -->
+<!-- 3-TAB NAVIGATION -->
+<nav id="tabsBar" class="tabs-bar no-print hidden">
+  <div class="tabs-inner">
+    <button id="tab-att" type="button" class="tab-btn active" onclick="setTab('att')">1. Attendance &amp; 2-Week Summary <span id="cntAtt" class="tab-cnt">0</span></button>
+    <button id="tab-sal" type="button" class="tab-btn" onclick="setTab('sal')">2. Open Salary <span id="cntSal" class="tab-cnt">$0</span></button>
+    <button id="tab-hist" type="button" class="tab-btn" onclick="setTab('hist')">3. Paid History <span id="cntHist" class="tab-cnt">0</span></button>
+  </div>
+</nav>
+
 <main id="appMain" class="wrap hidden">
-  <section id="pane-home" class="pane active">
-    <div class="hero">
-      <div class="hero-kicker" id="heroKick">INPUT ROLL MENU</div>
-      <div class="hero-title" id="heroName">Staff</div>
-      <div style="font-size:12px;color:#cbd5e1;" id="heroMeta"></div>
-      <div class="hero-pills" id="heroPills"></div>
-    </div>
-    <div class="kpis hidden" id="kpiGrid"></div>
-    <div id="menuList"></div>
-  </section>
 
-  <!-- 1.1 INPUT ROLL CALL -->
-  <section id="pane-in-att" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div class="card">
-      <div class="chdr">
-        <span>📋 1.1 Roll Call</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <button type="button" class="btn sm ghost" onclick="repeatPrev()">↻ Prev</button>
-          <button type="button" class="btn sm ghost" onclick="allFull()">✅ All 1.0</button>
-          <button type="button" class="btn sm teal" onclick="openAddW()">➕ Worker</button>
+  <!-- ==================== TAB 1: 1.1 ROLL CALL + 2-WEEK SUMMARY ==================== -->
+  <section id="pane-att" class="pane active">
+
+    <!-- CARD A: SIMPLE 7-COLUMN 1.1 ROLL CALL -->
+    <div class="panel">
+      <div class="panel-hdr no-print">
+        <div class="panel-title">
+          <span>1.1 Roll Call</span>
+          <input id="attDate" type="date" class="ctl" onchange="onDateChange()" />
+          <span id="pendBadge" class="tag a hidden">0 Pending</span>
+        </div>
+        <div class="tb-group">
+          <button type="button" class="btn sm ghost" onclick="copyYesterday()">↻ Prev</button>
+          <button type="button" class="btn sm ghost" onclick="markAllFull()">All 1.0</button>
+          <button type="button" class="btn sm teal" onclick="openAddWorker()">+ Worker</button>
+          <button id="btnApproveAll" type="button" class="btn sm green hidden" onclick="approveAllToday(this)">Approve All</button>
         </div>
       </div>
-      <div class="tbl-w">
-        <table class="xl">
-          <thead><tr><th>ID</th><th class="c">📷</th><th>Name</th><th>Nick</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw $</th><th class="c">Project / Split</th></tr></thead>
-          <tbody id="inAttBody"></tbody>
+
+      <div class="tbl-wrap">
+        <table class="roll">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th class="c" style="width:48px;"></th>
+              <th>NAME</th>
+              <th>NICK</th>
+              <th class="c">WORK / PROJECT</th>
+              <th class="c">OT</th>
+              <th class="r">BRW $</th>
+            </tr>
+          </thead>
+          <tbody id="rollBody"></tbody>
         </table>
       </div>
-      <div class="g2" style="margin-top:10px;">
-        <button type="button" class="btn" id="btnSaveRoll" onclick="saveRoll(false, this)">💾 Save Roll</button>
-        <button type="button" class="btn teal" id="btnSavePdf" onclick="requestSaveAndSendPdf(this)">📄 Save &amp; Send PDF</button>
-      </div>
-    </div>
-  </section>
 
-  <!-- 1.2 SELF GPS & PHOTO CHECK-IN -->
-  <section id="pane-in-gps" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div class="card" style="text-align:center;">
-      <div style="font-size:11px;font-weight:800;color:#64748b;">1.2 PHOTO &amp; GPS CHECK-IN (250m)</div>
-      <div id="clock" style="font-size:32px;font-weight:800;margin:6px 0;color:var(--navy);">--:--:--</div>
-      <div id="gpsPill" class="pill a" style="margin-bottom:10px;">Not checked in</div>
-      <div style="max-width:360px;margin:0 auto;">
-        <div id="ciPhotoBox" class="ci-photo-box">
-          <input id="gpsSelfieInp" type="file" accept="image/*" capture="user" class="hidden" onchange="handleCheckInPhoto(this)" />
-          <input id="gpsSiteCamInp" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCheckInPhoto(this)" />
-          <div id="ciPhotoEmpty">
-            <div style="font-size:26px;margin-bottom:4px;">📸</div>
-            <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px;">Check-In Photo Required</div>
-            <div class="g2">
-              <button type="button" class="btn sm" onclick="document.getElementById('gpsSelfieInp').click()">🤳 Selfie</button>
-              <button type="button" class="btn sm ghost" onclick="document.getElementById('gpsSiteCamInp').click()">📷 Site Cam</button>
-            </div>
-          </div>
-          <div id="ciPhotoPreviewWrap" class="hidden">
-            <img id="ciPhotoPreviewImg" class="ci-prev-img" alt="Check-in photo" />
-            <button type="button" class="btn sm ghost" onclick="clearCheckInPhoto()">🔄 Retake Photo</button>
-          </div>
-        </div>
-        <input id="gpsNote" class="inp" placeholder="Optional note (e.g. Morning roll call)" style="margin-bottom:8px;" />
-        <button id="btnDoCheckIn" type="button" class="btn teal w100" onclick="doCheckIn(this)">📍 Check In with Photo</button>
-      </div>
-    </div>
-    <div class="card"><div class="chdr"><span>🕒 Check-In History</span></div><div class="tbl-w"><table class="xl"><thead><tr><th class="c">📷</th><th>Date</th><th>Time</th><th>Proj</th><th>Status</th></tr></thead><tbody id="gpsBody"></tbody></table></div></div>
-  </section>
-
-  <!-- 1.3 OPEN PAY & EARLY PAYROLL -->
-  <section id="pane-in-pay" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div class="card">
-      <div class="chdr">
-        <span>💵 1.3 Open Pay</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-          <input id="pStart" type="date" class="inp-sm" onchange="refreshAll()" />
-          <input id="pEnd" type="date" class="inp-sm" onchange="refreshAll()" />
-          <button type="button" class="btn sm amber" onclick="openPayModal(true)">⚡ Early</button>
+      <div class="foot-actions no-print">
+        <div id="rollLiveNote" style="font-size:12px;color:var(--muted);">Tap the <b>WORK / PROJECT</b> pill to set Full, Half, Split across two projects, or Absent.</div>
+        <div class="tb-group">
+          <button id="btnSaveRoll" type="button" class="btn dark" onclick="saveAttendance(this)">Save Attendance</button>
         </div>
       </div>
-      <div class="tbl-w">
-        <table class="xl">
-          <thead><tr><th class="c">☑</th><th>ID</th><th>Name</th><th class="c">D</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Brw</th><th class="r">Pay $</th><th class="c">St</th><th class="c">Slip</th></tr></thead>
-          <tbody id="inPayBody"></tbody>
+    </div>
+
+    <!-- CARD B: 2-WEEK PAYROLL SUMMARY TABLE -->
+    <div class="panel">
+      <div class="panel-hdr no-print">
+        <div class="panel-title">
+          <span>2-Week Payroll Summary</span>
+          <span id="cycleLabel" class="tag b"></span>
+        </div>
+        <div class="tb-group">
+          <button type="button" class="btn sm ghost" onclick="shiftCycle(-14)">‹ Prev 2W</button>
+          <button type="button" class="btn sm ghost" onclick="jumpCurrentCycle()">Current 2W</button>
+          <button type="button" class="btn sm ghost" onclick="shiftCycle(14)">Next 2W ›</button>
+          <button type="button" class="btn sm ghost" onclick="printTwoWeekPdf()">Print 2W PDF</button>
+          <button type="button" class="btn sm ghost" onclick="exportTwoWeekCsv()">Export CSV</button>
+          <button type="button" class="btn sm green" onclick="setTab('sal')">Open 2-Week Salary</button>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:58px;">ID</th>
+              <th rowspan="2" style="min-width:155px;">NAME (NICKNAME)</th>
+              <th rowspan="2" class="r" style="width:58px;">RATE</th>
+              <th colspan="6" class="th-w1" id="thW1">WEEK 01</th>
+              <th colspan="6" class="th-w2" id="thW2">WEEK 02</th>
+              <th colspan="4" class="th-tot">TOTAL</th>
+            </tr>
+            <tr id="daySubRow">
+              <th class="th-day" onclick="pickDayIdx(0)">1</th>
+              <th class="th-day" onclick="pickDayIdx(1)">2</th>
+              <th class="th-day" onclick="pickDayIdx(2)">3</th>
+              <th class="th-day" onclick="pickDayIdx(3)">4</th>
+              <th class="th-day" onclick="pickDayIdx(4)">5</th>
+              <th class="th-day" onclick="pickDayIdx(5)">6</th>
+              <th class="th-day" onclick="pickDayIdx(6)">1</th>
+              <th class="th-day" onclick="pickDayIdx(7)">2</th>
+              <th class="th-day" onclick="pickDayIdx(8)">3</th>
+              <th class="th-day" onclick="pickDayIdx(9)">4</th>
+              <th class="th-day" onclick="pickDayIdx(10)">5</th>
+              <th class="th-day" onclick="pickDayIdx(11)">6</th>
+              <th class="c">Daywork</th>
+              <th class="r">Borrow</th>
+              <th class="c">OT</th>
+              <th class="r">Final money</th>
+            </tr>
+          </thead>
+          <tbody id="sumBody"></tbody>
+          <tfoot id="sumFoot"></tfoot>
         </table>
       </div>
-      <div class="g2" style="margin-top:10px;">
-        <button type="button" class="btn teal" onclick="openPayModal(false)">💵 Open Money (Cash)</button>
-        <button type="button" class="btn" onclick="confirmSubmitBatch(false)">📤 Send to Mgr</button>
+
+      <div class="foot-actions no-print" style="font-size:11.5px;color:var(--muted);">
+        <span>Click any day column (1–6) to edit that date in <b>1.1 Roll Call</b>. Blue dot = OT, Red dot = Borrow.</span>
+        <span id="sumKhrFoot" style="font-weight:700;color:var(--ink);"></span>
       </div>
     </div>
   </section>
 
-  <!-- 1.4 PETTY CASH & TOP-UP -->
-  <section id="pane-in-cash" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div class="card">
-      <div class="chdr"><span>💵 1.4 Cash On Hand</span><span id="cashBalPill" class="pill g">$0.00</span></div>
-      <div class="g2">
-        <input id="reqAmt" type="number" class="inp" placeholder="Top-Up $" />
-        <input id="reqWhy" class="inp" placeholder="Reason (e.g. Friday pay)" />
+  <!-- ==================== TAB 2: OPEN SALARY ==================== -->
+  <section id="pane-sal" class="pane">
+    <div class="panel">
+      <div class="toolbar no-print">
+        <div class="tb-group">
+          <label style="font-weight:700;color:#475569;">Pay Period:</label>
+          <input id="pStart" type="date" class="ctl" onchange="refreshAll()" />
+          <span>to</span>
+          <input id="pEnd" type="date" class="ctl" onchange="refreshAll()" />
+          <button type="button" class="btn sm ghost" onclick="setSalPreset('2w')">Full 2 Weeks</button>
+          <button type="button" class="btn sm ghost" onclick="setSalPreset('w1')">Week 01</button>
+          <button type="button" class="btn sm ghost" onclick="setSalPreset('w2')">Week 02</button>
+        </div>
+        <div class="tb-group">
+          <button type="button" class="btn sm ghost" onclick="exportSalaryCsv()">Export CSV</button>
+          <button type="button" class="btn sm ghost" onclick="window.print()">Print Table</button>
+        </div>
       </div>
-      <button type="button" class="btn amber w100" style="margin-top:8px;" onclick="confirmTopUpReq(this)">📩 Req Top-Up from Mgr</button>
+
+      <div id="salSumStrip" class="sum-strip"></div>
+
+      <div class="tbl-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th class="c no-print" style="width:36px;"><input id="chkAllSal" type="checkbox" checked onchange="toggleAllSal(this.checked)" /></th>
+              <th>ID</th>
+              <th>NAME (NICKNAME)</th>
+              <th>Project</th>
+              <th class="c">Daywork</th>
+              <th class="c">OT (h)</th>
+              <th class="r">Gross ($)</th>
+              <th class="r">Borrow ($)</th>
+              <th class="r">Paid ($)</th>
+              <th class="r">Final Money ($)</th>
+              <th class="r">Net (KHR)</th>
+              <th class="c">Status</th>
+              <th class="c no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="salBody"></tbody>
+          <tfoot id="salFoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="foot-actions no-print">
+        <div id="salSelInfo" style="font-size:12.5px;font-weight:700;color:var(--ink);">Selected: 0 workers ($0.00)</div>
+        <div class="tb-group">
+          <button id="btnOpenSalary" type="button" class="btn green" onclick="openSalaryModal(null)">Open Salary for Selected</button>
+        </div>
+      </div>
     </div>
-    <div class="card"><div class="chdr"><span>📜 Cash Ledger</span></div><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>Proj</th><th>Type</th><th class="r">$</th><th>By</th></tr></thead><tbody id="inCashBody"></tbody></table></div></div>
   </section>
 
-  <!-- 2.1 CHECK ROLL (PROJECT CLIPS + MERGED SUMMARY PDF) -->
-  <section id="pane-ap-att" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div id="ghostBox" class="card hidden" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;font-weight:700;"></div>
-
-    <!-- Merged All-Projects Summary Bar -->
-    <div class="card" style="border-left:5px solid var(--teal);">
-      <div class="chdr">
-        <span>📊 All-Project Decision Summary</span>
-        <span id="mergeDateBadge" class="pill b"></span>
+  <!-- ==================== TAB 3: PAID HISTORY ==================== -->
+  <section id="pane-hist" class="pane">
+    <div class="panel">
+      <div class="panel-hdr no-print">
+        <div class="panel-title">Opened Salary History</div>
+        <button type="button" class="btn sm ghost" onclick="exportHistoryCsv()">Export CSV</button>
       </div>
-      <div id="mergeStatusChips" class="chips" style="margin-bottom:10px;"></div>
-      <div class="g2">
-        <button type="button" class="btn ghost" onclick="openMergedPdf()">👁️ Preview Merged PDF</button>
-        <button type="button" class="btn teal" onclick="confirmSendMergedPdf(this)">📤 Merge &amp; Send PDF</button>
+      <div class="tbl-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th>Batch ID</th>
+              <th>Paid Date</th>
+              <th>Project</th>
+              <th>Period</th>
+              <th class="c">Workers</th>
+              <th class="c">Days</th>
+              <th class="c">OT (h)</th>
+              <th class="r">Gross ($)</th>
+              <th class="r">Borrow ($)</th>
+              <th class="r">Net Paid ($)</th>
+              <th class="r">Net (KHR)</th>
+              <th>Method</th>
+              <th>Paid By</th>
+              <th class="c no-print">PDF</th>
+            </tr>
+          </thead>
+          <tbody id="histBody"></tbody>
+        </table>
       </div>
-    </div>
-
-    <div id="clipList"></div>
-    <div class="card"><div class="chdr"><span>📍 Staff GPS &amp; Photo Audit</span></div><div class="tbl-w"><table class="xl"><thead><tr><th class="c">📷</th><th>Date</th><th>Time</th><th>Staff</th><th>Proj</th><th>Status</th></tr></thead><tbody id="apGpsBody"></tbody></table></div></div>
-  </section>
-
-  <!-- 2.2 REPORT OF THE MONEY -->
-  <section id="pane-ap-money" class="pane">
-    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
-    <div class="card">
-      <div class="chdr"><span>💰 2.2 Money Report</span><div style="display:flex;gap:5px;"><button type="button" class="btn sm ghost" onclick="exportCsv()">📥 CSV</button><button type="button" class="btn sm" onclick="window.print()">🖨️ Print</button></div></div>
-      <div class="tbl-w"><table class="xl"><thead><tr><th>Proj</th><th class="r">Budg</th><th class="c">W</th><th class="r">OT</th><th class="r">Brw</th><th class="r">Need</th><th class="r">Paid</th><th class="r">Rem</th><th class="r">Cash</th></tr></thead><tbody id="moneyBody"></tbody></table></div>
-    </div>
-    <div class="card"><div class="chdr"><span>📩 Top-Up Requests</span></div><div id="topUpBox"></div></div>
-    <div class="card"><div class="chdr"><span>🧾 Batches &amp; Payout Audit</span></div><div id="batchBox"></div></div>
-    <div class="card no-print">
-      <div class="chdr"><span>➕ Direct Cash Top-Up</span></div>
-      <div class="g3"><select id="pcProj" class="inp"></select><input id="pcAmt" type="number" class="inp" placeholder="Amount $" /><button type="button" class="btn teal" onclick="addCash(this)">➕ Fund</button></div>
-    </div>
-  </section>
-
-  <!-- DRILL-DOWN (NEED TO PAY / PAID WITH BACK TO PROJECTS + QUICK SWITCHER) -->
-  <section id="pane-drill" class="pane">
-    <div class="nav-bar" id="drillNavBar">
-      <button type="button" class="back" onclick="go('home')">← Menu</button>
-    </div>
-    <div class="card">
-      <div class="chdr"><span id="drillTitle">Drill Down</span></div>
-      <div id="drillProjTabs" class="chips hidden" style="margin-bottom:10px;"></div>
-      <div id="drillContent"></div>
     </div>
   </section>
 </main>
 
-<!-- UPGRADED PROJECT & SPLIT MODAL -->
-<div id="splitMod" class="overlay hidden">
-  <div class="modal" style="max-width:420px;">
-    <div class="chdr"><span>⇄ Project &amp; Shift Split</span><button type="button" class="btn sm ghost" onclick="hide('splitMod')">✕</button></div>
-    <div id="splitWho" style="font-weight:800;font-size:14px;margin-bottom:10px;"></div>
+<!-- 4-MODE WORK & PROJECT ASSIGNMENT MODAL -->
+<div id="wpMod" class="overlay hidden" onclick="if(event.target===this)hide('wpMod')">
+  <div class="modal" style="max-width:440px;">
+    <div class="mhdr"><span>Work &amp; Project Assignment</span><button type="button" class="btn sm ghost" onclick="hide('wpMod')">Close</button></div>
+    <div id="wpWho" style="font-weight:800;font-size:13.5px;margin-bottom:10px;"></div>
 
-    <div class="seg">
-      <button id="spModeFull" type="button" class="on" onclick="setSplitMode('full')">Full Day (1.0)</button>
-      <button id="spModeSplit" type="button" onclick="setSplitMode('split')">⇄ Split (0.5 + 0.5)</button>
+    <div class="seg4">
+      <button id="mFull" type="button" onclick="setWpMode('full')">Full (1.0)</button>
+      <button id="mHalf" type="button" onclick="setWpMode('half')">Half (0.5)</button>
+      <button id="mSplit" type="button" onclick="setWpMode('split')">Split (⇄)</button>
+      <button id="mAbs" type="button" onclick="setWpMode('abs')">Absent (0)</button>
     </div>
 
-    <div id="spFullWrap">
-      <label class="lbl">Select Project (1.0 Full Day)</label>
-      <div id="spFullChips" class="chips"></div>
+    <div id="wpSingleWrap">
+      <label class="lbl">Select Project</label>
+      <div id="wpSingleChips" class="chips"></div>
     </div>
 
-    <div id="spSplitWrap" class="hidden">
-      <label class="lbl">Morning Shift — AM (0.5 day)</label>
-      <div id="spAmChips" class="chips"></div>
-      <label class="lbl">Afternoon Shift — PM (0.5 day)</label>
-      <div id="spPmChips" class="chips"></div>
+    <div id="wpSplitWrap" class="hidden">
+      <label class="lbl">Morning Project (AM)</label>
+      <div id="wpAmChips" class="chips"></div>
+      <label class="lbl">Afternoon Project (PM)</label>
+      <div id="wpPmChips" class="chips"></div>
     </div>
 
-    <label class="lbl">Optional Note (e.g. PM rebar support)</label>
-    <input id="spNoteInp" class="inp" placeholder="Optional shift note" />
+    <label class="lbl">Shift Note (optional)</label>
+    <input id="wpNote" class="inp" placeholder="e.g. Afternoon rebar support" />
 
-    <div id="spCostPreview" class="split-preview"></div>
+    <div id="wpPreview" class="info-box"></div>
 
-    <button type="button" class="btn teal w100" style="margin-top:12px;" onclick="applySplit()">✅ Apply Project Assignment</button>
-  </div>
-</div>
-
-<!-- OPEN MONEY MODAL -->
-<div id="payMod" class="overlay hidden">
-  <div class="modal" style="max-width:420px;">
-    <div class="chdr"><span id="payModTitle">💵 Open Money</span><button type="button" class="btn sm ghost" onclick="hide('payMod')">✕</button></div>
-    <div id="payModSum" style="background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px;font-size:12.5px;"></div>
-    <label class="lbl">Note / Early Reason</label>
-    <input id="payNote" class="inp" placeholder="e.g. Worker going home early" />
-    <label class="lbl">Handover Proof Photo (optional, auto-compressed)</label>
-    <input id="payPhoto" type="file" accept="image/*" class="inp" onchange="readProof(this)" />
-    <div id="proofPrev" style="margin-top:6px;"></div>
-    <div class="g2" style="margin-top:10px;">
-      <button type="button" class="btn teal" onclick="confirmOpenMoney(this)">💵 Pay Cash Now</button>
-      <button type="button" class="btn" onclick="confirmSubmitBatch(window._earlyFlag, this)">📤 Mgr Approve</button>
-    </div>
-  </div>
-</div>
-
-<!-- GPS CHECK-IN REQUIRED WARNING MODAL -->
-<div id="gpsWarnMod" class="overlay hidden">
-  <div class="modal" style="max-width:400px;text-align:center;">
-    <div style="font-size:32px;margin-bottom:4px;">📍</div>
-    <div style="font-size:16px;font-weight:800;color:var(--navy);">GPS Check-In Required First</div>
-    <div class="warn-box" style="text-align:left;">
-      You haven't checked in on site for <b id="gpsWarnDate"></b> yet.<br/>
-      Please go to <b>1.2 Check-In</b> first to verify your site location before sending the Daily Attendance PDF.
-    </div>
     <div class="g2" style="margin-top:12px;">
-      <button type="button" class="btn ghost" onclick="hide('gpsWarnMod')">Cancel</button>
-      <button type="button" class="btn teal" onclick="hide('gpsWarnMod');go('in-gps');">📍 Go to Check-In</button>
+      <button type="button" class="btn ghost" onclick="hide('wpMod')">Cancel</button>
+      <button type="button" class="btn teal" onclick="applyWp()">Apply</button>
     </div>
   </div>
 </div>
 
-<!-- REUSABLE CONFIRMATION MODAL (ANTI-SPAM) -->
-<div id="confirmMod" class="overlay hidden">
-  <div class="modal" style="max-width:410px;">
-    <div class="chdr"><span id="cfmTitle">Confirm Action</span><button type="button" class="btn sm ghost" onclick="hide('confirmMod')">✕</button></div>
-    <div id="cfmBody" class="warn-box"></div>
-    <div class="g2" style="margin-top:12px;">
-      <button type="button" class="btn ghost" onclick="hide('confirmMod')">Cancel</button>
-      <button id="cfmOkBtn" type="button" class="btn teal" onclick="runConfirmedAction()">Yes, Confirm</button>
+<!-- OPEN SALARY CONFIRMATION MODAL -->
+<div id="payMod" class="overlay hidden" onclick="if(event.target===this)hide('payMod')">
+  <div class="modal" style="max-width:440px;">
+    <div class="mhdr"><span>Confirm Open Salary</span><button type="button" class="btn sm ghost" onclick="hide('payMod')">Close</button></div>
+    <div id="paySummary" class="info-box"></div>
+    <div class="g2">
+      <div>
+        <label class="lbl">Payment Method</label>
+        <select id="payMethod" class="inp">
+          <option value="Cash">Cash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Petty Cash">Petty Cash</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Note (optional)</label>
+        <input id="payNote" class="inp" placeholder="e.g. 2-week payout" />
+      </div>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <button type="button" class="btn ghost" onclick="hide('payMod')">Cancel</button>
+      <button id="btnConfirmPay" type="button" class="btn green" onclick="executeOpenSalary(this)">Confirm &amp; Open Salary</button>
     </div>
   </div>
 </div>
 
 <!-- ADD WORKER MODAL -->
-<div id="addWMod" class="overlay hidden">
-  <div class="modal" style="max-width:400px;">
-    <div class="chdr"><span>➕ Add Worker</span><button type="button" class="btn sm ghost" onclick="hide('addWMod')">✕</button></div>
-    <div class="g2"><input id="awName" class="inp" placeholder="Full Name *" /><input id="awNick" class="inp" placeholder="Nickname" /></div>
-    <div class="g2" style="margin-top:7px;"><input id="awRate" type="number" step="0.5" class="inp" value="12" placeholder="Rate $/d" /><input id="awOt" type="number" step="0.25" class="inp" value="2.5" placeholder="OT $/h" /></div>
-    <select id="awProj" class="inp" style="margin-top:7px;"></select>
-    <label class="lbl">Worker Photo (optional)</label>
-    <input id="awPhoto" type="file" accept="image/*" class="inp" onchange="readWorkerPhoto(this)" />
-    <button type="button" class="btn teal w100" style="margin-top:10px;" onclick="saveNewW(this)">Save Worker</button>
+<div id="addWMod" class="overlay hidden" onclick="if(event.target===this)hide('addWMod')">
+  <div class="modal" style="max-width:420px;">
+    <div class="mhdr"><span>Add Worker</span><button type="button" class="btn sm ghost" onclick="hide('addWMod')">Close</button></div>
+    <div class="g2">
+      <div><label class="lbl">Full Name *</label><input id="awName" class="inp" placeholder="Sokha Meas" /></div>
+      <div><label class="lbl">Nickname</label><input id="awNick" class="inp" placeholder="Sok" /></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">Position</label><input id="awPos" class="inp" value="Worker" /></div>
+      <div><label class="lbl">Project</label><select id="awProj" class="inp"></select></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">Daily Rate ($)</label><input id="awRate" type="number" step="0.5" class="inp" value="12" /></div>
+      <div><label class="lbl">OT Rate ($/hr)</label><input id="awOt" type="number" step="0.25" class="inp" value="2.5" /></div>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <button type="button" class="btn ghost" onclick="hide('addWMod')">Cancel</button>
+      <button type="button" class="btn dark" onclick="saveNewWorker(this)">Save Worker</button>
+    </div>
   </div>
 </div>
 
-<!-- PDF HUB & A4 VIEWER MODAL -->
-<div id="pdfMod" class="overlay hidden">
+<!-- A4 PRINT / PDF PREVIEW MODAL -->
+<div id="pdfMod" class="overlay hidden" onclick="if(event.target===this)hide('pdfMod')">
   <div class="modal wide">
-    <div class="chdr no-print"><span id="pdfModTitle">📄 PDF Viewer</span><div style="display:flex;gap:5px;"><button type="button" class="btn sm" onclick="window.print()">🖨️ Print/PDF</button><button type="button" class="btn sm ghost" onclick="hide('pdfMod')">✕</button></div></div>
+    <div class="mhdr no-print">
+      <span id="pdfTitle">Print Preview</span>
+      <div class="tb-group">
+        <button type="button" class="btn sm dark" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn sm ghost" onclick="hide('pdfMod')">Close</button>
+      </div>
+    </div>
     <div id="pdfBody"></div>
-  </div>
-</div>
-
-<!-- CHECK-IN PHOTO LIGHTBOX MODAL -->
-<div id="photoViewMod" class="overlay hidden" onclick="if(event.target===this)hide('photoViewMod')">
-  <div class="modal" style="max-width:460px;text-align:center;">
-    <div class="chdr"><span id="pvTitle">📷 Check-In Photo</span><button type="button" class="btn sm ghost" onclick="hide('photoViewMod')">✕</button></div>
-    <img id="pvImg" style="width:100%;max-height:66vh;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#0f172a;" alt="Check-in photo" />
-    <div id="pvMeta" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
   </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 
 <script>
-/* ---- TELEGRAM MINI APP BOOT ---- */
-const TG=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
-if(TG){try{TG.ready();TG.expand();}catch(e){}}
-const TG_INIT_DATA=(TG&&TG.initData)?String(TG.initData):'';
-
 const IS_GAS=(typeof google!=='undefined'&&google.script&&google.script.run);
 const API_URL=(window.ATTENDANCE_API_URL||'').trim();
-let TOKEN=localStorage.getItem('ATT_WEB_TOKEN')||'';
-let S=null, SPLIT_WID='', SP_STATE={mode:'full',am:'',pm:''}, PROOF_B64='', WORKER_B64='', GPS_PHOTO_B64='', SEL_PAY={}, CFM_CB=null;
+let TOKEN=localStorage.getItem('ATT_PWA_TOKEN')||'';
+let S=null, ACTIVE_TAB='att', CYCLE_START='', CYCLE_DATES=[], WP_WID='', WP={mode:'full',am:'',pm:''}, SEL_SAL={}, PAY_TARGET_IDS=[], DEFERRED_PROMPT=null;
 
-const iso=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+/* ---- DATE & 2-WEEK CYCLE HELPERS (12 WORKING DAYS: W1 Mon-Sat + W2 Mon-Sat) ---- */
+function toIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseIso(s){const p=String(s||'').split('-');return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));}
+function addDaysIso(s,n){const d=parseIso(s);d.setDate(d.getDate()+n);return toIso(d);}
+function todayIso(){return toIso(new Date());}
+function getMondayOf(isoStr){
+  const d=parseIso(isoStr);
+  const day=d.getDay(); // 0 Sun..6 Sat
+  const diff=(day===0?-6:1-day);
+  d.setDate(d.getDate()+diff);
+  return toIso(d);
+}
+function buildCycleDates(mondayIso){
+  const arr=[];
+  // Week 01: Mon..Sat (offsets 0..5), Week 02: Mon..Sat (offsets 7..12)
+  for(let i=0;i<6;i++)arr.push(addDaysIso(mondayIso,i));
+  for(let i=7;i<13;i++)arr.push(addDaysIso(mondayIso,i));
+  return arr;
+}
+function initCycleForDate(dateStr){
+  const mon=getMondayOf(dateStr);
+  if(!CYCLE_START||dateStr<CYCLE_START||dateStr>addDaysIso(CYCLE_START,13)){
+    // Align 2-week cycle so today falls inside W1 or W2
+    CYCLE_START=addDaysIso(mon,-7);
+  }
+  CYCLE_DATES=buildCycleDates(CYCLE_START);
+}
+function shortProj(code){return String(code||'').replace(/^Project\s+/i,'Proj ');}
+function tinyProj(code){return String(code||'').replace(/^Project\s+/i,'');}
+function ini(n){return (String(n||'W').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('')||'W').toUpperCase();}
 const $=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const khr=n=>Math.round(Number(n)||0).toLocaleString('en-US')+' ៛';
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const ini=n=>(String(n||'W').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('')||'W').toUpperCase();
-const av=(u,n)=>u?`<img class="av" src="${esc(u)}" onerror="this.outerHTML='<div class=av>${ini(n)}</div>'">`:`<div class="av">${ini(n)}</div>`;
+const fmtNum=n=>{const v=Math.round((Number(n)||0)*10)/10;return v===0?'0':(v%1===0?String(v):v.toFixed(1));};
 const show=id=>document.getElementById(id).classList.remove('hidden');
 const hide=id=>document.getElementById(id).classList.add('hidden');
 const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.remove('hidden');clearTimeout(window._t);window._t=setTimeout(()=>el.classList.add('hidden'),2800);};
-setInterval(()=>{const c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString('en-GB');},1000);
-function go(id){document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));document.getElementById('pane-'+id).classList.add('active');window.scrollTo(0,0);}
 
-function compressImg(file,maxPx,cb){
-  if(!file){cb('');return;}
-  const r=new FileReader();
-  r.onload=ev=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,maxPx/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.78));};im.src=ev.target.result;};
-  r.readAsDataURL(file);
+/* ---- PWA SERVICE WORKER & INSTALL BUTTON ---- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
 }
-
-/* ---- CONFIRMATION HELPER (ANTI-SPAM) ---- */
-function askConfirm(title,bodyHtml,okLabel,okCls,cb){
-  document.getElementById('cfmTitle').textContent=title;
-  document.getElementById('cfmBody').innerHTML=bodyHtml;
-  const b=document.getElementById('cfmOkBtn');
-  b.textContent=okLabel||'Yes, Confirm';
-  b.className='btn '+(okCls||'teal');
-  CFM_CB=cb;
-  show('confirmMod');
-}
-function runConfirmedAction(){
-  const fn=CFM_CB;CFM_CB=null;
-  hide('confirmMod');
-  if(typeof fn==='function')fn();
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();
+  DEFERRED_PROMPT=e;
+  const b=document.getElementById('btnInstallPwa');
+  if(b)b.classList.remove('hidden');
+});
+async function installPwa(){
+  if(!DEFERRED_PROMPT)return;
+  DEFERRED_PROMPT.prompt();
+  await DEFERRED_PROMPT.userChoice;
+  DEFERRED_PROMPT=null;
+  hide('btnInstallPwa');
 }
 
-/* ---- SCREEN SWITCHING ---- */
-function setLoginErr(msg){
-  const el=document.getElementById('lErr');
-  if(msg){el.textContent=msg;el.classList.remove('hidden');}
-  else{el.textContent='';el.classList.add('hidden');}
-}
-function showLogin(errMsg){
-  hide('bootScreen');hide('tgDeniedScreen');hide('appHdr');hide('appMain');
-  setLoginErr(errMsg||'');
-  show('loginScreen');
-}
-function showBoot(){
-  hide('loginScreen');hide('tgDeniedScreen');hide('appHdr');hide('appMain');
-  show('bootScreen');
-}
-function showApp(){
-  hide('bootScreen');hide('loginScreen');hide('tgDeniedScreen');
-  show('appHdr');show('appMain');
-}
+/* ---- AUTH & SCREENS ---- */
+function setLoginErr(m){const el=document.getElementById('lErr');el.textContent=m||'';el.classList.toggle('hidden',!m);}
+function showLogin(m){hide('bootScreen');hide('appBar');hide('tabsBar');hide('appMain');setLoginErr(m||'');show('loginScreen');}
+function showBoot(){hide('loginScreen');hide('appBar');hide('tabsBar');hide('appMain');show('bootScreen');}
+function showApp(){hide('bootScreen');hide('loginScreen');show('appBar');show('tabsBar');show('appMain');}
 
-/* ---- PASSWORD EYE INSIDE INPUT BAR ---- */
 function togglePw(){
-  const inp=document.getElementById('lPass');
-  const btn=document.getElementById('pwToggleBtn');
-  const isHidden=inp.type==='password';
-  inp.type=isHidden?'text':'password';
-  btn.textContent=isHidden?'🙈':'👁️';
-  btn.setAttribute('aria-label',isHidden?'Hide password':'Show password');
+  const inp=document.getElementById('lPass'), ic=document.getElementById('eyeIcon');
+  const showTxt=inp.type==='password';
+  inp.type=showTxt?'text':'password';
+  ic.innerHTML=showTxt
+    ?'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    :'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 }
 
-/* ---- API BRIDGE ---- */
 function rpc(m,p){
-  const payload=Object.assign({},p,{webToken:TOKEN,initData:TG_INIT_DATA});
+  const payload=Object.assign({},p,{webToken:TOKEN});
   if(IS_GAS)return new Promise((ok,er)=>google.script.run.withSuccessHandler(ok).withFailureHandler(er).rpcCall(m,payload));
   if(!API_URL)return Promise.reject(new Error('Server URL not configured in config.js.'));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json());
 }
 
-/* ---- LOGIN, LOGOUT & TG AUTH ---- */
-function copyTgId(){
-  const v=document.getElementById('tgIdVal');
-  v.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v.value);
-  toast('Copied Telegram ID: '+v.value);
-}
-function liveLogout(){
-  TOKEN='';
-  localStorage.removeItem('ATT_WEB_TOKEN');
-  S=null;SEL_PAY={};
-  const pw=document.getElementById('lPass');
-  pw.value='';pw.type='password';
-  document.getElementById('pwToggleBtn').textContent='👁️';
-  document.getElementById('lUser').value='';
-  showLogin('');
-}
+function liveLogout(){TOKEN='';localStorage.removeItem('ATT_PWA_TOKEN');S=null;SEL_SAL={};document.getElementById('lPass').value='';document.getElementById('lUser').value='';showLogin('');}
+
 async function liveLogin(){
-  const u=document.getElementById('lUser').value.trim();
-  const p=document.getElementById('lPass').value.trim();
-  const btn=document.getElementById('btnLiveLogin');
-  if(!u||!p){setLoginErr('Please enter both username and password.');return;}
-  if(!IS_GAS&&!API_URL){setLoginErr('Server URL not configured in config.js.');return;}
-  setLoginErr('');
-  btn.disabled=true;btn.textContent='Signing in...';
+  const u=document.getElementById('lUser').value.trim(), p=document.getElementById('lPass').value.trim();
+  const btn=document.getElementById('btnLogin');
+  if(!u||!p){setLoginErr('Enter username and password.');return;}
+  setLoginErr('');btn.disabled=true;btn.textContent='Signing in...';
   try{
     const res=await rpc('POST',{api:'web_login',username:u,password:p});
-    if(!res||!res.ok){
-      setLoginErr((res&&res.error)||'Invalid username or password.');
-      return;
-    }
-    TOKEN=res.webToken;
-    localStorage.setItem('ATT_WEB_TOKEN',TOKEN);
+    if(!res||!res.ok){setLoginErr((res&&res.error)||'Invalid username or password.');return;}
+    TOKEN=res.webToken;localStorage.setItem('ATT_PWA_TOKEN',TOKEN);
     const ok=await refreshAll(true);
-    if(!ok)showLogin('Could not load dashboard data. Please try again.');
-  }catch(e){
-    setLoginErr('Connection error: '+e.message);
-  }finally{
-    btn.disabled=false;btn.textContent='Sign In';
-  }
+    if(!ok)showLogin('Could not load payroll data.');
+  }catch(e){setLoginErr('Connection error: '+e.message);}
+  finally{btn.disabled=false;btn.textContent='Sign In';}
 }
-function onProjChange(){refreshAll(false);}
+
+function setTab(id){
+  ACTIVE_TAB=id;
+  ['att','sal','hist'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===id);
+    document.getElementById('pane-'+t).classList.toggle('active',t===id);
+  });
+}
+
+function onDateChange(){
+  const d=document.getElementById('attDate').value||todayIso();
+  initCycleForDate(d);
+  document.getElementById('pStart').value=CYCLE_DATES[0];
+  document.getElementById('pEnd').value=CYCLE_DATES[11];
+  refreshAll();
+}
+function onFilterChange(){refreshAll();}
+function shiftCycle(days){
+  CYCLE_START=addDaysIso(CYCLE_START,days);
+  CYCLE_DATES=buildCycleDates(CYCLE_START);
+  document.getElementById('attDate').value=CYCLE_DATES[0];
+  document.getElementById('pStart').value=CYCLE_DATES[0];
+  document.getElementById('pEnd').value=CYCLE_DATES[11];
+  refreshAll();
+}
+function jumpCurrentCycle(){
+  const t=todayIso();
+  CYCLE_START='';
+  initCycleForDate(t);
+  document.getElementById('attDate').value=t;
+  document.getElementById('pStart').value=CYCLE_DATES[0];
+  document.getElementById('pEnd').value=CYCLE_DATES[11];
+  refreshAll();
+}
+function pickDayIdx(idx){
+  if(!CYCLE_DATES[idx])return;
+  document.getElementById('attDate').value=CYCLE_DATES[idx];
+  refreshAll();
+}
+function setSalPreset(kind){
+  if(kind==='w1'){document.getElementById('pStart').value=CYCLE_DATES[0];document.getElementById('pEnd').value=CYCLE_DATES[5];}
+  else if(kind==='w2'){document.getElementById('pStart').value=CYCLE_DATES[6];document.getElementById('pEnd').value=CYCLE_DATES[11];}
+  else{document.getElementById('pStart').value=CYCLE_DATES[0];document.getElementById('pEnd').value=CYCLE_DATES[11];}
+  refreshAll();
+}
 
 async function refreshAll(isInitial){
-  if(!document.getElementById('hdrDate').value)document.getElementById('hdrDate').value=iso(0);
-  if(!document.getElementById('pStart').value)document.getElementById('pStart').value=iso(-7);
-  if(!document.getElementById('pEnd').value)document.getElementById('pEnd').value=iso(0);
+  if(!document.getElementById('attDate').value)document.getElementById('attDate').value=todayIso();
+  initCycleForDate(document.getElementById('attDate').value);
+  if(!document.getElementById('pStart').value)document.getElementById('pStart').value=CYCLE_DATES[0];
+  if(!document.getElementById('pEnd').value)document.getElementById('pEnd').value=CYCLE_DATES[11];
   try{
     const res=await rpc('POST',{
       api:'bootstrap',
-      date:document.getElementById('hdrDate').value,
-      project:document.getElementById('hdrProj').value||'ALL',
+      date:document.getElementById('attDate').value,
+      project:document.getElementById('projSel').value||'ALL',
       startDate:document.getElementById('pStart').value,
       endDate:document.getElementById('pEnd').value
     });
     if(!res||!res.ok){
       if(res&&res.authError){
-        if(res.code==='NOT_WHITELISTED'&&res.tgId){
-          hide('bootScreen');hide('loginScreen');hide('appHdr');hide('appMain');
-          document.getElementById('tgDeniedMsg').textContent=res.error;
-          document.getElementById('tgIdVal').value=res.tgId;
-          show('tgIdCopyWrap');show('tgDeniedScreen');
-        }else if(TG_INIT_DATA&&res.code==='BOT_TOKEN_MISSING'){
-          hide('bootScreen');hide('loginScreen');hide('appHdr');hide('appMain');
-          document.getElementById('tgDeniedMsg').textContent=res.error;
-          hide('tgIdCopyWrap');show('tgDeniedScreen');
-        }else{
-          TOKEN='';localStorage.removeItem('ATT_WEB_TOKEN');
-          showLogin(isInitial&&res.code==='LOGIN_REQUIRED'?'':(res.error||''));
-        }
+        TOKEN='';localStorage.removeItem('ATT_PWA_TOKEN');
+        showLogin(isInitial&&res.code==='LOGIN_REQUIRED'?'':(res.error||''));
         return false;
       }
-      toast((res&&res.error)||'Error loading data');
-      return false;
+      toast((res&&res.error)||'Failed to load');return false;
     }
-    S=res;
-    showApp();
-    render();
-    return true;
+    S=res;showApp();renderAll();return true;
   }catch(e){
     if(isInitial||!S)showLogin('Connection error: '+e.message);
-    else toast('Connection failed: '+e.message);
+    else toast('Connection error: '+e.message);
     return false;
   }
 }
 
-function hasCheckedInToday(){
-  if(!S||!Array.isArray(S.selfCheckins))return false;
-  const me=String((S.user&&S.user.name)||'').trim().toLowerCase();
-  return S.selfCheckins.some(g=>g.date===S.date&&(!me||String(g.by||'').trim().toLowerCase()===me));
-}
-
-/* ---- RENDER ---- */
-function render(){
+function renderAll(){
   const isAp=S.user.role==='APPROVER';
-  document.getElementById('syncPill').textContent=(S.authMethod==='telegram'?'✈️ TG Live':'🔒 Live');
-  document.getElementById('hdrSub').textContent=`${S.user.name} • ${isAp?'Approver':'Input Roll'}`;
-  const ps=document.getElementById('hdrProj'),pv=ps.value||'ALL';
-  ps.innerHTML=(S.user.isAllProjects?'<option value="ALL">🏗️ All</option>':'')+S.projects.map(p=>`<option value="${esc(p.code)}">🏗️ ${esc(p.code)}</option>`).join('');
+  document.getElementById('companyTitle').textContent=S.company;
+  document.getElementById('userMeta').textContent=`${S.user.name} (${isAp?'Manager':'Site Staff'}) • 1 USD = ${S.usdToKhrRate.toLocaleString()} ៛`;
+
+  const ps=document.getElementById('projSel'), pv=ps.value||'ALL';
+  ps.innerHTML=(S.user.isAllProjects?'<option value="ALL">All Projects</option>':'')+S.projects.map(p=>`<option value="${esc(p.code)}">${esc(p.name)}</option>`).join('');
   ps.value=S.user.isAllProjects?pv:(S.projects[0]?S.projects[0].code:'');
-  document.getElementById('pcProj').innerHTML=S.projects.map(p=>`<option value="${esc(p.code)}">${esc(p.code)}</option>`).join('');
-  document.getElementById('awProj').innerHTML=S.projects.map(p=>`<option value="${esc(p.code)}">${esc(p.code)}</option>`).join('');
+  document.getElementById('awProj').innerHTML=S.projects.map(p=>`<option value="${esc(p.code)}">${esc(p.name)}</option>`).join('');
+  document.getElementById('btnApproveAll').classList.toggle('hidden',!isAp);
 
-  const curP=ps.value||'ALL';
-  const sumL=S.projectSummary.filter(p=>curP==='ALL'||p.code===curP);
-  const sum=fn=>sumL.reduce((a,b)=>a+fn(b),0);
-  const totPres=sum(x=>x.presentToday),totRos=sum(x=>x.rosterCount),need=sum(x=>x.needToPay),paid=sum(x=>x.paidTotal),otH=sum(x=>x.otHoursTotal),otC=sum(x=>x.otCostTotal),brw=sum(x=>x.borrowTotal),cash=sum(x=>x.pettyCashOnHand),bud=sum(x=>x.laborBudget),rem=sum(x=>x.remainingCostLabor);
+  const pb=document.getElementById('pendBadge');
+  if(isAp&&S.pendingApprovals>0){pb.textContent=S.pendingApprovals+' Pending';pb.classList.remove('hidden');}
+  else pb.classList.add('hidden');
 
-  document.getElementById('heroKick').textContent=isAp?'CHECK & APPROVE MENU':'SITE ENGINEERING MENU';
-  document.getElementById('heroName').textContent=S.user.name;
-  document.getElementById('heroMeta').textContent=`${curP} • ${S.date} • 1$ = ${S.usdToKhrRate.toLocaleString()}៛`;
-  const gpsOk=hasCheckedInToday();
-  document.getElementById('heroPills').innerHTML=isAp
-    ?`<span class="h-pill" onclick="go('ap-att')">✅ ${S.attendanceLogs.filter(l=>l.approvalStatus==='Pending').length} Pend</span><span class="h-pill" onclick="go('ap-money')">📩 ${S.topUpRequests.filter(r=>r.status==='Pending').length} TopUp</span><span class="h-pill" onclick="openMergedPdf()">📊 Merged PDF</span>`
-    :`<span class="h-pill" onclick="go('in-gps')">📍 ${gpsOk?'GPS: Checked In ✓':'GPS: Not checked in'}</span><span class="h-pill" onclick="go('in-pay')">⏳ Need: ${$(need)}</span><span class="h-pill" onclick="go('in-cash')">💵 Cash: ${$(cash)}</span>`;
-
-  /* KPI Grid: Hidden for Site Engineering (Input View); Manager keeps ONLY Need Pay & Paid clickable */
-  const kGrid=document.getElementById('kpiGrid');
-  if(isAp){
-    kGrid.classList.remove('hidden');
-    kGrid.innerHTML=`
-      <div class="kpi static"><div class="kl">👷 Workers</div><div class="kv">${totPres}/${totRos}</div><div class="ks">${sumL.map(x=>x.code.slice(-1)+':'+x.presentToday).join(' • ')}</div></div>
-      <button type="button" class="kpi amber clickable" onclick="openDrill('need')"><div class="kl"><span>⏳ Need Pay</span><span>→</span></div><div class="kv">${$(need)}</div><div class="ks">View Proj A / B / C</div></button>
-      <button type="button" class="kpi green clickable" onclick="openDrill('paid')"><div class="kl"><span>✅ Paid</span><span>→</span></div><div class="kv">${$(paid)}</div><div class="ks">View Paid History</div></button>
-      <div class="kpi purple static"><div class="kl">⏱️ OT Total</div><div class="kv">${otH.toFixed(1)}h</div><div class="ks">${$(otC)}</div></div>
-      <div class="kpi red static"><div class="kl">💸 Borrow</div><div class="kv">${$(brw)}</div><div class="ks">${sumL.map(x=>x.code.slice(-1)+':'+$(x.borrowTotal)).join(' ')}</div></div>
-      <div class="kpi teal static"><div class="kl">📊 Rem Labor</div><div class="kv">${$(rem)}</div><div class="pbg"><div class="pfill" style="width:${bud?Math.min(100,Math.round((bud-rem)/bud*100)):0}%"></div></div></div>
-    `;
-  }else{
-    kGrid.classList.add('hidden');
-    kGrid.innerHTML='';
-  }
-
-  document.getElementById('menuList').innerHTML=isAp?`
-    <button type="button" class="mcard" onclick="go('ap-att')"><div class="micon">✅</div><div><div class="mtitle">2.1 Check Roll Clips</div><div class="msub">Proj A / B / C • Approve/Reject • Merge Summary PDF</div></div></button>
-    <button type="button" class="mcard green" onclick="go('ap-money')"><div class="micon">💰</div><div><div class="mtitle">2.2 Money Report</div><div class="msub">Budget • Top-Ups • Audit Payouts • CSV</div></div></button>
-  `:`
-    <button type="button" class="mcard" onclick="go('in-att')"><div class="micon">📋</div><div><div class="mtitle">1.1 Roll Call</div><div class="msub">${totPres}/${totRos} workers • Work • OT • Borrow • ⇄ Split</div></div></button>
-    <button type="button" class="mcard teal" onclick="go('in-gps')"><div class="micon">📍</div><div><div class="mtitle">1.2 Check-In</div><div class="msub">${gpsOk?'Checked in today ✓':'Take photo + GPS check-in (250m)'}</div></div></button>
-    <button type="button" class="mcard amber" onclick="go('in-pay')"><div class="micon">💵</div><div><div class="mtitle">1.3 Open Pay</div><div class="msub">${$(need)} unpaid • Cash Handover • ⚡ Early • Slips</div></div></button>
-    <button type="button" class="mcard green" onclick="go('in-cash')"><div class="micon">🏦</div><div><div class="mtitle">1.4 Petty Cash</div><div class="msub">${$(cash)} on hand • Req Top-Up</div></div></button>
-  `;
-
-  renderInAtt(curP);renderGps();renderInPay();renderInCash(cash);renderApAtt();renderMoney();
+  renderRollCall();
+  renderTwoWeekSummary();
+  renderSalTable();
+  renderHistTable();
 }
 
-/* ---- 1.1 ROLL CALL + BETTER SPLIT PROJECT ---- */
-function renderInAtt(curP){
+/* ==================== 1.1 ROLL CALL (7 COLUMNS, MERGED WORK / PROJECT) ==================== */
+function renderRollCall(){
+  const curP=document.getElementById('projSel').value||'ALL';
   const rows=S.rollWorkers.filter(w=>curP==='ALL'||w.project===curP||w.splitTo===curP);
-  document.getElementById('inAttBody').innerHTML=rows.map(w=>{
-    const wc=w.work>=1?'w1':(w.work>=.5?'w05':'w0');
-    const wl=w.splitTo?'0.5 / 0.5':(w.work>=1?'1.0 Full':(w.work>=.5?'0.5 Half':'0 Abs'));
-    const spLbl=w.splitTo?`⇄ ${w.project.replace('Project ','')}/${w.splitTo.replace('Project ','')}`:w.project.replace('Project ','Proj ');
-    const spCls=w.splitTo?'teal':'ghost';
-    return `<tr>
-      <td><b>${esc(w.id)}</b></td><td class="c">${av(w.photoUrl,w.name)}</td>
-      <td><b>${esc(w.name)}</b>${w.note?`<div style="font-size:10px;color:#64748b;">${esc(w.note)}</div>`:''}</td>
-      <td>${esc(w.nickname||'-')}</td>
-      <td class="c"><button type="button" class="wbtn ${wc}" onclick="cycW('${esc(w.id)}')">${wl}</button></td>
-      <td class="c"><input type="number" step=".5" min="0" class="inp-sm" style="width:52px;text-align:center;" value="${w.ot}" oninput="setWF('${esc(w.id)}','ot',this.value)"/></td>
-      <td class="r"><input type="number" min="0" class="inp-sm" style="width:60px;text-align:right;" value="${w.borrow}" oninput="setWF('${esc(w.id)}','borrow',this.value)"/></td>
-      <td class="c"><button type="button" class="btn sm ${spCls}" onclick="openSplit('${esc(w.id)}')">${esc(spLbl)}</button></td>
-    </tr>`;
-  }).join('')||'<tr><td colspan="8" class="c">No workers</td></tr>';
-}
-function cycW(id){const w=S.rollWorkers.find(x=>x.id===id);w.splitTo='';w.work=w.work>=1?.5:(w.work>=.5?0:1);if(w.work===0)w.ot=0;render();}
-function setWF(id,f,v){const w=S.rollWorkers.find(x=>x.id===id);if(w)w[f]=Number(v)||0;}
-function allFull(){S.rollWorkers.forEach(w=>{w.work=1;w.splitTo='';});render();}
+  let pres=0;
+  document.getElementById('rollBody').innerHTML=rows.map(w=>{
+    if(w.work>0)pres++;
+    let wpCls='wp-full', wpLbl=`1.0 • ${shortProj(w.project)}`;
+    if(w.splitTo){wpCls='wp-split';wpLbl=`1.0 • ⇄ ${tinyProj(w.project)}/${tinyProj(w.splitTo)}`;}
+    else if(w.work===0.5){wpCls='wp-half';wpLbl=`0.5 • ${shortProj(w.project)}`;}
+    else if(w.work<=0){wpCls='wp-abs';wpLbl='0 • Absent';}
 
-function openSplit(id){
-  const w=S.rollWorkers.find(x=>x.id===id);
-  if(!w)return;
-  SPLIT_WID=id;
-  document.getElementById('splitWho').textContent=`${w.id} • ${w.name} ($${w.dailyRate}/d • $${w.otRate}/h OT)`;
-  document.getElementById('spNoteInp').value=w.note||'';
+    return `<tr>
+      <td><strong>${esc(w.id)}</strong></td>
+      <td class="c"><div class="av">${ini(w.name)}</div></td>
+      <td><strong>${esc(w.name)}</strong>${w.note?`<div style="font-size:11px;color:#64748b;">${esc(w.note)}</div>`:''}</td>
+      <td>${esc(w.nickname||'-')}</td>
+      <td class="c"><button type="button" class="wp-btn ${wpCls}" onclick="openWp('${esc(w.id)}')">${esc(wpLbl)}</button></td>
+      <td class="c"><input type="number" step="0.5" min="0" max="16" class="num-inp" value="${w.ot}" oninput="setRollVal('${esc(w.id)}','ot',this.value)" /></td>
+      <td class="r"><input type="number" step="1" min="0" class="num-inp r" value="${w.borrow}" oninput="setRollVal('${esc(w.id)}','borrow',this.value)" /></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="c" style="padding:18px;color:#64748b;">No workers found. Click "+ Worker" to add one.</td></tr>';
+
+  document.getElementById('cntAtt').textContent=`${pres}/${rows.length}`;
+}
+
+function setRollVal(wid,field,val){
+  const w=S.rollWorkers.find(x=>x.id===wid);if(!w)return;
+  w[field]=Number(val)||0;
+  renderTwoWeekSummary();
+}
+function markAllFull(){
+  S.rollWorkers.forEach(w=>{w.work=1;w.splitTo='';});
+  renderRollCall();renderTwoWeekSummary();
+  toast('All workers set to 1.0 Full');
+}
+async function copyYesterday(){
+  const r=await rpc('POST',{api:'yesterday_attendance',date:S.date,project:document.getElementById('projSel').value});
+  if(!r||!r.ok){toast((r&&r.message)||'No previous day record found');return;}
+  const map={};(r.items||[]).forEach(i=>map[i.id]=i);
+  S.rollWorkers.forEach(w=>{if(map[w.id]){w.work=map[w.id].work;if(map[w.id].project)w.project=map[w.id].project;w.splitTo=map[w.id].splitTo||'';w.ot=0;w.borrow=0;}});
+  renderRollCall();renderTwoWeekSummary();
+  toast('Copied roll call from '+r.sourceDate);
+}
+
+/* ---- 4-MODE WORK / PROJECT MODAL ---- */
+function openWp(wid){
+  const w=S.rollWorkers.find(x=>x.id===wid);if(!w)return;
+  WP_WID=wid;
+  document.getElementById('wpWho').textContent=`${w.id} • ${w.name} ($${w.dailyRate}/d • $${w.otRate}/h OT)`;
+  document.getElementById('wpNote').value=w.note||'';
   const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
-  const otherDefault=(allP.find(p=>p.code!==w.project)||allP[0]||{}).code||'';
-  SP_STATE={
-    mode:w.splitTo?'split':'full',
+  const alt=(allP.find(p=>p.code!==w.project)||allP[0]||{}).code||'';
+  WP={
+    mode:w.splitTo?'split':(w.work<=0?'abs':(w.work===0.5?'half':'full')),
     am:w.project,
-    pm:w.splitTo||otherDefault
+    pm:w.splitTo||alt
   };
-  renderSplitModal();
-  show('splitMod');
+  renderWpModal();
+  show('wpMod');
 }
-function setSplitMode(mode){
-  SP_STATE.mode=mode;
+function setWpMode(mode){
+  WP.mode=mode;
   const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
-  if(mode==='split'&&(!SP_STATE.pm||SP_STATE.pm===SP_STATE.am)){
-    const alt=allP.find(p=>p.code!==SP_STATE.am);
-    SP_STATE.pm=alt?alt.code:'';
+  if(mode==='split'&&(!WP.pm||WP.pm===WP.am)){
+    const alt=allP.find(p=>p.code!==WP.am);
+    WP.pm=alt?alt.code:'';
   }
-  renderSplitModal();
+  renderWpModal();
 }
-function pickSplitProj(slot,code){
-  if(slot==='full'){SP_STATE.am=code;}
-  else if(slot==='am'){
-    SP_STATE.am=code;
-    if(SP_STATE.pm===code){
+function pickWpProj(slot,code){
+  if(slot==='single'||slot==='am'){
+    WP.am=code;
+    if(WP.pm===code){
       const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
       const alt=allP.find(p=>p.code!==code);
-      SP_STATE.pm=alt?alt.code:'';
+      WP.pm=alt?alt.code:'';
     }
-  }else if(slot==='pm'){SP_STATE.pm=code;}
-  renderSplitModal();
+  }else if(slot==='pm'){WP.pm=code;}
+  renderWpModal();
 }
-function renderSplitModal(){
-  const w=S.rollWorkers.find(x=>x.id===SPLIT_WID);
+function renderWpModal(){
+  const w=S.rollWorkers.find(x=>x.id===WP_WID);
   const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
-  const allowedMain=S.user.isAllProjects?allP:S.projects;
-  const isSplit=SP_STATE.mode==='split';
-  document.getElementById('spModeFull').className=isSplit?'':'on';
-  document.getElementById('spModeSplit').className=isSplit?'on':'';
-  document.getElementById('spFullWrap').classList.toggle('hidden',isSplit);
-  document.getElementById('spSplitWrap').classList.toggle('hidden',!isSplit);
+  const mainP=S.user.isAllProjects?allP:S.projects;
+  ['full','half','split','abs'].forEach(m=>{
+    const id='m'+m.charAt(0).toUpperCase()+m.slice(1);
+    document.getElementById(id).classList.toggle('on',WP.mode===m);
+  });
+  document.getElementById('wpSingleWrap').classList.toggle('hidden',WP.mode==='split'||WP.mode==='abs');
+  document.getElementById('wpSplitWrap').classList.toggle('hidden',WP.mode!=='split');
 
-  document.getElementById('spFullChips').innerHTML=allowedMain.map(p=>
-    `<button type="button" class="chip ${SP_STATE.am===p.code?'on-blue':''}" onclick="pickSplitProj('full','${esc(p.code)}')">🏗️ ${esc(p.code)}</button>`
+  document.getElementById('wpSingleChips').innerHTML=mainP.map(p=>
+    `<button type="button" class="chip ${WP.am===p.code?'on-blue':''}" onclick="pickWpProj('single','${esc(p.code)}')">${esc(p.code)}</button>`
   ).join('');
-  document.getElementById('spAmChips').innerHTML=allowedMain.map(p=>
-    `<button type="button" class="chip ${SP_STATE.am===p.code?'on-blue':''}" onclick="pickSplitProj('am','${esc(p.code)}')">☀️ ${esc(p.code)}</button>`
+  document.getElementById('wpAmChips').innerHTML=mainP.map(p=>
+    `<button type="button" class="chip ${WP.am===p.code?'on-blue':''}" onclick="pickWpProj('am','${esc(p.code)}')">AM: ${esc(p.code)}</button>`
   ).join('');
-  document.getElementById('spPmChips').innerHTML=allP.filter(p=>p.code!==SP_STATE.am).map(p=>
-    `<button type="button" class="chip ${SP_STATE.pm===p.code?'on':''}" onclick="pickSplitProj('pm','${esc(p.code)}')">🌤️ ${esc(p.code)}</button>`
-  ).join('')||'<span style="font-size:12px;color:#64748b;">Add a second project in Projects sheet to split.</span>';
+  document.getElementById('wpPmChips').innerHTML=allP.filter(p=>p.code!==WP.am).map(p=>
+    `<button type="button" class="chip ${WP.pm===p.code?'on-teal':''}" onclick="pickWpProj('pm','${esc(p.code)}')">PM: ${esc(p.code)}</button>`
+  ).join('')||'<span style="font-size:12px;color:#64748b;">Add another project in Google Sheets to split.</span>';
 
   const dr=w?w.dailyRate:12, or=w?w.otRate:2.5, ot=w?Number(w.ot)||0:0;
-  const gross=dr+ot*or;
-  const prev=document.getElementById('spCostPreview');
-  if(isSplit&&SP_STATE.pm){
-    const half=gross/2;
-    prev.innerHTML=`<b>Cost Split Preview (1.0d + ${ot}h OT = ${$(gross)}):</b><br/>• <b>${esc(SP_STATE.am)}</b> (AM): 0.5d → <b>${$(half)}</b><br/>• <b>${esc(SP_STATE.pm)}</b> (PM): 0.5d → <b>${$(half)}</b>`;
-  }else{
-    prev.innerHTML=`<b>Full Day Preview:</b><br/>• <b>${esc(SP_STATE.am)}</b>: 1.0d + ${ot}h OT → <b>${$(gross)}</b>`;
-  }
+  const prev=document.getElementById('wpPreview');
+  if(WP.mode==='abs')prev.innerHTML='<strong>Absent (0 days):</strong> $0.00 today (OT reset to 0).';
+  else if(WP.mode==='half')prev.innerHTML=`<strong>Half Day (0.5):</strong> ${esc(WP.am)} → <strong>${$(dr*0.5+ot*or)}</strong>`;
+  else if(WP.mode==='split'&&WP.pm){
+    const half=(dr+ot*or)/2;
+    prev.innerHTML=`<strong>Split Shift (1.0 day total):</strong><br/>• ${esc(WP.am)} (AM): ${$(half)}<br/>• ${esc(WP.pm)} (PM): ${$(half)}`;
+  }else prev.innerHTML=`<strong>Full Day (1.0):</strong> ${esc(WP.am)} → <strong>${$(dr+ot*or)}</strong>`;
 }
-function applySplit(){
-  const w=S.rollWorkers.find(x=>x.id===SPLIT_WID);
-  if(!w)return;
-  w.project=SP_STATE.am||w.project;
-  w.note=document.getElementById('spNoteInp').value.trim();
-  if(SP_STATE.mode==='split'&&SP_STATE.pm&&SP_STATE.pm!==w.project){
-    w.splitTo=SP_STATE.pm;
-    w.work=1;
-  }else{
-    w.splitTo='';
-  }
-  hide('splitMod');
-  render();
+function applyWp(){
+  const w=S.rollWorkers.find(x=>x.id===WP_WID);if(!w)return;
+  w.note=document.getElementById('wpNote').value.trim();
+  if(WP.mode==='abs'){w.work=0;w.ot=0;w.splitTo='';}
+  else if(WP.mode==='half'){w.work=0.5;w.project=WP.am||w.project;w.splitTo='';}
+  else if(WP.mode==='split'&&WP.pm&&WP.pm!==WP.am){w.work=1;w.project=WP.am;w.splitTo=WP.pm;}
+  else{w.work=1;w.project=WP.am||w.project;w.splitTo='';}
+  hide('wpMod');renderRollCall();renderTwoWeekSummary();
 }
 
-async function repeatPrev(){const r=await rpc('POST',{api:'yesterday_attendance',date:S.date,project:document.getElementById('hdrProj').value});if(!r.ok){toast('No prev day');return;}const m={};r.items.forEach(i=>m[i.id]=i);S.rollWorkers.forEach(w=>{if(m[w.id]){w.work=m[w.id].work;w.splitTo=m[w.id].splitTo||'';w.ot=0;w.borrow=0;}});render();toast('Copied '+r.sourceDate);}
-
-/* GPS Check-In Guard + Anti-Spam Confirm for Save & Send PDF */
-function requestSaveAndSendPdf(btn){
-  if(!hasCheckedInToday()){
-    document.getElementById('gpsWarnDate').textContent=S.date;
-    show('gpsWarnMod');
-    return;
-  }
-  const curP=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-  askConfirm(
-    '📄 Send Daily Attendance PDF?',
-    `This will save today's roll call (<b>${esc(S.date)}</b>) for <b>${esc(curP)}</b> and send the PDF to your Telegram group.<br/>Are you sure?`,
-    '📄 Yes, Save & Send',
-    'teal',
-    ()=>saveRoll(true,btn)
-  );
-}
-
-async function saveRoll(makePdf,btn){
+async function saveAttendance(btn){
   if(btn)btn.disabled=true;
   try{
-    const items=S.rollWorkers.map(w=>({id:w.id,work:w.work,ot:w.ot,borrow:w.borrow,project:w.project,splitTo:w.splitTo,note:w.note||''}));
-    const r=await rpc('POST',{api:'save_attendance',clientReqId:'R'+Date.now(),date:S.date,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,items,makePdf});
-    if(r&&r.ok){S=r;render();toast(r.message||'Saved!');if(makePdf){if(r.pdfUrl)window.open(r.pdfUrl,'_blank');else openDailyPdf(document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value);}}
+    const curP=document.getElementById('projSel').value||'ALL';
+    const items=S.rollWorkers.filter(w=>curP==='ALL'||w.project===curP||w.splitTo===curP)
+      .map(w=>({id:w.id,work:w.work,ot:w.ot,borrow:w.borrow,project:w.project,splitTo:w.splitTo,note:w.note||''}));
+    const r=await rpc('POST',{
+      api:'save_attendance',clientReqId:'ATT'+Date.now(),
+      date:S.date,projectFilter:curP,
+      startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,
+      items
+    });
+    if(r&&r.ok){S=r;renderAll();toast(r.message||'Saved!');}
     else toast((r&&r.message)||'Save failed');
   }finally{if(btn)btn.disabled=false;}
 }
-function openAddW(){WORKER_B64='';document.getElementById('awName').value='';document.getElementById('awNick').value='';document.getElementById('awPhoto').value='';show('addWMod');}
-function readWorkerPhoto(inp){compressImg(inp.files&&inp.files[0],220,b=>{WORKER_B64=b;});}
-async function saveNewW(btn){
-  const name=document.getElementById('awName').value.trim();if(!name){toast('Enter name');return;}
+
+async function approveAllToday(btn){
+  const curP=document.getElementById('projSel').value||'ALL';
+  const ids=S.rollWorkers.filter(w=>(curP==='ALL'||w.project===curP||w.splitTo===curP)&&w.logId&&w.approvalStatus!=='Approved').map(w=>w.logId);
+  if(!ids.length){toast('All saved rows for today are already approved.');return;}
   if(btn)btn.disabled=true;
   try{
-    const r=await rpc('POST',{api:'add_worker',clientReqId:'W'+Date.now(),date:S.date,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,name,nickname:document.getElementById('awNick').value.trim(),dailyRate:Number(document.getElementById('awRate').value)||12,otRate:Number(document.getElementById('awOt').value)||2.5,project:document.getElementById('awProj').value,photoBase64:WORKER_B64});
-    if(r&&r.ok){S=r;hide('addWMod');render();toast(r.message);}
+    const r=await rpc('POST',{api:'approve_attendance',clientReqId:'APA'+Date.now(),date:S.date,projectFilter:curP,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,logIds:ids,decision:'Approved'});
+    if(r&&r.ok){S=r;renderAll();toast(r.message);}
   }finally{if(btn)btn.disabled=false;}
 }
 
-/* ---- 1.2 SELF PHOTO & GPS CHECK-IN ---- */
-function stampAndCompressCheckIn(file,cb){
-  if(!file){cb('');return;}
-  const r=new FileReader();
-  r.onload=ev=>{
-    const im=new Image();
-    im.onload=()=>{
-      const maxPx=720, sc=Math.min(1,maxPx/Math.max(im.width,im.height));
-      const w=Math.round(im.width*sc), h=Math.round(im.height*sc);
-      const c=document.createElement('canvas'); c.width=w; c.height=h;
-      const ctx=c.getContext('2d');
-      ctx.drawImage(im,0,0,w,h);
-      const proj=document.getElementById('hdrProj').value==='ALL'?(S&&S.projects&&S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-      const who=(S&&S.user&&S.user.name)?S.user.name:'Staff';
-      const ts=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-      const barH=Math.max(30,Math.round(h*0.075));
-      ctx.fillStyle='rgba(15,23,42,0.72)';
-      ctx.fillRect(0,h-barH,w,barH);
-      ctx.fillStyle='#ffffff';
-      ctx.font='700 '+Math.max(12,Math.round(barH*0.46))+'px sans-serif';
-      ctx.textBaseline='middle';
-      ctx.fillText(`${iso(0)} ${ts}  •  ${proj}  •  ${who}`,10,h-barH/2);
-      cb(c.toDataURL('image/jpeg',0.78));
+/* ==================== 2-WEEK PAYROLL SUMMARY MATRIX ==================== */
+function buildTwoWeekData(){
+  const curP=document.getElementById('projSel').value||'ALL';
+  const logMap={};
+  (S.attendanceLogs||[]).forEach(l=>{
+    if(l.approvalStatus==='Rejected')return;
+    logMap[l.workerId+'|'+l.date]=l;
+  });
+  // Overlay live unsaved edits from 1.1 Roll Call for S.date
+  (S.rollWorkers||[]).forEach(w=>{
+    logMap[w.id+'|'+S.date]={
+      workerId:w.id,date:S.date,work:w.work,ot:Number(w.ot)||0,borrow:Number(w.borrow)||0,
+      project:w.project,splitTo:w.splitTo,dailyRate:w.dailyRate,otRate:w.otRate
     };
-    im.src=ev.target.result;
-  };
-  r.readAsDataURL(file);
-}
-function handleCheckInPhoto(inp){
-  const f=inp.files&&inp.files[0];
-  if(!f)return;
-  stampAndCompressCheckIn(f,b64=>{
-    GPS_PHOTO_B64=b64;
-    const box=document.getElementById('ciPhotoBox');
-    box.classList.remove('err');
-    box.classList.add('ready');
-    document.getElementById('ciPhotoPreviewImg').src=b64;
-    hide('ciPhotoEmpty');
-    show('ciPhotoPreviewWrap');
+  });
+
+  const workers=(S.rollWorkers||[]).filter(w=>{
+    if(curP==='ALL')return true;
+    if(w.project===curP||w.splitTo===curP)return true;
+    return CYCLE_DATES.some(d=>{const l=logMap[w.id+'|'+d];return l&&(l.project===curP||l.splitTo===curP);});
+  });
+
+  return workers.map(w=>{
+    let days=0, ot=0, brw=0, gross=0;
+    const cells=CYCLE_DATES.map(d=>{
+      const l=logMap[w.id+'|'+d];
+      if(!l)return{val:null,ot:0,brw:0,tip:d};
+      if(curP!=='ALL'&&l.project!==curP&&l.splitTo!==curP)return{val:null,ot:0,brw:0,tip:d};
+      const share=(curP!=='ALL'&&l.splitTo)?0.5:1;
+      const effW=Math.round((Number(l.work)||0)*share*10)/10;
+      const effO=Math.round((Number(l.ot)||0)*share*10)/10;
+      const effB=(curP==='ALL'||l.project===curP)?(Number(l.borrow)||0):0;
+      days+=effW; ot+=effO; brw+=effB;
+      gross+=effW*(l.dailyRate||w.dailyRate)+effO*(l.otRate||w.otRate);
+      const tip=d+(l.splitTo?` (${l.project} + ${l.splitTo})`:` (${l.project})`)+(effO?` • OT ${effO}h`:'')+(effB?` • Brw $${effB}`:'');
+      return{val:effW,ot:effO,brw:effB,tip};
+    });
+    const finalMoney=Math.max(0,Math.round((gross-brw)*100)/100);
+    return{w,cells,days:Math.round(days*10)/10,ot:Math.round(ot*10)/10,brw:Math.round(brw*100)/100,finalMoney};
   });
 }
-function clearCheckInPhoto(){
-  GPS_PHOTO_B64='';
-  document.getElementById('gpsSelfieInp').value='';
-  document.getElementById('gpsSiteCamInp').value='';
-  const box=document.getElementById('ciPhotoBox');
-  box.classList.remove('ready','err');
-  hide('ciPhotoPreviewWrap');
-  show('ciPhotoEmpty');
-}
-function viewCheckInPhoto(url,title,meta){
-  if(!url)return;
-  document.getElementById('pvTitle').textContent='📷 '+(title||'Check-In Photo');
-  document.getElementById('pvImg').src=url;
-  document.getElementById('pvMeta').textContent=meta||'';
-  show('photoViewMod');
-}
-function photoThumbHtml(g){
-  if(!g.photoUrl)return '<span style="color:#94a3b8;">—</span>';
-  const meta=`${g.date} ${g.time} • ${g.project} • ${g.gpsStatus}`;
-  return `<img class="ci-thumb" src="${esc(g.photoUrl)}" alt="Photo" onclick="viewCheckInPhoto('${esc(g.photoUrl)}','${esc(g.by||'Check-In')}','${esc(meta)}')" />`;
-}
-function renderGps(){
-  const t=S.selfCheckins.find(g=>g.date===S.date&&(!S.user.name||String(g.by||'').toLowerCase()===S.user.name.toLowerCase()));
-  const p=document.getElementById('gpsPill');p.className='pill '+(t?'g':'a');p.textContent=t?`${t.time} • ${t.gpsStatus}`:'Not checked in';
-  document.getElementById('gpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td class="c">${photoThumbHtml(g)}</td><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="5" class="c">-</td></tr>';
-}
-function doCheckIn(btn){
-  if(!GPS_PHOTO_B64){
-    document.getElementById('ciPhotoBox').classList.add('err');
-    toast('📷 Please take a check-in photo first!');
-    return;
-  }
-  if(btn){btn.disabled=true;btn.textContent='📍 Getting GPS & Uploading...';}
-  const send=async(lat,lng)=>{
-    try{
-      const r=await rpc('POST',{
-        api:'self_checkin',
-        clientReqId:'G'+Date.now(),
-        date:S.date,
-        project:document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value,
-        note:document.getElementById('gpsNote').value,
-        photoBase64:GPS_PHOTO_B64,
-        lat,lng
-      });
-      if(r&&r.ok){
-        S=r;
-        clearCheckInPhoto();
-        document.getElementById('gpsNote').value='';
-        render();
-        toast(r.message||'Checked in with photo!');
-      }else{
-        toast((r&&r.message)||'Check-in failed');
-      }
-    }finally{
-      if(btn){btn.disabled=false;btn.textContent='📍 Check In with Photo';}
-    }
-  };
-  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>send(p.coords.latitude,p.coords.longitude),()=>send(null,null),{enableHighAccuracy:true,timeout:7000});else send(null,null);
+
+function renderTwoWeekSummary(){
+  document.getElementById('cycleLabel').textContent=`${CYCLE_DATES[0]} → ${CYCLE_DATES[11]}`;
+  document.getElementById('thW1').textContent=`WEEK 01 (${CYCLE_DATES[0].slice(5)} – ${CYCLE_DATES[5].slice(5)})`;
+  document.getElementById('thW2').textContent=`WEEK 02 (${CYCLE_DATES[6].slice(5)} – ${CYCLE_DATES[11].slice(5)})`;
+
+  const activeIdx=CYCLE_DATES.indexOf(S.date);
+  const subThs=document.querySelectorAll('#daySubRow .th-day');
+  subThs.forEach((th,i)=>{
+    th.classList.toggle('active-col',i===activeIdx);
+    th.title=CYCLE_DATES[i]||'';
+  });
+
+  const data=buildTwoWeekData();
+  const colTotals=new Array(12).fill(0);
+  let tDays=0,tBrw=0,tOt=0,tMoney=0;
+
+  document.getElementById('sumBody').innerHTML=data.map(row=>{
+    tDays+=row.days;tBrw+=row.brw;tOt+=row.ot;tMoney+=row.finalMoney;
+    const tds=row.cells.map((c,i)=>{
+      if(c.val!=null)colTotals[i]+=c.val;
+      const cls=c.val==null?'d-abs':(c.val>=1?'d-full':(c.val>0?'d-half':'d-abs'));
+      const txt=c.val==null?'—':fmtNum(c.val);
+      return `<td class="td-day ${cls} ${i===activeIdx?'active-col':''}" title="${esc(c.tip)}" onclick="pickDayIdx(${i})">${txt}${c.ot>0?'<span class="dot-ot"></span>':''}${c.brw>0?'<span class="dot-brw"></span>':''}</td>`;
+    }).join('');
+    return `<tr>
+      <td><strong>${esc(row.w.id)}</strong></td>
+      <td><strong>${esc(row.w.name)}</strong>${row.w.nickname?` <span style="color:#64748b;">(${esc(row.w.nickname)})</span>`:''}</td>
+      <td class="r num">$${row.w.dailyRate}</td>
+      ${tds}
+      <td class="c num"><strong>${fmtNum(row.days)}</strong></td>
+      <td class="r num" style="color:${row.brw>0?'var(--red)':'#64748b'};">${$(row.brw)}</td>
+      <td class="c num" style="color:${row.ot>0?'var(--accent)':'#64748b'};">${fmtNum(row.ot)}h</td>
+      <td class="r num" style="color:var(--green);"><strong>${$(row.finalMoney)}</strong></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="19" class="c" style="padding:18px;color:#64748b;">No workers in this project.</td></tr>';
+
+  document.getElementById('sumFoot').innerHTML=`<tr>
+    <td colspan="3">TOTAL (${data.length} Workers)</td>
+    ${colTotals.map((v,i)=>`<td class="c num ${i===activeIdx?'active-col':''}">${fmtNum(v)}</td>`).join('')}
+    <td class="c num">${fmtNum(tDays)}</td>
+    <td class="r num" style="color:var(--red);">${$(tBrw)}</td>
+    <td class="c num">${fmtNum(tOt)}h</td>
+    <td class="r num" style="color:var(--green);">${$(tMoney)}</td>
+  </tr>`;
+  document.getElementById('sumKhrFoot').textContent=`2-Week Total: ${$(tMoney)} (${khr(tMoney*S.usdToKhrRate)})`;
 }
 
-/* ---- 1.3 OPEN PAY WITH CONFIRM ALERTS ---- */
-function renderInPay(){
-  document.getElementById('inPayBody').innerHTML=S.payrollRows.map((r,i)=>{
-    const un=r.needToPayUsd>0;if(SEL_PAY[r.id]===undefined)SEL_PAY[r.id]=un;
+/* ==================== TAB 2: OPEN SALARY ==================== */
+function renderSalTable(){
+  const rows=S.payrollRows||[];
+  let tDays=0,tOt=0,tGross=0,tBrw=0,tPaid=0,tNeed=0,unpaidCnt=0;
+  document.getElementById('salBody').innerHTML=rows.map((r,idx)=>{
+    const isUnpaid=r.needToPayUsd>0;
+    if(SEL_SAL[r.id]===undefined)SEL_SAL[r.id]=isUnpaid;
+    if(isUnpaid)unpaidCnt++;
+    tDays+=r.workDays;tOt+=r.otHours;tGross+=r.grossUsd;tBrw+=r.borrowUsd;tPaid+=r.paidUsd;tNeed+=r.needToPayUsd;
+    const stCls=r.status==='PAID'?'g':(r.status==='PARTIAL'?'b':'a');
     return `<tr>
-      <td class="c"><input type="checkbox" ${SEL_PAY[r.id]&&un?'checked':''} ${un?'':'disabled'} onchange="SEL_PAY['${esc(r.id)}']=this.checked"/></td>
-      <td><b>${esc(r.id)}</b></td><td><b>${esc(r.name)}</b></td><td class="c">${r.workDays.toFixed(1)}</td><td class="c">${r.otHours.toFixed(1)}h</td>
-      <td class="r">${$(r.grossUsd)}</td><td class="r" style="color:var(--red)">${$(r.borrowUsd)}</td>
-      <td class="r"><b>${$(r.needToPayUsd)}</b></td><td class="c"><span class="pill ${r.status==='PAID'?'g':'a'}">${r.status}</span></td>
-      <td class="c"><button type="button" class="btn sm ghost" onclick="showSlip(${i})">🧾</button></td>
+      <td class="c no-print"><input type="checkbox" ${SEL_SAL[r.id]&&isUnpaid?'checked':''} ${isUnpaid?'':'disabled'} onchange="SEL_SAL['${esc(r.id)}']=this.checked;updateSalSelInfo();" /></td>
+      <td><strong>${esc(r.id)}</strong></td>
+      <td><strong>${esc(r.name)}</strong>${r.nickname?` <span style="color:#64748b;">(${esc(r.nickname)})</span>`:''}</td>
+      <td>${esc(r.project)}</td>
+      <td class="c num">${fmtNum(r.workDays)}</td>
+      <td class="c num">${fmtNum(r.otHours)}</td>
+      <td class="r num">${$(r.grossUsd)}</td>
+      <td class="r num" style="color:var(--red);">${$(r.borrowUsd)}</td>
+      <td class="r num" style="color:var(--green);">${$(r.paidUsd)}</td>
+      <td class="r num"><strong>${$(r.needToPayUsd)}</strong></td>
+      <td class="r num">${khr(r.netKhr)}</td>
+      <td class="c"><span class="tag ${stCls}">${esc(r.status)}</span></td>
+      <td class="c no-print" style="white-space:nowrap;">
+        ${isUnpaid?`<button type="button" class="btn sm green" onclick="openSalaryModal(['${esc(r.id)}'])">Pay</button> `:''}
+        <button type="button" class="btn sm ghost" onclick="showSlip(${idx})">Slip</button>
+      </td>
     </tr>`;
-  }).join('')||'<tr><td colspan="10" class="c">No records</td></tr>';
+  }).join('')||'<tr><td colspan="13" class="c" style="padding:18px;color:#64748b;">No saved attendance records in this period yet.</td></tr>';
+
+  document.getElementById('salFoot').innerHTML=`<tr>
+    <td colspan="4">TOTAL (${rows.length} Workers)</td>
+    <td class="c num">${fmtNum(tDays)}</td>
+    <td class="c num">${fmtNum(tOt)}</td>
+    <td class="r num">${$(tGross)}</td>
+    <td class="r num" style="color:var(--red);">${$(tBrw)}</td>
+    <td class="r num" style="color:var(--green);">${$(tPaid)}</td>
+    <td class="r num">${$(tNeed)}</td>
+    <td class="r num">${khr(tNeed*S.usdToKhrRate)}</td>
+    <td colspan="2"></td>
+  </tr>`;
+
+  document.getElementById('cntSal').textContent=$(tNeed);
+  document.getElementById('salSumStrip').innerHTML=`
+    <div class="sum-cell"><div class="sum-k">Unpaid Workers</div><div class="sum-v num">${unpaidCnt} / ${rows.length}</div><div class="sum-s">${S.periodStart} to ${S.periodEnd}</div></div>
+    <div class="sum-cell"><div class="sum-k">Gross Labor</div><div class="sum-v num">${$(tGross)}</div><div class="sum-s">${fmtNum(tDays)}d + ${fmtNum(tOt)}h OT</div></div>
+    <div class="sum-cell"><div class="sum-k">Less Borrow</div><div class="sum-v num" style="color:var(--red);">${$(tBrw)}</div><div class="sum-s">Already Paid: ${$(tPaid)}</div></div>
+    <div class="sum-cell"><div class="sum-k">Final Money to Pay</div><div class="sum-v num" style="color:var(--green);">${$(tNeed)}</div><div class="sum-s">${khr(tNeed*S.usdToKhrRate)}</div></div>
+  `;
+  updateSalSelInfo();
 }
-function getSelectedUnpaid(){
-  const ids=Object.keys(SEL_PAY).filter(k=>SEL_PAY[k]);
-  const rows=S.payrollRows.filter(r=>ids.includes(r.id)&&r.needToPayUsd>0);
+
+function toggleAllSal(checked){(S.payrollRows||[]).forEach(r=>{if(r.needToPayUsd>0)SEL_SAL[r.id]=checked;});renderSalTable();}
+function updateSalSelInfo(){
+  const sel=(S.payrollRows||[]).filter(r=>SEL_SAL[r.id]&&r.needToPayUsd>0);
+  const tot=sel.reduce((a,b)=>a+b.needToPayUsd,0);
+  document.getElementById('salSelInfo').textContent=`Selected: ${sel.length} worker(s) — ${$(tot)} (${khr(tot*S.usdToKhrRate)})`;
+  document.getElementById('btnOpenSalary').disabled=sel.length===0;
+}
+function openSalaryModal(specificIds){
+  const rows=specificIds
+    ?(S.payrollRows||[]).filter(r=>specificIds.includes(r.id)&&r.needToPayUsd>0)
+    :(S.payrollRows||[]).filter(r=>SEL_SAL[r.id]&&r.needToPayUsd>0);
+  if(!rows.length){toast('No unpaid workers selected.');return;}
+  PAY_TARGET_IDS=rows.map(r=>r.id);
   const tot=rows.reduce((a,b)=>a+b.needToPayUsd,0);
-  return{ids:rows.map(r=>r.id),rows,tot};
-}
-function openPayModal(early){
-  window._earlyFlag=early;PROOF_B64='';
-  document.getElementById('payPhoto').value='';document.getElementById('proofPrev').innerHTML='';
-  const sel=getSelectedUnpaid();
-  if(!sel.rows.length){toast('Select at least 1 unpaid worker first');return;}
-  document.getElementById('payModTitle').textContent=early?'⚡ Early Payroll':'💵 Open Money';
-  document.getElementById('payModSum').innerHTML=`Workers: <b>${sel.rows.length}</b> • Net: <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)})`;
+  document.getElementById('paySummary').innerHTML=
+    `<div><strong>Workers (${rows.length}):</strong> ${rows.map(r=>esc(r.name)+' ('+$(r.needToPayUsd)+')').join(', ')}</div>`+
+    `<div style="margin-top:6px;"><strong>Period:</strong> ${esc(S.periodStart)} to ${esc(S.periodEnd)}</div>`+
+    `<div style="margin-top:6px;font-size:14px;"><strong>Total Final Money:</strong> <span style="color:var(--green);">${$(tot)} (${khr(tot*S.usdToKhrRate)})</span></div>`;
+  document.getElementById('payNote').value='';
   show('payMod');
 }
-function readProof(inp){compressImg(inp.files&&inp.files[0],520,b=>{PROOF_B64=b;document.getElementById('proofPrev').innerHTML=b?`<img src="${b}" style="max-height:70px;border-radius:8px;border:1px solid #cbd5e1;"/>`:'';});}
-
-function confirmOpenMoney(btn){
-  const sel=getSelectedUnpaid();
-  if(!sel.rows.length){toast('Select unpaid worker(s)');return;}
-  askConfirm(
-    '💵 Confirm Open Money (Cash)?',
-    `Pay <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)}) to <b>${sel.rows.length} worker(s)</b> from Petty Cash?<br/>This will deduct cash and send a payout PDF to Telegram.`,
-    '💵 Yes, Pay Cash Now',
-    'teal',
-    ()=>execOpenMoney(btn)
-  );
-}
-function confirmSubmitBatch(early,btn){
-  const sel=getSelectedUnpaid();
-  if(!sel.rows.length){toast('Select unpaid worker(s)');return;}
-  askConfirm(
-    '📤 Confirm Send to Manager?',
-    `Submit <b>${early?'⚡ Early':'Regular'} Payroll</b> for <b>${sel.rows.length} worker(s)</b> totaling <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)})?<br/>This will send an approval request PDF to Telegram.`,
-    '📤 Yes, Send to Mgr',
-    '',
-    ()=>submitBatch(early,btn)
-  );
-}
-async function execOpenMoney(btn){
-  if(btn)btn.disabled=true;
+async function executeOpenSalary(btn){
+  if(!PAY_TARGET_IDS.length)return;
+  if(btn){btn.disabled=true;btn.textContent='Processing...';}
   try{
-    const sel=getSelectedUnpaid();
-    const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-    const r=await rpc('POST',{api:'open_money_now',clientReqId:'OP'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:sel.ids,early:window._earlyFlag,note:document.getElementById('payNote').value,proofBase64:PROOF_B64});
-    if(r&&r.ok){S=r;hide('payMod');render();toast(r.message);if(r.pdfUrl)window.open(r.pdfUrl,'_blank');}else toast((r&&r.message)||'Failed');
-  }finally{if(btn)btn.disabled=false;}
-}
-async function submitBatch(early,btn){
-  if(btn)btn.disabled=true;
-  try{
-    const sel=getSelectedUnpaid();
-    const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-    const r=await rpc('POST',{api:'submit_payroll_batch',clientReqId:'SB'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:sel.ids,early:Boolean(early),note:document.getElementById('payNote').value});
-    if(r&&r.ok){S=r;hide('payMod');render();toast(r.message);}else toast((r&&r.message)||'Failed');
-  }finally{if(btn)btn.disabled=false;}
+    const r=await rpc('POST',{
+      api:'open_salary',clientReqId:'SAL'+Date.now(),
+      date:S.date,projectFilter:document.getElementById('projSel').value,
+      startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,
+      workerIds:PAY_TARGET_IDS,method:document.getElementById('payMethod').value,
+      note:document.getElementById('payNote').value.trim()
+    });
+    if(r&&r.ok){
+      S=r;hide('payMod');SEL_SAL={};renderAll();toast(r.message||'Salary opened!');
+      if(r.pdfUrl)window.open(r.pdfUrl,'_blank');
+      else if(r.batchId)viewBatchPdf(r.batchId);
+    }else toast((r&&r.message)||'Failed to open salary');
+  }finally{if(btn){btn.disabled=false;btn.textContent='Confirm & Open Salary';}}
 }
 
-/* ---- 1.4 PETTY CASH ---- */
-function renderInCash(cash){
-  document.getElementById('cashBalPill').textContent=$(cash);
-  document.getElementById('inCashBody').innerHTML=S.moneyLedger.map(c=>`<tr><td>${esc(c.date)}</td><td>${esc(c.project)}</td><td><span class="pill ${c.type==='TOP_UP'?'g':'b'}">${esc(c.type)}</span></td><td class="r">${c.type==='TOP_UP'?'+':'-'}${$(c.amount)}</td><td>${esc(c.by)}</td></tr>`).join('');
+/* ==================== TAB 3: PAID HISTORY ==================== */
+function renderHistTable(){
+  const list=S.payrollBatches||[];
+  document.getElementById('cntHist').textContent=list.length;
+  document.getElementById('histBody').innerHTML=list.map(b=>`<tr>
+    <td><strong>${esc(b.batchId)}</strong></td>
+    <td>${esc(b.paidAt||b.dateCreated)}</td>
+    <td>${esc(b.project)}</td>
+    <td>${esc(b.periodStart)} to ${esc(b.periodEnd)}</td>
+    <td class="c num">${b.workers}</td>
+    <td class="c num">${b.workDays}</td>
+    <td class="c num">${b.otHours}</td>
+    <td class="r num">${$(b.grossUsd)}</td>
+    <td class="r num" style="color:var(--red);">${$(b.borrowUsd)}</td>
+    <td class="r num"><strong>${$(b.netUsd)}</strong></td>
+    <td class="r num">${khr(b.netKhr)}</td>
+    <td>${esc(b.paidSource||'Cash')}</td>
+    <td>${esc(b.paidBy)}</td>
+    <td class="c no-print"><button type="button" class="btn sm ghost" onclick="viewBatchPdf('${esc(b.batchId)}')">PDF</button></td>
+  </tr>`).join('')||'<tr><td colspan="14" class="c" style="padding:18px;color:#64748b;">No salary payouts recorded yet.</td></tr>';
 }
-function confirmTopUpReq(btn){
-  const amt=Number(document.getElementById('reqAmt').value);if(!amt||amt<=0){toast('Enter valid $ amount');return;}
-  const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-  askConfirm(
-    '📩 Confirm Petty Cash Top-Up Request?',
-    `Request <b>${$(amt)}</b> Petty Cash for <b>${esc(proj)}</b> and notify Manager on Telegram?`,
-    '📩 Yes, Send Request',
-    'amber',
-    ()=>sendTopUpReq(btn)
-  );
-}
-async function sendTopUpReq(btn){
-  const amt=Number(document.getElementById('reqAmt').value);if(!amt)return;
+
+/* ==================== ADD WORKER ==================== */
+function openAddWorker(){document.getElementById('awName').value='';document.getElementById('awNick').value='';show('addWMod');}
+async function saveNewWorker(btn){
+  const name=document.getElementById('awName').value.trim();if(!name){toast('Enter worker name');return;}
   if(btn)btn.disabled=true;
   try{
-    const r=await rpc('POST',{api:'request_topup',clientReqId:'TR'+Date.now(),date:S.date,project:document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value,amount:amt,reason:document.getElementById('reqWhy').value});
-    if(r&&r.ok){S=r;document.getElementById('reqAmt').value='';document.getElementById('reqWhy').value='';render();toast(r.message);}
+    const r=await rpc('POST',{
+      api:'add_worker',clientReqId:'WRK'+Date.now(),date:S.date,projectFilter:document.getElementById('projSel').value,
+      startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,
+      name,nickname:document.getElementById('awNick').value.trim(),position:document.getElementById('awPos').value.trim(),
+      project:document.getElementById('awProj').value,dailyRate:Number(document.getElementById('awRate').value)||12,
+      otRate:Number(document.getElementById('awOt').value)||2.5
+    });
+    if(r&&r.ok){S=r;hide('addWMod');renderAll();toast(r.message);}
   }finally{if(btn)btn.disabled=false;}
 }
 
-/* ---- 2.1 MANAGER CHECK ROLL CLIPS (FIXED APPROVE LOCK + MERGED PDF) ---- */
-function getProjectDecisions(dateStr){
-  return S.projects.map(p=>{
-    const rows=S.attendanceLogs.filter(l=>l.date===dateStr&&(l.project===p.code||l.splitTo===p.code));
-    const app=rows.filter(l=>l.approvalStatus==='Approved').length;
-    const rej=rows.filter(l=>l.approvalStatus==='Rejected').length;
-    const pend=rows.filter(l=>l.approvalStatus==='Pending').length;
-    let status='NO DATA';
-    if(rows.length){
-      if(app===rows.length)status='APPROVED';
-      else if(rej===rows.length)status='REJECTED';
-      else if(pend===rows.length)status='PENDING';
-      else status='PARTIAL';
-    }
-    return{code:p.code,name:p.name,rows,app,rej,pend,status};
-  });
-}
-
-function renderApAtt(){
-  const gb=document.getElementById('ghostBox');
-  if(S.ghostAlerts&&S.ghostAlerts.length){gb.classList.remove('hidden');gb.textContent='🚨 '+S.ghostAlerts.join(' • ');}else gb.classList.add('hidden');
-
-  /* Render Merged Summary Header Bar */
-  const decs=getProjectDecisions(S.date);
-  document.getElementById('mergeDateBadge').textContent=S.date;
-  document.getElementById('mergeStatusChips').innerHTML=decs.map(d=>{
-    const cls=d.status==='APPROVED'?'g':(d.status==='REJECTED'?'r':(d.status==='NO DATA'?'':'a'));
-    const ic=d.status==='APPROVED'?'✅':(d.status==='REJECTED'?'❌':(d.status==='NO DATA'?'⬜':'⏳'));
-    return `<span class="pill ${cls}">${ic} ${esc(d.code)}: ${esc(d.status)}</span>`;
+/* ==================== PRINT / A4 PDF & CSV EXPORTS ==================== */
+function printTwoWeekPdf(){
+  const curP=document.getElementById('projSel').value||'ALL';
+  const data=buildTwoWeekData();
+  let tD=0,tB=0,tO=0,tM=0;
+  const trs=data.map(r=>{
+    tD+=r.days;tB+=r.brw;tO+=r.ot;tM+=r.finalMoney;
+    return `<tr><td><strong>${esc(r.w.id)}</strong></td><td>${esc(r.w.name)}${r.w.nickname?' ('+esc(r.w.nickname)+')':''}</td><td class="r">$${r.w.dailyRate}</td>${r.cells.map(c=>`<td class="c">${c.val==null?'—':fmtNum(c.val)}</td>`).join('')}<td class="c"><strong>${fmtNum(r.days)}</strong></td><td class="r">${$(r.brw)}</td><td class="c">${fmtNum(r.ot)}h</td><td class="r"><strong>${$(r.finalMoney)}</strong></td></tr>`;
   }).join('');
-
-  document.getElementById('clipList').innerHTML=S.projects.map(p=>{
-    const rows=S.attendanceLogs.filter(l=>l.project===p.code||l.splitTo===p.code);
-    const notApproved=rows.filter(l=>l.approvalStatus!=='Approved').length;
-    const notRejected=rows.filter(l=>l.approvalStatus!=='Rejected').length;
-    const pend=rows.filter(l=>l.approvalStatus==='Pending').length;
-    const allApproved=rows.length>0&&notApproved===0;
-    const allRejected=rows.length>0&&notRejected===0;
-    const badge=allApproved?'<span class="pill g">✅ All Approved</span>':(allRejected?'<span class="pill r">❌ All Rejected</span>':(pend?`<span class="pill a">${pend} Pend</span>`:'<span class="pill b">Mixed</span>'));
-    return `<div class="clip"><div class="clip-hdr" onclick="this.nextElementSibling.classList.toggle('hidden')">
-      <span>🏗️ ${esc(p.code)} • ${rows.length} logs ${badge}</span>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button type="button" class="btn sm ghost" onclick="event.stopPropagation();openDailyPdf('${esc(p.code)}')">📄 PDF</button>
-        ${notApproved?`<button type="button" class="btn sm green" onclick="event.stopPropagation();apProj('${esc(p.code)}','Approved')">✓ Approve All</button>`:''}
-        ${notRejected?`<button type="button" class="btn sm red" onclick="event.stopPropagation();apProj('${esc(p.code)}','Rejected')">✕ Reject All</button>`:''}
-      </div>
-    </div><div class="clip-body ${pend?'':'hidden'}"><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>ID</th><th>Name</th><th class="c">W</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Status</th><th class="c">Action</th></tr></thead><tbody>
-      ${rows.map(l=>{
-        const isApp=l.approvalStatus==='Approved', isRej=l.approvalStatus==='Rejected';
-        const actBtns=isApp
-          ? `<span class="pill g" style="margin-right:4px;">✓</span><button type="button" class="btn sm red" title="Reject" onclick="apOne('${esc(l.logId)}','Rejected')">✕</button>`
-          : (isRej
-              ? `<button type="button" class="btn sm green" title="Approve" onclick="apOne('${esc(l.logId)}','Approved')">✓</button>`
-              : `<button type="button" class="btn sm green" title="Approve" onclick="apOne('${esc(l.logId)}','Approved')">✓</button> <button type="button" class="btn sm red" title="Reject" onclick="apOne('${esc(l.logId)}','Rejected')">✕</button>`);
-        return `<tr><td>${esc(l.date.slice(5))}</td><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}${l.splitTo?` <span class="pill b">⇄${esc(l.splitTo.slice(-1))}</span>`:''}</td><td class="c">${l.work}</td><td class="c">${l.ot}h</td><td class="r">${$(l.borrow)}</td><td class="c"><span class="pill ${isApp?'g':(isRej?'r':'a')}">${esc(l.approvalStatus)}</span></td><td class="c" style="white-space:nowrap;">${actBtns}</td></tr>`;
-      }).join('')||'<tr><td colspan="8" class="c">-</td></tr>'}
-    </tbody></table></div></div></div>`;
-  }).join('');
-  document.getElementById('apGpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td class="c">${photoThumbHtml(g)}</td><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td><b>${esc(g.by)}</b>${g.note?`<div style="font-size:10px;color:#64748b;">${esc(g.note)}</div>`:''}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="c">-</td></tr>';
-}
-async function apOne(id,dec){const r=await rpc('POST',{api:'approve_attendance',clientReqId:'AP'+id+dec+Date.now(),date:S.date,logIds:[id],decision:dec});if(r&&r.ok){S=r;render();toast(r.message);}}
-async function apProj(code,dec){
-  const ids=S.attendanceLogs.filter(l=>(l.project===code||l.splitTo===code)&&l.approvalStatus!==dec).map(l=>l.logId);
-  if(!ids.length){toast('Already '+dec);return;}
-  const r=await rpc('POST',{api:'approve_attendance',clientReqId:'APP'+code+dec+Date.now(),date:S.date,logIds:ids,decision:dec});
-  if(r&&r.ok){S=r;render();toast(r.message);}
-}
-
-function confirmSendMergedPdf(btn){
-  const decs=getProjectDecisions(S.date);
-  const lines=decs.map(d=>`• <b>${esc(d.code)}</b>: ${esc(d.status)} (${d.rows.length} rows)`).join('<br/>');
-  askConfirm(
-    '📤 Send Merged Summary PDF?',
-    `Combine all projects for <b>${esc(S.date)}</b> into <b>1 single PDF</b> and send to Telegram?<br/><br/>${lines}`,
-    '📤 Yes, Merge & Send',
-    'teal',
-    ()=>sendMergedPdf(btn)
-  );
-}
-async function sendMergedPdf(btn){
-  if(btn)btn.disabled=true;
-  try{
-    const r=await rpc('POST',{api:'send_merged_summary_pdf',clientReqId:'MPDF'+Date.now(),date:S.date,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value});
-    if(r&&r.ok){S=r;render();toast(r.message||'Merged PDF sent!');if(r.pdfUrl)window.open(r.pdfUrl,'_blank');}
-    else toast((r&&r.message)||'Failed to send merged PDF');
-  }finally{if(btn)btn.disabled=false;}
-}
-
-/* ---- 2.2 MONEY REPORT ---- */
-function renderMoney(){
-  document.getElementById('moneyBody').innerHTML=S.projectSummary.map(p=>`<tr><td><b>${esc(p.code)}</b></td><td class="r">${$(p.laborBudget)}</td><td class="c">${p.presentToday}/${p.rosterCount}</td><td class="r">${p.otHoursTotal.toFixed(1)}h</td><td class="r" style="color:var(--red)">${$(p.borrowTotal)}</td><td class="r" style="color:var(--amber)"><b>${$(p.needToPay)}</b></td><td class="r" style="color:var(--green)"><b>${$(p.paidTotal)}</b></td><td class="r">${$(p.remainingCostLabor)}</td><td class="r"><b>${$(p.pettyCashOnHand)}</b></td></tr>`).join('');
-  document.getElementById('topUpBox').innerHTML=S.topUpRequests.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px;margin-bottom:6px;flex-wrap:wrap;gap:6px;"><div><b>${esc(r.project)}</b> • ${$(r.amount)} • ${esc(r.reason)} <span class="pill ${r.status==='Funded'?'g':(r.status==='Pending'?'a':'r')}">${r.status}</span></div>${r.status==='Pending'?`<div><button type="button" class="btn sm green" onclick="doTop('${esc(r.reqId)}',true)">✓ Fund</button> <button type="button" class="btn sm red" onclick="doTop('${esc(r.reqId)}',false)">✕</button></div>`:''}</div>`).join('')||'<div style="color:#64748b">No requests</div>';
-  document.getElementById('batchBox').innerHTML=S.payrollBatches.map(b=>`<div style="border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:6px;background:#f8fafc;">
-    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b>${esc(b.batchId)} • ${esc(b.project)} (${esc(b.type)})</b><span class="pill ${b.status==='PAID'?'g':(b.status==='Approved'?'b':'a')}">${esc(b.status)}${b.verifyStatus?' • '+b.verifyStatus:''}</span></div>
-    <div style="font-size:11.5px;margin:4px 0;">${b.workers}W • ${b.workDays}d • Net: <b>${$(b.netUsd)}</b> (${khr(b.netKhr)})</div>
-    ${b.proofUrl?`<div style="margin:4px 0;"><a href="${esc(b.proofUrl)}" target="_blank" style="font-size:11px;font-weight:700;color:var(--blue);">📷 View Handover Proof</a></div>`:''}
-    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-      <button type="button" class="btn sm ghost" onclick="openPayPdf('${esc(b.batchId)}')">📄 PDF</button>
-      ${b.status==='Pending Approval'?`<button type="button" class="btn sm" onclick="bAct('${esc(b.batchId)}','APPROVE')">✓ Approve</button><button type="button" class="btn sm red" onclick="bAct('${esc(b.batchId)}','REJECT')">✕</button>`:''}
-      ${b.status==='Approved'?`<button type="button" class="btn sm green" onclick="bAct('${esc(b.batchId)}','PAY_BANK')">🏦 Pay Bank</button>`:''}
-      ${b.status==='PAID'&&b.verifyStatus==='Pending Verify'?`<button type="button" class="btn sm teal" onclick="bAct('${esc(b.batchId)}','VERIFY')">✅ Verify Proof</button>`:''}
-    </div></div>`).join('')||'No batches';
-}
-async function doTop(id,ok){const r=await rpc('POST',{api:'handle_topup',clientReqId:'HT'+id+Date.now(),date:S.date,reqId:id,approve:ok});if(r&&r.ok){S=r;render();toast(r.message);}}
-async function bAct(id,act){const r=await rpc('POST',{api:'payroll_batch_action',clientReqId:'BA'+id+act+Date.now(),date:S.date,batchId:id,action:act});if(r&&r.ok){S=r;render();toast(r.message);if(act==='APPROVE'&&r.pdfUrl)window.open(r.pdfUrl,'_blank');}}
-async function addCash(btn){const amt=Number(document.getElementById('pcAmt').value);if(!amt)return;if(btn)btn.disabled=true;try{const r=await rpc('POST',{api:'add_petty_cash',clientReqId:'PC'+Date.now(),date:S.date,project:document.getElementById('pcProj').value,amount:amt});if(r&&r.ok){S=r;document.getElementById('pcAmt').value='';render();toast(r.message);}}finally{if(btn)btn.disabled=false;}}
-
-/* ---- MANAGER DRILL-DOWN (BACK TO ALL PROJECTS + 1-TAP PROJECT SWITCHER) ---- */
-function openDrill(mode){
-  document.getElementById('drillNavBar').innerHTML=`<button type="button" class="back" onclick="go('home')">← Menu</button>`;
-  document.getElementById('drillProjTabs').classList.add('hidden');
-  document.getElementById('drillTitle').textContent=mode==='need'?'⏳ Need to Pay — Select Project':'✅ Paid History — Select Project';
-  document.getElementById('drillContent').innerHTML=S.projectSummary.map(p=>`<button type="button" class="mcard ${mode==='need'?'amber':'green'}" onclick="openDrillProj('${mode}','${esc(p.code)}')"><div class="micon">${mode==='need'?'⏳':'✅'}</div><div><div class="mtitle">${esc(p.name)}</div><div class="msub">${mode==='need'?$(p.needToPay)+' unpaid • Cash: '+$(p.pettyCashOnHand):$(p.paidTotal)+' paid'}</div></div></button>`).join('');
-  go('drill');
-}
-function openDrillProj(mode,code){
-  /* Back button returns to Project A/B/C picker + quick Menu button */
-  document.getElementById('drillNavBar').innerHTML=`
-    <button type="button" class="back primary" onclick="openDrill('${mode}')">← All Projects</button>
-    <button type="button" class="back" onclick="go('home')">🏠 Menu</button>
-  `;
-  /* 1-tap Project Switcher tabs for Project A / B / C */
-  const tabs=document.getElementById('drillProjTabs');
-  tabs.classList.remove('hidden');
-  tabs.innerHTML=S.projectSummary.map(p=>
-    `<button type="button" class="chip ${p.code===code?'on-blue':''}" onclick="openDrillProj('${mode}','${esc(p.code)}')">${esc(p.code)} (${mode==='need'?$(p.needToPay):$(p.paidTotal)})</button>`
-  ).join('');
-
-  document.getElementById('drillTitle').textContent=`${mode==='need'?'⏳ Need to Pay':'✅ Paid History'} — ${code}`;
-  const bList=S.payrollBatches.filter(b=>b.project===code&&(mode==='need'?b.status!=='PAID'&&b.status!=='Rejected':b.status==='PAID'));
-
-  let workersHtml='';
-  if(mode==='need'){
-    const unpaidW=S.payrollRows.filter(r=>r.project===code&&r.needToPayUsd>0);
-    workersHtml=`<div style="font-weight:800;font-size:12px;margin-bottom:6px;color:var(--navy);">Unpaid Workers (${unpaidW.length})</div>
-      <div class="tbl-w" style="margin-bottom:12px;"><table class="xl"><thead><tr><th>ID</th><th>Worker</th><th class="c">Days</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Brw</th><th class="r">Need $</th></tr></thead><tbody>
-        ${unpaidW.map(w=>`<tr><td><b>${esc(w.id)}</b></td><td>${esc(w.name)}</td><td class="c">${w.workDays.toFixed(1)}</td><td class="c">${w.otHours.toFixed(1)}h</td><td class="r">${$(w.grossUsd)}</td><td class="r" style="color:var(--red)">${$(w.borrowUsd)}</td><td class="r"><b>${$(w.needToPayUsd)}</b></td></tr>`).join('')||'<tr><td colspan="7" class="c" style="color:#64748b;">No unpaid workers in this period</td></tr>'}
-      </tbody></table></div>`;
-  }
-
-  const batchesHtml=`<div style="font-weight:800;font-size:12px;margin-bottom:6px;color:var(--navy);">${mode==='need'?'Pending / Approved Batches':'Paid Batches'} (${bList.length})</div>`+(bList.map(b=>`<div class="card" style="background:#f8fafc;">
-    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b>${esc(b.batchId)}</b> • ${esc(b.type)} • <b>${$(b.netUsd)}</b> <span class="pill ${b.status==='PAID'?'g':'a'}">${esc(b.status)}</span></div>
-    <div style="font-size:11.5px;color:#64748b;margin:4px 0;">${esc(b.periodStart)} → ${esc(b.periodEnd)} • ${b.workers}W • ${b.workDays}d</div>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-      <button type="button" class="btn sm ghost" onclick="openPayPdf('${esc(b.batchId)}')">📄 PDF</button>
-      ${mode==='need'&&b.status==='Pending Approval'?`<button type="button" class="btn sm" onclick="bAct('${esc(b.batchId)}','APPROVE')">✓ Approve</button>`:''}
-      ${mode==='need'&&b.status==='Approved'?`<button type="button" class="btn sm green" onclick="bAct('${esc(b.batchId)}','PAY_BANK')">🏦 Pay Bank</button>`:''}
-    </div></div>`).join('')||'<div style="color:#64748b;font-size:12px;">No batches in this project yet.</div>');
-
-  document.getElementById('drillContent').innerHTML=workersHtml+batchesHtml;
-  go('drill');
-}
-
-/* ---- A4 PDF VIEWER (LEFT = PREPARED, MIDDLE = CHECKED, RIGHT = APPROVED) ---- */
-function openPdfHub(){
-  const isAp=S.user.role==='APPROVER';
-  const curProj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-  document.getElementById('pdfModTitle').textContent='📄 PDF Reports';
-  document.getElementById('pdfBody').innerHTML=`<div class="g2" style="margin-bottom:10px;">
-    <button type="button" class="btn teal" onclick="openDailyPdf('${esc(curProj)}')">📄 Daily Report (${esc(curProj)})</button>
-    <button type="button" class="btn" onclick="openPayPdf('${S.payrollBatches[0]?esc(S.payrollBatches[0].batchId):''}')">📄 Latest Payroll PDF</button>
-  </div>
-  ${isAp?`<button type="button" class="btn green w100" style="margin-bottom:10px;" onclick="openMergedPdf()">📊 Merged All-Project Summary PDF</button>`:''}
-  <div style="font-size:12px;color:#64748b;">PDFs archive automatically to Google Drive and post to your Telegram group.</div>`;
+  document.getElementById('pdfTitle').textContent=`2-Week Payroll Summary (${CYCLE_DATES[0]} to ${CYCLE_DATES[11]})`;
+  document.getElementById('pdfBody').innerHTML=`<div class="a4">
+    <div class="a4-top"><div><strong style="font-size:14px;">2-WEEK ATTENDANCE &amp; SALARY SUMMARY</strong><div style="color:#475569;">${esc(S.company)} • តារាងសង្ខេបវត្តមាន និងប្រាក់ឈ្នួល ២ សប្តាហ៍</div></div><div class="r">Project: <strong>${esc(curP)}</strong><br/>${CYCLE_DATES[0]} → ${CYCLE_DATES[11]}</div></div>
+    <table class="sheet"><thead>
+      <tr><th rowspan="2">ID</th><th rowspan="2">NAME (NICKNAME)</th><th rowspan="2" class="r">RATE</th><th colspan="6" class="c">WEEK 01</th><th colspan="6" class="c">WEEK 02</th><th colspan="4" class="c">TOTAL</th></tr>
+      <tr><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">Daywork</th><th class="r">Borrow</th><th class="c">OT</th><th class="r">Final money</th></tr>
+    </thead><tbody>${trs}</tbody>
+    <tfoot><tr><td colspan="15">TOTAL (${data.length} Workers) • ${khr(tM*S.usdToKhrRate)}</td><td class="c">${fmtNum(tD)}</td><td class="r">${$(tB)}</td><td class="c">${fmtNum(tO)}h</td><td class="r">${$(tM)}</td></tr></tfoot></table>
+    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">ហត្ថលេខា</div></div></div>
+  </div>`;
   show('pdfMod');
 }
 
-function openDailyPdf(proj){
-  const rows=S.attendanceLogs.filter(l=>l.date===S.date&&(l.project===proj||l.splitTo===proj));
-  let tw=0,to=0,tb=0,tc=0;
-  const tr=rows.map(l=>{tw+=l.work;to+=l.ot;tb+=l.borrow;tc+=l.grossUsd;return `<tr><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}</td><td class="c">${l.work}</td><td class="c">${l.ot}h</td><td class="r">${$(l.borrow)}</td><td class="c">${l.splitTo?`0.5 ${l.project}+0.5 ${l.splitTo}`:l.project}</td><td class="r">${$(l.grossUsd)}</td></tr>`;}).join('');
-  const allOk=rows.length&&rows.every(l=>l.approvalStatus==='Approved');
-  document.getElementById('pdfModTitle').textContent=`DAR-${proj}-${S.date}.pdf`;
-  document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">DAILY ATTENDANCE REPORT</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • របាយការណ៍វត្តមាន • ${S.date}</div></div><div class="a4-stamp ${allOk?'':'pend'}">${allOk?'CHECKED ✓<br>APPROVED':'PENDING<br>REVIEW'}</div></div>
-    <h2>១. WORKER ATTENDANCE (${esc(proj)})</h2><table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Proj</th><th class="r">Cost</th></tr></thead><tbody>${tr||'<tr><td colspan="7" class="c">No records today</td></tr>'}</tbody><tfoot><tr><td colspan="2"><b>TOTAL</b></td><td class="c"><b>${tw.toFixed(1)}d</b></td><td class="c"><b>${to.toFixed(1)}h</b></td><td class="r"><b>${$(tb)}</b></td><td></td><td class="r"><b>${$(tc)}</b></td></tr></tfoot></table>
-    <h2>២. STAFF PHOTO &amp; GPS CHECK-IN</h2><table class="xl"><thead><tr><th class="c">Photo</th><th>Staff</th><th class="c">Time</th><th class="c">Geofence</th></tr></thead><tbody>${S.selfCheckins.filter(g=>g.date===S.date&&g.project===proj).map(g=>`<tr><td class="c">${g.photoUrl?`<img src="${esc(g.photoUrl)}" style="width:36px;height:36px;object-fit:cover;border-radius:4px;"/>`:'—'}</td><td><b>${esc(g.by)}</b></td><td class="c">${esc(g.time)}</td><td class="c">${esc(g.gpsStatus)}</td></tr>`).join('')||'<tr><td colspan="4" class="c">No check-in logged</td></tr>'}</tbody></table>
-    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">ហត្ថលេខា</div></div></div></div>`;
-  show('pdfMod');
-}
-
-function openMergedPdf(){
-  const decs=getProjectDecisions(S.date);
-  let gDays=0,gOt=0,gBrw=0,gCost=0;
-  const ovRows=decs.map(d=>{
-    let pD=0,pO=0,pB=0,pC=0;
-    d.rows.forEach(l=>{const f=l.splitTo?.5:1;if(l.approvalStatus!=='Rejected'){pD+=l.work*f;pO+=l.ot*f;if(l.project===d.code)pB+=l.borrow;pC+=l.grossUsd*f;}});
-    if(d.status==='APPROVED'||d.status==='PARTIAL'){gDays+=pD;gOt+=pO;gBrw+=pB;gCost+=pC;}
-    const col=d.status==='APPROVED'?'#15803d':(d.status==='REJECTED'?'#dc2626':'#b45309');
-    return `<tr><td><b>${esc(d.name)}</b></td><td class="c" style="font-weight:800;color:${col};">${esc(d.status)}</td><td class="c">${pD.toFixed(1)}d</td><td class="c">${pO.toFixed(1)}h</td><td class="r">${$(pB)}</td><td class="r"><b>${$(pC)}</b></td></tr>`;
-  }).join('');
-
-  const sections=decs.map(d=>{
-    const col=d.status==='APPROVED'?'#15803d':(d.status==='REJECTED'?'#dc2626':'#b45309');
-    const trs=d.rows.map(l=>{
-      const f=l.splitTo?.5:1, isRej=l.approvalStatus==='Rejected';
-      return `<tr style="${isRej?'background:#fef2f2;color:#991b1b;':''}"><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}</td><td class="c">${(l.work*f).toFixed(1)}</td><td class="c">${(l.ot*f).toFixed(1)}h</td><td class="r">${$(l.project===d.code?l.borrow:0)}</td><td class="c">${esc(l.approvalStatus)}</td><td class="r">${$(l.grossUsd*f)}</td></tr>`;
-    }).join('')||'<tr><td colspan="7" class="c" style="color:#64748b;">No records</td></tr>';
-    return `<div style="border-left:4px solid ${col};padding:4px 8px;background:#f8fafc;font-weight:800;margin-top:8px;color:${col};">${esc(d.name)} — ${esc(d.status)}</div>
-      <table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Status</th><th class="r">Cost</th></tr></thead><tbody>${trs}</tbody></table>`;
-  }).join('');
-
-  document.getElementById('pdfModTitle').textContent=`SUM-ALL-${S.date}.pdf`;
-  document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">MERGED DAILY ATTENDANCE SUMMARY</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • សង្ខេបវត្តមានគ្រប់គម្រោង • ${S.date}</div></div><div class="a4-stamp">ALL PROJECTS<br>${S.date}</div></div>
-    <h2>១. PROJECT APPROVAL SUMMARY</h2>
-    <table class="xl"><thead><tr><th>Project</th><th class="c">Decision</th><th class="c">Days</th><th class="c">OT</th><th class="r">Brw</th><th class="r">Approved Cost</th></tr></thead><tbody>${ovRows}</tbody><tfoot><tr><td colspan="2"><b>TOTAL APPROVED</b></td><td class="c"><b>${gDays.toFixed(1)}d</b></td><td class="c"><b>${gOt.toFixed(1)}h</b></td><td class="r"><b>${$(gBrw)}</b></td><td class="r"><b>${$(gCost)}</b></td></tr></tfoot></table>
-    <h2>២. WORKER DETAILS BY PROJECT</h2>${sections}
-    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">Site Engineering Teams</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">${esc(S.user.name)} • ${S.date}</div></div></div></div>`;
-  show('pdfMod');
-}
-
-function openPayPdf(bid){
-  const b=S.payrollBatches.find(x=>x.batchId===bid)||S.payrollBatches[0];if(!b){toast('No batch');return;}
+function viewBatchPdf(bid){
+  const b=(S.payrollBatches||[]).find(x=>x.batchId===bid);if(!b)return;
   if(b.pdfUrl){window.open(b.pdfUrl,'_blank');return;}
-  const bLogs=S.attendanceLogs.filter(l=>l.payrollBatchId===b.batchId);
+  const logs=(S.attendanceLogs||[]).filter(l=>l.payrollBatchId===bid);
   const wMap={};
-  bLogs.forEach(l=>{if(!wMap[l.workerId])wMap[l.workerId]={id:l.workerId,name:l.name,d:0,o:0,g:0,br:0};wMap[l.workerId].d+=l.work;wMap[l.workerId].o+=l.ot;wMap[l.workerId].g+=l.grossUsd;wMap[l.workerId].br+=l.borrow;});
-  const wRows=Object.values(wMap).map(w=>`<tr><td><b>${esc(w.id)}</b></td><td>${esc(w.name)}</td><td class="c">${w.d.toFixed(1)}</td><td class="c">${w.o.toFixed(1)}h</td><td class="r">${$(w.g)}</td><td class="r">-${$(w.br)}</td><td class="r"><b>${$(Math.max(0,w.g-w.br))}</b></td><td class="c" style="height:34px;border:1px dashed #94a3b8;">Sign / Thumb</td></tr>`).join('')
-    ||`<tr><td colspan="2">${b.workers} Worker(s)</td><td class="c">${b.workDays}</td><td class="c">${b.otHours}h</td><td class="r">${$(b.grossUsd)}</td><td class="r">-${$(b.borrowUsd)}</td><td class="r"><b>${$(b.netUsd)}</b></td><td class="c" style="height:34px;border:1px dashed #94a3b8;">Sign / Thumb</td></tr>`;
-  document.getElementById('pdfModTitle').textContent=b.batchId+'.pdf';
-  document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">PAYROLL RELEASE SHEET (${esc(b.type)})</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • ប័ណ្ណបើកប្រាក់ឈ្នួល • ${esc(b.project)}</div></div><div class="a4-stamp ${/Approved|PAID/.test(b.status)?'':'pend'}">${esc(b.status)}<br>${esc(b.approvedBy||'')}</div></div>
-    <div style="background:#eff6ff;border:1px solid #1d4ed8;padding:8px;margin-bottom:8px;"><b>${esc(b.batchId)}</b> • ${b.periodStart} → ${b.periodEnd} • NET: <b>${$(b.netUsd)} (${khr(b.netKhr)})</b></div>
-    <table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Days</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Brw</th><th class="r">Net USD</th><th class="c">Worker Sign / ស្នាមមេដៃ</th></tr></thead><tbody>${wRows}</tbody></table>
-    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(b.submittedBy||'Site Engineer')}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">${esc(b.verifyStatus||'ហត្ថលេខា / Audit')}</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">${esc(b.approvedBy||'Manager')}</div></div></div></div>`;
+  logs.forEach(l=>{if(!wMap[l.workerId])wMap[l.workerId]={id:l.workerId,name:l.name,d:0,o:0,g:0,br:0};wMap[l.workerId].d+=l.work;wMap[l.workerId].o+=l.ot;wMap[l.workerId].g+=l.grossUsd;wMap[l.workerId].br+=l.borrow;});
+  const trs=Object.values(wMap).map((w,i)=>`<tr><td class="c">${i+1}</td><td><strong>${esc(w.id)}</strong></td><td>${esc(w.name)}</td><td class="c">${fmtNum(w.d)}</td><td class="c">${fmtNum(w.o)}h</td><td class="r">${$(w.g)}</td><td class="r">-${$(w.br)}</td><td class="r"><strong>${$(Math.max(0,w.g-w.br))}</strong></td><td class="c" style="height:30px;border:1px dashed #94a3b8;">Sign / Thumb</td></tr>`).join('')
+    ||`<tr><td class="c">1</td><td colspan="2">${b.workers} Worker(s)</td><td class="c">${b.workDays}</td><td class="c">${b.otHours}h</td><td class="r">${$(b.grossUsd)}</td><td class="r">-${$(b.borrowUsd)}</td><td class="r"><strong>${$(b.netUsd)}</strong></td><td class="c" style="height:30px;border:1px dashed #94a3b8;">Sign / Thumb</td></tr>`;
+  document.getElementById('pdfTitle').textContent=b.batchId+' — Salary Payout Sheet';
+  document.getElementById('pdfBody').innerHTML=`<div class="a4">
+    <div class="a4-top"><div><strong style="font-size:14px;">SALARY PAYOUT SHEET</strong><div style="color:#475569;">${esc(S.company)} • បញ្ជីបើកប្រាក់ឈ្នួល • ${esc(b.project)}</div></div><div class="r"><strong>${esc(b.batchId)}</strong><br/>${esc(b.paidAt)} (${esc(b.paidSource)})</div></div>
+    <div class="info-box"><strong>Period:</strong> ${esc(b.periodStart)} to ${esc(b.periodEnd)} &nbsp;|&nbsp; <strong>Total Net Paid:</strong> ${$(b.netUsd)} (${khr(b.netKhr)})</div>
+    <table class="sheet"><thead><tr><th class="c">#</th><th>ID</th><th>Name</th><th class="c">Days</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Borrow</th><th class="r">Net ($)</th><th class="c">Signature</th></tr></thead><tbody>${trs}</tbody></table>
+    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(b.paidBy)}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">ហត្ថលេខា</div></div></div>
+  </div>`;
   show('pdfMod');
-}
-function showSlip(i){
-  const r=S.payrollRows[i];document.getElementById('pdfModTitle').textContent='Salary Slip — '+r.id;
-  document.getElementById('pdfBody').innerHTML=`<div class="a4"><b>${esc(S.company)}</b><br/><b>${esc(r.name)}</b> (${esc(r.id)}) • ${esc(r.project)}<table class="xl" style="margin-top:8px;"><tr><td>Work (${r.workDays}d × $${r.dailyRate})</td><td class="r">${$(r.workDays*r.dailyRate)}</td></tr><tr><td>OT (${r.otHours}h × $${r.otRate})</td><td class="r">${$(r.otHours*r.otRate)}</td></tr><tr><td>Borrow</td><td class="r" style="color:var(--red)">-${$(r.borrowUsd)}</td></tr><tr><td><b>NEED TO PAY</b></td><td class="r"><b>${$(r.needToPayUsd)} (${khr(r.needToPayUsd*S.usdToKhrRate)})</b></td></tr></table></div>`;
-  show('pdfMod');
-}
-function exportCsv(){
-  const lines=['Project,Budget,Present,Roster,OT_h,Borrow,NeedPay,Paid,RemLabor,Cash'].concat(S.projectSummary.map(p=>[p.code,p.laborBudget,p.presentToday,p.rosterCount,p.otHoursTotal,p.borrowTotal,p.needToPay,p.paidTotal,p.remainingCostLabor,p.pettyCashOnHand].join(',')));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='Money_'+S.date+'.csv';a.click();
 }
 
-/* ---- AUTO-BOOT ---- */
+function showSlip(idx){
+  const r=S.payrollRows[idx];if(!r)return;
+  document.getElementById('pdfTitle').textContent='Salary Slip — '+r.id;
+  document.getElementById('pdfBody').innerHTML=`<div class="a4">
+    <div class="a4-top"><div><strong>${esc(S.company)}</strong><div style="color:#475569;">WORKER SALARY SLIP</div></div><div class="r">${esc(S.periodStart)} to ${esc(S.periodEnd)}</div></div>
+    <div style="margin-bottom:8px;"><strong>${esc(r.name)}</strong> (${esc(r.id)}) • ${esc(r.project)}</div>
+    <table class="sheet">
+      <tr><td>Daywork (${fmtNum(r.workDays)}d × $${r.dailyRate})</td><td class="r num">${$(r.workDays*r.dailyRate)}</td></tr>
+      <tr><td>Overtime (${fmtNum(r.otHours)}h × $${r.otRate})</td><td class="r num">${$(r.otHours*r.otRate)}</td></tr>
+      <tr><td><strong>Gross Earnings</strong></td><td class="r num"><strong>${$(r.grossUsd)}</strong></td></tr>
+      <tr><td>Less: Borrow</td><td class="r num" style="color:var(--red);">-${$(r.borrowUsd)}</td></tr>
+      <tr><td>Already Paid</td><td class="r num" style="color:var(--green);">-${$(r.paidUsd)}</td></tr>
+      <tr style="background:#f1f5f9;"><td><strong>FINAL MONEY TO PAY (USD)</strong></td><td class="r num"><strong>${$(r.needToPayUsd)}</strong></td></tr>
+      <tr style="background:#f1f5f9;"><td><strong>FINAL MONEY TO PAY (KHR)</strong></td><td class="r num"><strong>${khr(r.netKhr)}</strong></td></tr>
+    </table>
+    <div class="sigs"><div>Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>Worker Signature<div class="sigl">Sign / Thumbprint</div></div><div>Approved By<div class="sigl">Manager</div></div></div>
+  </div>`;
+  show('pdfMod');
+}
+
+function downloadCsv(name,rows){
+  const csv=rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=name;a.click();
+}
+function exportTwoWeekCsv(){
+  const hdr=['ID','Name','Nickname','Rate','W1_1','W1_2','W1_3','W1_4','W1_5','W1_6','W2_1','W2_2','W2_3','W2_4','W2_5','W2_6','Daywork','Borrow','OT','Final_Money'];
+  const rows=[hdr].concat(buildTwoWeekData().map(r=>[r.w.id,r.w.name,r.w.nickname,r.w.dailyRate].concat(r.cells.map(c=>c.val==null?'':c.val)).concat([r.days,r.brw,r.ot,r.finalMoney])));
+  downloadCsv('2Week_Summary_'+CYCLE_DATES[0]+'_to_'+CYCLE_DATES[11]+'.csv',rows);
+}
+function exportSalaryCsv(){
+  const hdr=['ID','Name','Nickname','Project','Daywork','OT_h','Gross_USD','Borrow_USD','Paid_USD','Final_Money_USD','Net_KHR','Status'];
+  const rows=[hdr].concat((S.payrollRows||[]).map(r=>[r.id,r.name,r.nickname,r.project,r.workDays,r.otHours,r.grossUsd,r.borrowUsd,r.paidUsd,r.needToPayUsd,r.netKhr,r.status]));
+  downloadCsv('Open_Salary_'+S.periodStart+'_to_'+S.periodEnd+'.csv',rows);
+}
+function exportHistoryCsv(){
+  const hdr=['Batch_ID','Paid_Date','Project','Period_Start','Period_End','Workers','Days','OT_h','Gross_USD','Borrow_USD','Net_Paid_USD','Net_KHR','Method','Paid_By'];
+  const rows=[hdr].concat((S.payrollBatches||[]).map(b=>[b.batchId,b.paidAt||b.dateCreated,b.project,b.periodStart,b.periodEnd,b.workers,b.workDays,b.otHours,b.grossUsd,b.borrowUsd,b.netUsd,b.netKhr,b.paidSource,b.paidBy]));
+  downloadCsv('Paid_History_'+S.date+'.csv',rows);
+}
+
 window.addEventListener('DOMContentLoaded',()=>{
-  if(!IS_GAS&&!API_URL){
-    showLogin('Server URL not configured in config.js.');
-    return;
-  }
-  if(TG_INIT_DATA||TOKEN||IS_GAS){
-    showBoot();
-    refreshAll(true);
-  }else{
-    showLogin('');
-  }
+  if(!IS_GAS&&!API_URL){showLogin('Server URL not configured in config.js.');return;}
+  if(TOKEN||IS_GAS){showBoot();refreshAll(true);}
+  else showLogin('');
 });
 </script>
 </body>
