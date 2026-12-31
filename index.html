@@ -12,6 +12,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;min-height:100vh;}
 .hidden{display:none!important;}
+input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:none;}
 
 /* Full-screen Sign In & Connecting screens */
 .auth-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;}
@@ -20,10 +21,10 @@ body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,
 .auth-logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:#fff;font-size:20px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 16px rgba(23,37,84,.25);}
 .auth-title{font-size:18px;font-weight:800;color:var(--ink);}
 .auth-sub{font-size:12px;color:var(--muted);margin-top:2px;}
-.pw-row{display:flex;gap:6px;align-items:center;}
-.pw-row .inp{flex:1;}
-.pw-btn{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);border-radius:9px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;}
-.pw-btn:hover{background:#f1f5f9;}
+.pw-wrap{position:relative;display:flex;align-items:center;}
+.pw-wrap .inp{padding-right:44px;}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;padding:0;}
+.pw-eye:hover{background:#f1f5f9;color:var(--ink);}
 .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px;}
 @keyframes sp{to{transform:rotate(360deg);}}
 
@@ -44,11 +45,18 @@ body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,
 .hero-kicker{font-size:10px;opacity:.8;letter-spacing:.7px;font-weight:800;text-transform:uppercase;}
 .hero-title{font-size:19px;font-weight:800;margin:2px 0;}
 .hero-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;}
-.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:10px;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s;font-family:inherit;}
-.kpi:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,.08);}
+
+/* KPI Grid — static vs clickable */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px;}
+.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:10px;text-align:left;font-family:inherit;width:100%;}
+.kpi.clickable{cursor:pointer;transition:transform .12s,box-shadow .12s;}
+.kpi.clickable:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,.09);}
+.kpi.static{cursor:default;}
 .kpi.teal{border-top-color:var(--teal);}.kpi.green{border-top-color:var(--green);}.kpi.amber{border-top-color:var(--amber);}.kpi.red{border-top-color:var(--red);}.kpi.purple{border-top-color:var(--purple);}
-.kl{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;}.kv{font-size:18px;font-weight:800;margin:2px 0;color:var(--ink);}.ks{font-size:10.5px;color:var(--muted);}
+.kl{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+.kv{font-size:18px;font-weight:800;margin:2px 0;color:var(--ink);}
+.ks{font-size:10.5px;color:var(--muted);}
+
 .mcard{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(15,23,42,.05);font-family:inherit;}
 .mcard.teal{border-left-color:var(--teal);}.mcard.amber{border-left-color:var(--amber);}.mcard.green{border-left-color:var(--green);}
 .micon{width:44px;height:44px;border-radius:12px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
@@ -56,7 +64,9 @@ body{margin:0;font-family:"Inter","Battambang",-apple-system,BlinkMacSystemFont,
 .mtitle{font-size:14.5px;font-weight:800;color:var(--ink);}.msub{font-size:11.5px;color:var(--muted);margin-top:1px;}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px;margin-bottom:11px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
 .chdr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:13.5px;margin-bottom:9px;flex-wrap:wrap;}
-.back{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:10px;font-family:inherit;}
+.nav-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.back{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);}
+.back.primary{background:#eff6ff;border-color:#93c5fd;color:var(--blue);}
 .btn{border:none;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;}
 .btn:disabled{opacity:.55;cursor:not-allowed;}
 .btn.w100{width:100%;}.btn.teal{background:var(--teal);}.btn.green{background:var(--green);}.btn.amber{background:var(--amber);}.btn.red{background:var(--red);}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1;}.btn.sm{padding:5px 9px;font-size:11.5px;border-radius:8px;}
@@ -75,12 +85,23 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
 .pill.g{background:#dcfce7;color:#15803d;}.pill.a{background:#fef3c7;color:#b45309;}.pill.r{background:#fee2e2;color:#b91c1c;}.pill.b{background:#dbeafe;color:#1d4ed8;}
 .wbtn{padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:11.5px;font-weight:800;cursor:pointer;min-width:68px;font-family:inherit;}
 .w1{background:#dcfce7;color:#166534;border-color:#86efac;}.w05{background:#fef3c7;color:#92400e;border-color:#fcd34d;}.w0{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+
+/* Split Project Selector Chips */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e2e8f0;padding:4px;border-radius:10px;margin-bottom:10px;}
+.seg button{border:none;background:transparent;padding:8px 6px;border-radius:8px;font-size:12px;font-weight:800;color:#475569;cursor:pointer;font-family:inherit;}
+.seg button.on{background:var(--navy);color:#fff;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;}
+.chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+.chip.on-blue{background:var(--blue);color:#fff;border-color:var(--blue);}
+.split-preview{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:9px 11px;font-size:12px;color:#115e59;margin-top:9px;}
+
 .clip{border:1px solid #cbd5e1;border-radius:12px;margin-bottom:9px;overflow:hidden;background:#fff;}
 .clip-hdr{padding:11px 13px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;gap:8px;flex-wrap:wrap;}
 .clip-body{padding:10px;border-top:1px solid var(--line);}
 .overlay{position:fixed;inset:0;background:rgba(15,23,42,.74);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;}
 .modal{background:#fff;border-radius:15px;max-width:540px;width:100%;padding:16px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 45px rgba(0,0,0,.3);}
-.modal.wide{max-width:780px;}
+.modal.wide{max-width:800px;}
 .a4{border:1px solid #94a3b8;padding:16px;background:#fff;font-size:11px;line-height:1.45;color:#1e293b;}
 .a4 h2{font-size:11px;border-bottom:1.5px solid #334155;padding-bottom:2px;margin:10px 0 5px;}
 .a4-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #172554;padding-bottom:7px;margin-bottom:8px;}
@@ -91,8 +112,9 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
 .pbg{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px;}.pfill{height:100%;background:var(--teal);}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:200;max-width:92vw;text-align:center;}
 .err-box{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:9px;padding:9px 10px;font-size:12px;font-weight:700;margin-top:10px;}
+.warn-box{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:8px 0;line-height:1.5;}
 @media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-@media print{.hdr,.back,.no-print{display:none!important;}.wrap{padding:0;max-width:100%;}}
+@media print{.hdr,.back,.nav-bar,.no-print{display:none!important;}.wrap{padding:0;max-width:100%;}}
 </style>
 </head>
 <body>
@@ -119,9 +141,9 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     <input id="lUser" class="inp" type="text" placeholder="Enter username" autocomplete="username" autocapitalize="none" required />
 
     <label class="lbl" for="lPass">Password</label>
-    <div class="pw-row">
+    <div class="pw-wrap">
       <input id="lPass" class="inp" type="password" placeholder="Enter password" autocomplete="current-password" required />
-      <button id="pwToggleBtn" type="button" class="pw-btn" onclick="togglePw()">👁️ Show</button>
+      <button id="pwToggleBtn" type="button" class="pw-eye" onclick="togglePw()" title="Show / Hide password" aria-label="Show password">👁️</button>
     </div>
 
     <div id="lErr" class="err-box hidden"></div>
@@ -138,7 +160,7 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     <div id="tgDeniedMsg" class="err-box" style="text-align:left;"></div>
     <div id="tgIdCopyWrap" class="hidden" style="margin:12px 0;">
       <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Your Telegram User ID:</div>
-      <div class="pw-row" style="justify-content:center;">
+      <div style="display:flex;gap:6px;justify-content:center;">
         <input id="tgIdVal" class="inp" readonly style="max-width:190px;text-align:center;font-weight:800;" />
         <button type="button" class="btn sm teal" onclick="copyTgId()">📋 Copy ID</button>
       </div>
@@ -147,7 +169,7 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
   </div>
 </div>
 
-<!-- ==================== MAIN APP HEADER (HIDDEN UNTIL SIGNED IN) ==================== -->
+<!-- ==================== MAIN APP HEADER ==================== -->
 <header id="appHdr" class="hdr no-print hidden">
   <div class="hdr-row">
     <div>
@@ -164,7 +186,7 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
   </div>
 </header>
 
-<!-- ==================== MAIN APP CONTENT (HIDDEN UNTIL SIGNED IN) ==================== -->
+<!-- ==================== MAIN APP CONTENT ==================== -->
 <main id="appMain" class="wrap hidden">
   <section id="pane-home" class="pane active">
     <div class="hero">
@@ -173,13 +195,13 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
       <div style="font-size:12px;color:#cbd5e1;" id="heroMeta"></div>
       <div class="hero-pills" id="heroPills"></div>
     </div>
-    <div class="kpis" id="kpiGrid"></div>
+    <div class="kpis hidden" id="kpiGrid"></div>
     <div id="menuList"></div>
   </section>
 
   <!-- 1.1 INPUT ROLL CALL -->
   <section id="pane-in-att" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card">
       <div class="chdr">
         <span>📋 1.1 Roll Call</span>
@@ -191,20 +213,20 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
       </div>
       <div class="tbl-w">
         <table class="xl">
-          <thead><tr><th>ID</th><th class="c">📷</th><th>Name</th><th>Nick</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw $</th><th class="c">Proj/⇄</th></tr></thead>
+          <thead><tr><th>ID</th><th class="c">📷</th><th>Name</th><th>Nick</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw $</th><th class="c">Project / Split</th></tr></thead>
           <tbody id="inAttBody"></tbody>
         </table>
       </div>
       <div class="g2" style="margin-top:10px;">
         <button type="button" class="btn" id="btnSaveRoll" onclick="saveRoll(false, this)">💾 Save Roll</button>
-        <button type="button" class="btn teal" id="btnSavePdf" onclick="saveRoll(true, this)">📄 Save &amp; Send PDF</button>
+        <button type="button" class="btn teal" id="btnSavePdf" onclick="requestSaveAndSendPdf(this)">📄 Save &amp; Send PDF</button>
       </div>
     </div>
   </section>
 
   <!-- 1.2 SELF GPS CHECK-IN -->
   <section id="pane-in-gps" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card" style="text-align:center;">
       <div style="font-size:11px;font-weight:800;color:#64748b;">1.2 SELF GPS CHECK-IN (250m)</div>
       <div id="clock" style="font-size:32px;font-weight:800;margin:6px 0;color:var(--navy);">--:--:--</div>
@@ -219,7 +241,7 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
 
   <!-- 1.3 OPEN PAY & EARLY PAYROLL -->
   <section id="pane-in-pay" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card">
       <div class="chdr">
         <span>💵 1.3 Open Pay</span>
@@ -237,36 +259,50 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
       </div>
       <div class="g2" style="margin-top:10px;">
         <button type="button" class="btn teal" onclick="openPayModal(false)">💵 Open Money (Cash)</button>
-        <button type="button" class="btn" onclick="submitBatch(false)">📤 Send to Mgr</button>
+        <button type="button" class="btn" onclick="confirmSubmitBatch(false)">📤 Send to Mgr</button>
       </div>
     </div>
   </section>
 
   <!-- 1.4 PETTY CASH & TOP-UP -->
   <section id="pane-in-cash" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card">
       <div class="chdr"><span>💵 1.4 Cash On Hand</span><span id="cashBalPill" class="pill g">$0.00</span></div>
       <div class="g2">
         <input id="reqAmt" type="number" class="inp" placeholder="Top-Up $" />
         <input id="reqWhy" class="inp" placeholder="Reason (e.g. Friday pay)" />
       </div>
-      <button type="button" class="btn amber w100" style="margin-top:8px;" onclick="sendTopUpReq(this)">📩 Req Top-Up from Mgr</button>
+      <button type="button" class="btn amber w100" style="margin-top:8px;" onclick="confirmTopUpReq(this)">📩 Req Top-Up from Mgr</button>
     </div>
     <div class="card"><div class="chdr"><span>📜 Cash Ledger</span></div><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>Proj</th><th>Type</th><th class="r">$</th><th>By</th></tr></thead><tbody id="inCashBody"></tbody></table></div></div>
   </section>
 
-  <!-- 2.1 CHECK ROLL (PROJECT CLIPS) -->
+  <!-- 2.1 CHECK ROLL (PROJECT CLIPS + MERGED SUMMARY PDF) -->
   <section id="pane-ap-att" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div id="ghostBox" class="card hidden" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;font-weight:700;"></div>
+
+    <!-- Merged All-Projects Summary Bar -->
+    <div class="card" style="border-left:5px solid var(--teal);">
+      <div class="chdr">
+        <span>📊 All-Project Decision Summary</span>
+        <span id="mergeDateBadge" class="pill b"></span>
+      </div>
+      <div id="mergeStatusChips" class="chips" style="margin-bottom:10px;"></div>
+      <div class="g2">
+        <button type="button" class="btn ghost" onclick="openMergedPdf()">👁️ Preview Merged PDF</button>
+        <button type="button" class="btn teal" onclick="confirmSendMergedPdf(this)">📤 Merge &amp; Send PDF</button>
+      </div>
+    </div>
+
     <div id="clipList"></div>
     <div class="card"><div class="chdr"><span>📍 Staff GPS Audit</span></div><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>Time</th><th>Staff</th><th>Proj</th><th>Status</th></tr></thead><tbody id="apGpsBody"></tbody></table></div></div>
   </section>
 
   <!-- 2.2 REPORT OF THE MONEY -->
   <section id="pane-ap-money" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
+    <div class="nav-bar"><button type="button" class="back" onclick="go('home')">← Menu</button></div>
     <div class="card">
       <div class="chdr"><span>💰 2.2 Money Report</span><div style="display:flex;gap:5px;"><button type="button" class="btn sm ghost" onclick="exportCsv()">📥 CSV</button><button type="button" class="btn sm" onclick="window.print()">🖨️ Print</button></div></div>
       <div class="tbl-w"><table class="xl"><thead><tr><th>Proj</th><th class="r">Budg</th><th class="c">W</th><th class="r">OT</th><th class="r">Brw</th><th class="r">Need</th><th class="r">Paid</th><th class="r">Rem</th><th class="r">Cash</th></tr></thead><tbody id="moneyBody"></tbody></table></div>
@@ -279,21 +315,48 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     </div>
   </section>
 
-  <!-- DRILL-DOWN -->
+  <!-- DRILL-DOWN (NEED TO PAY / PAID WITH BACK TO PROJECTS + QUICK SWITCHER) -->
   <section id="pane-drill" class="pane">
-    <button type="button" class="back" onclick="go('home')">← Menu</button>
-    <div class="card"><div class="chdr"><span id="drillTitle">Drill Down</span></div><div id="drillContent"></div></div>
+    <div class="nav-bar" id="drillNavBar">
+      <button type="button" class="back" onclick="go('home')">← Menu</button>
+    </div>
+    <div class="card">
+      <div class="chdr"><span id="drillTitle">Drill Down</span></div>
+      <div id="drillProjTabs" class="chips hidden" style="margin-bottom:10px;"></div>
+      <div id="drillContent"></div>
+    </div>
   </section>
 </main>
 
-<!-- SPLIT 0.5/0.5 MODAL -->
+<!-- UPGRADED PROJECT & SPLIT MODAL -->
 <div id="splitMod" class="overlay hidden">
-  <div class="modal" style="max-width:360px;">
-    <div class="chdr"><span>⇄ 0.5 / 0.5 Split</span><button type="button" class="btn sm ghost" onclick="hide('splitMod')">✕</button></div>
-    <div id="splitWho" style="font-weight:800;margin-bottom:8px;"></div>
-    <label class="lbl">Second Project (0.5 day each)</label>
-    <select id="splitSel" class="inp"></select>
-    <button type="button" class="btn teal w100" style="margin-top:10px;" onclick="applySplit()">Apply Split</button>
+  <div class="modal" style="max-width:420px;">
+    <div class="chdr"><span>⇄ Project &amp; Shift Split</span><button type="button" class="btn sm ghost" onclick="hide('splitMod')">✕</button></div>
+    <div id="splitWho" style="font-weight:800;font-size:14px;margin-bottom:10px;"></div>
+
+    <div class="seg">
+      <button id="spModeFull" type="button" class="on" onclick="setSplitMode('full')">Full Day (1.0)</button>
+      <button id="spModeSplit" type="button" onclick="setSplitMode('split')">⇄ Split (0.5 + 0.5)</button>
+    </div>
+
+    <div id="spFullWrap">
+      <label class="lbl">Select Project (1.0 Full Day)</label>
+      <div id="spFullChips" class="chips"></div>
+    </div>
+
+    <div id="spSplitWrap" class="hidden">
+      <label class="lbl">Morning Shift — AM (0.5 day)</label>
+      <div id="spAmChips" class="chips"></div>
+      <label class="lbl">Afternoon Shift — PM (0.5 day)</label>
+      <div id="spPmChips" class="chips"></div>
+    </div>
+
+    <label class="lbl">Optional Note (e.g. PM rebar support)</label>
+    <input id="spNoteInp" class="inp" placeholder="Optional shift note" />
+
+    <div id="spCostPreview" class="split-preview"></div>
+
+    <button type="button" class="btn teal w100" style="margin-top:12px;" onclick="applySplit()">✅ Apply Project Assignment</button>
   </div>
 </div>
 
@@ -308,8 +371,36 @@ table.xl td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:m
     <input id="payPhoto" type="file" accept="image/*" class="inp" onchange="readProof(this)" />
     <div id="proofPrev" style="margin-top:6px;"></div>
     <div class="g2" style="margin-top:10px;">
-      <button type="button" class="btn teal" onclick="execOpenMoney(this)">💵 Pay Cash Now</button>
-      <button type="button" class="btn" onclick="submitBatch(window._earlyFlag, this)">📤 Mgr Approve</button>
+      <button type="button" class="btn teal" onclick="confirmOpenMoney(this)">💵 Pay Cash Now</button>
+      <button type="button" class="btn" onclick="confirmSubmitBatch(window._earlyFlag, this)">📤 Mgr Approve</button>
+    </div>
+  </div>
+</div>
+
+<!-- GPS CHECK-IN REQUIRED WARNING MODAL -->
+<div id="gpsWarnMod" class="overlay hidden">
+  <div class="modal" style="max-width:400px;text-align:center;">
+    <div style="font-size:32px;margin-bottom:4px;">📍</div>
+    <div style="font-size:16px;font-weight:800;color:var(--navy);">GPS Check-In Required First</div>
+    <div class="warn-box" style="text-align:left;">
+      You haven't checked in on site for <b id="gpsWarnDate"></b> yet.<br/>
+      Please go to <b>1.2 Check-In</b> first to verify your site location before sending the Daily Attendance PDF.
+    </div>
+    <div class="g2" style="margin-top:12px;">
+      <button type="button" class="btn ghost" onclick="hide('gpsWarnMod')">Cancel</button>
+      <button type="button" class="btn teal" onclick="hide('gpsWarnMod');go('in-gps');">📍 Go to Check-In</button>
+    </div>
+  </div>
+</div>
+
+<!-- REUSABLE CONFIRMATION MODAL (ANTI-SPAM) -->
+<div id="confirmMod" class="overlay hidden">
+  <div class="modal" style="max-width:410px;">
+    <div class="chdr"><span id="cfmTitle">Confirm Action</span><button type="button" class="btn sm ghost" onclick="hide('confirmMod')">✕</button></div>
+    <div id="cfmBody" class="warn-box"></div>
+    <div class="g2" style="margin-top:12px;">
+      <button type="button" class="btn ghost" onclick="hide('confirmMod')">Cancel</button>
+      <button id="cfmOkBtn" type="button" class="btn teal" onclick="runConfirmedAction()">Yes, Confirm</button>
     </div>
   </div>
 </div>
@@ -346,7 +437,7 @@ const TG_INIT_DATA=(TG&&TG.initData)?String(TG.initData):'';
 const IS_GAS=(typeof google!=='undefined'&&google.script&&google.script.run);
 const API_URL=(window.ATTENDANCE_API_URL||'').trim();
 let TOKEN=localStorage.getItem('ATT_WEB_TOKEN')||'';
-let S=null, SPLIT_WID='', PROOF_B64='', WORKER_B64='', SEL_PAY={};
+let S=null, SPLIT_WID='', SP_STATE={mode:'full',am:'',pm:''}, PROOF_B64='', WORKER_B64='', SEL_PAY={}, CFM_CB=null;
 
 const iso=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const $=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -365,6 +456,22 @@ function compressImg(file,maxPx,cb){
   const r=new FileReader();
   r.onload=ev=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,maxPx/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.78));};im.src=ev.target.result;};
   r.readAsDataURL(file);
+}
+
+/* ---- CONFIRMATION HELPER (ANTI-SPAM) ---- */
+function askConfirm(title,bodyHtml,okLabel,okCls,cb){
+  document.getElementById('cfmTitle').textContent=title;
+  document.getElementById('cfmBody').innerHTML=bodyHtml;
+  const b=document.getElementById('cfmOkBtn');
+  b.textContent=okLabel||'Yes, Confirm';
+  b.className='btn '+(okCls||'teal');
+  CFM_CB=cb;
+  show('confirmMod');
+}
+function runConfirmedAction(){
+  const fn=CFM_CB;CFM_CB=null;
+  hide('confirmMod');
+  if(typeof fn==='function')fn();
 }
 
 /* ---- SCREEN SWITCHING ---- */
@@ -387,13 +494,14 @@ function showApp(){
   show('appHdr');show('appMain');
 }
 
-/* ---- PASSWORD HIDE / SHOW ---- */
+/* ---- PASSWORD EYE INSIDE INPUT BAR ---- */
 function togglePw(){
   const inp=document.getElementById('lPass');
   const btn=document.getElementById('pwToggleBtn');
   const isHidden=inp.type==='password';
   inp.type=isHidden?'text':'password';
-  btn.textContent=isHidden?'🙈 Hide':'👁️ Show';
+  btn.textContent=isHidden?'🙈':'👁️';
+  btn.setAttribute('aria-label',isHidden?'Hide password':'Show password');
 }
 
 /* ---- API BRIDGE ---- */
@@ -417,7 +525,7 @@ function liveLogout(){
   S=null;SEL_PAY={};
   const pw=document.getElementById('lPass');
   pw.value='';pw.type='password';
-  document.getElementById('pwToggleBtn').textContent='👁️ Show';
+  document.getElementById('pwToggleBtn').textContent='👁️';
   document.getElementById('lUser').value='';
   showLogin('');
 }
@@ -490,6 +598,12 @@ async function refreshAll(isInitial){
   }
 }
 
+function hasCheckedInToday(){
+  if(!S||!Array.isArray(S.selfCheckins))return false;
+  const me=String((S.user&&S.user.name)||'').trim().toLowerCase();
+  return S.selfCheckins.some(g=>g.date===S.date&&(!me||String(g.by||'').trim().toLowerCase()===me));
+}
+
 /* ---- RENDER ---- */
 function render(){
   const isAp=S.user.role==='APPROVER';
@@ -506,67 +620,172 @@ function render(){
   const sum=fn=>sumL.reduce((a,b)=>a+fn(b),0);
   const totPres=sum(x=>x.presentToday),totRos=sum(x=>x.rosterCount),need=sum(x=>x.needToPay),paid=sum(x=>x.paidTotal),otH=sum(x=>x.otHoursTotal),otC=sum(x=>x.otCostTotal),brw=sum(x=>x.borrowTotal),cash=sum(x=>x.pettyCashOnHand),bud=sum(x=>x.laborBudget),rem=sum(x=>x.remainingCostLabor);
 
-  document.getElementById('heroKick').textContent=isAp?'CHECK & APPROVE MENU':'INPUT ROLL MENU';
+  document.getElementById('heroKick').textContent=isAp?'CHECK & APPROVE MENU':'SITE ENGINEERING MENU';
   document.getElementById('heroName').textContent=S.user.name;
   document.getElementById('heroMeta').textContent=`${curP} • ${S.date} • 1$ = ${S.usdToKhrRate.toLocaleString()}៛`;
-  const gpsToday=S.selfCheckins.find(g=>g.date===S.date);
+  const gpsOk=hasCheckedInToday();
   document.getElementById('heroPills').innerHTML=isAp
-    ?`<span class="h-pill" onclick="go('ap-att')">✅ ${S.attendanceLogs.filter(l=>l.approvalStatus==='Pending').length} Pend</span><span class="h-pill" onclick="go('ap-money')">📩 ${S.topUpRequests.filter(r=>r.status==='Pending').length} TopUp</span><span class="h-pill" onclick="openPdfHub()">📄 PDFs</span>`
-    :`<span class="h-pill" onclick="go('in-gps')">📍 ${gpsToday?'On-Site':'No GPS'}</span><span class="h-pill" onclick="openPayModal(true)">⚡ Early Pay</span><span class="h-pill" onclick="openPdfHub()">📄 PDFs</span>`;
+    ?`<span class="h-pill" onclick="go('ap-att')">✅ ${S.attendanceLogs.filter(l=>l.approvalStatus==='Pending').length} Pend</span><span class="h-pill" onclick="go('ap-money')">📩 ${S.topUpRequests.filter(r=>r.status==='Pending').length} TopUp</span><span class="h-pill" onclick="openMergedPdf()">📊 Merged PDF</span>`
+    :`<span class="h-pill" onclick="go('in-gps')">📍 ${gpsOk?'GPS: Checked In ✓':'GPS: Not checked in'}</span><span class="h-pill" onclick="go('in-pay')">⏳ Need: ${$(need)}</span><span class="h-pill" onclick="go('in-cash')">💵 Cash: ${$(cash)}</span>`;
 
-  document.getElementById('kpiGrid').innerHTML=isAp?`
-    <button type="button" class="kpi" onclick="go('ap-att')"><div class="kl">👷 Workers</div><div class="kv">${totPres}/${totRos}</div><div class="ks">Tap → Clips</div></button>
-    <button type="button" class="kpi amber" onclick="openDrill('need')"><div class="kl">⏳ Need Pay</div><div class="kv">${$(need)}</div><div class="ks">Tap → Proj A/B/C</div></button>
-    <button type="button" class="kpi green" onclick="openDrill('paid')"><div class="kl">✅ Paid</div><div class="kv">${$(paid)}</div><div class="ks">Tap → History</div></button>
-    <button type="button" class="kpi purple" onclick="go('ap-att')"><div class="kl">⏱️ OT</div><div class="kv">${otH.toFixed(1)}h</div><div class="ks">${$(otC)}</div></button>
-    <button type="button" class="kpi red" onclick="go('ap-money')"><div class="kl">💸 Borrow</div><div class="kv">${$(brw)}</div><div class="ks">${sumL.map(x=>x.code.slice(-1)+':'+$(x.borrowTotal)).join(' ')}</div></button>
-    <button type="button" class="kpi teal" onclick="go('ap-money')"><div class="kl">📊 Rem Labor</div><div class="kv">${$(rem)}</div><div class="pbg"><div class="pfill" style="width:${bud?Math.min(100,Math.round((bud-rem)/bud*100)):0}%"></div></div></button>
-  `:`
-    <button type="button" class="kpi" onclick="go('in-att')"><div class="kl">👷 Workers</div><div class="kv">${totPres}/${totRos}</div><div class="ks">Tap → Roll</div></button>
-    <button type="button" class="kpi amber" onclick="go('in-pay')"><div class="kl">⏳ Need Pay</div><div class="kv">${$(need)}</div><div class="ks">${khr(need*S.usdToKhrRate)}</div></button>
-    <button type="button" class="kpi purple" onclick="go('in-att')"><div class="kl">⏱️ OT</div><div class="kv">${otH.toFixed(1)}h</div><div class="ks">${$(otC)}</div></button>
-    <button type="button" class="kpi red" onclick="go('in-att')"><div class="kl">💸 Borrow</div><div class="kv">${$(brw)}</div><div class="ks">Cash advances</div></button>
-    <button type="button" class="kpi teal" onclick="go('in-cash')"><div class="kl">💵 Cash Hand</div><div class="kv" style="color:${cash<100?'var(--red)':'var(--teal)'}">${$(cash)}</div><div class="ks">Tap → Top-Up</div></button>
-  `;
+  /* KPI Grid: Hidden for Site Engineering (Input View); Manager keeps ONLY Need Pay & Paid clickable */
+  const kGrid=document.getElementById('kpiGrid');
+  if(isAp){
+    kGrid.classList.remove('hidden');
+    kGrid.innerHTML=`
+      <div class="kpi static"><div class="kl">👷 Workers</div><div class="kv">${totPres}/${totRos}</div><div class="ks">${sumL.map(x=>x.code.slice(-1)+':'+x.presentToday).join(' • ')}</div></div>
+      <button type="button" class="kpi amber clickable" onclick="openDrill('need')"><div class="kl"><span>⏳ Need Pay</span><span>→</span></div><div class="kv">${$(need)}</div><div class="ks">View Proj A / B / C</div></button>
+      <button type="button" class="kpi green clickable" onclick="openDrill('paid')"><div class="kl"><span>✅ Paid</span><span>→</span></div><div class="kv">${$(paid)}</div><div class="ks">View Paid History</div></button>
+      <div class="kpi purple static"><div class="kl">⏱️ OT Total</div><div class="kv">${otH.toFixed(1)}h</div><div class="ks">${$(otC)}</div></div>
+      <div class="kpi red static"><div class="kl">💸 Borrow</div><div class="kv">${$(brw)}</div><div class="ks">${sumL.map(x=>x.code.slice(-1)+':'+$(x.borrowTotal)).join(' ')}</div></div>
+      <div class="kpi teal static"><div class="kl">📊 Rem Labor</div><div class="kv">${$(rem)}</div><div class="pbg"><div class="pfill" style="width:${bud?Math.min(100,Math.round((bud-rem)/bud*100)):0}%"></div></div></div>
+    `;
+  }else{
+    kGrid.classList.add('hidden');
+    kGrid.innerHTML='';
+  }
 
   document.getElementById('menuList').innerHTML=isAp?`
-    <button type="button" class="mcard" onclick="go('ap-att')"><div class="micon">✅</div><div><div class="mtitle">2.1 Check Roll Clips</div><div class="msub">Proj A / B / C • Approve • GPS Audit</div></div></button>
+    <button type="button" class="mcard" onclick="go('ap-att')"><div class="micon">✅</div><div><div class="mtitle">2.1 Check Roll Clips</div><div class="msub">Proj A / B / C • Approve/Reject • Merge Summary PDF</div></div></button>
     <button type="button" class="mcard green" onclick="go('ap-money')"><div class="micon">💰</div><div><div class="mtitle">2.2 Money Report</div><div class="msub">Budget • Top-Ups • Audit Payouts • CSV</div></div></button>
   `:`
-    <button type="button" class="mcard" onclick="go('in-att')"><div class="micon">📋</div><div><div class="mtitle">1.1 Roll Call</div><div class="msub">ID • 📷 • Name • Work • OT • Brw • ⇄ Split</div></div></button>
-    <button type="button" class="mcard teal" onclick="go('in-gps')"><div class="micon">📍</div><div><div class="mtitle">1.2 Check-In</div><div class="msub">Self GPS 250m • History</div></div></button>
-    <button type="button" class="mcard amber" onclick="go('in-pay')"><div class="micon">💵</div><div><div class="mtitle">1.3 Open Pay</div><div class="msub">Cash Handover • ⚡ Early • Slips</div></div></button>
+    <button type="button" class="mcard" onclick="go('in-att')"><div class="micon">📋</div><div><div class="mtitle">1.1 Roll Call</div><div class="msub">${totPres}/${totRos} workers • Work • OT • Borrow • ⇄ Split</div></div></button>
+    <button type="button" class="mcard teal" onclick="go('in-gps')"><div class="micon">📍</div><div><div class="mtitle">1.2 Check-In</div><div class="msub">${gpsOk?'Checked in today ✓':'Tap to verify GPS inside 250m'}</div></div></button>
+    <button type="button" class="mcard amber" onclick="go('in-pay')"><div class="micon">💵</div><div><div class="mtitle">1.3 Open Pay</div><div class="msub">${$(need)} unpaid • Cash Handover • ⚡ Early • Slips</div></div></button>
     <button type="button" class="mcard green" onclick="go('in-cash')"><div class="micon">🏦</div><div><div class="mtitle">1.4 Petty Cash</div><div class="msub">${$(cash)} on hand • Req Top-Up</div></div></button>
   `;
 
   renderInAtt(curP);renderGps();renderInPay();renderInCash(cash);renderApAtt();renderMoney();
 }
 
+/* ---- 1.1 ROLL CALL + BETTER SPLIT PROJECT ---- */
 function renderInAtt(curP){
   const rows=S.rollWorkers.filter(w=>curP==='ALL'||w.project===curP||w.splitTo===curP);
   document.getElementById('inAttBody').innerHTML=rows.map(w=>{
     const wc=w.work>=1?'w1':(w.work>=.5?'w05':'w0');
-    const wl=w.splitTo?'0.5/0.5':(w.work>=1?'1.0 Full':(w.work>=.5?'0.5 Half':'0 Abs'));
+    const wl=w.splitTo?'0.5 / 0.5':(w.work>=1?'1.0 Full':(w.work>=.5?'0.5 Half':'0 Abs'));
+    const spLbl=w.splitTo?`⇄ ${w.project.replace('Project ','')}/${w.splitTo.replace('Project ','')}`:w.project.replace('Project ','Proj ');
+    const spCls=w.splitTo?'teal':'ghost';
     return `<tr>
       <td><b>${esc(w.id)}</b></td><td class="c">${av(w.photoUrl,w.name)}</td>
-      <td><b>${esc(w.name)}</b></td><td>${esc(w.nickname||'-')}</td>
+      <td><b>${esc(w.name)}</b>${w.note?`<div style="font-size:10px;color:#64748b;">${esc(w.note)}</div>`:''}</td>
+      <td>${esc(w.nickname||'-')}</td>
       <td class="c"><button type="button" class="wbtn ${wc}" onclick="cycW('${esc(w.id)}')">${wl}</button></td>
       <td class="c"><input type="number" step=".5" min="0" class="inp-sm" style="width:52px;text-align:center;" value="${w.ot}" oninput="setWF('${esc(w.id)}','ot',this.value)"/></td>
       <td class="r"><input type="number" min="0" class="inp-sm" style="width:60px;text-align:right;" value="${w.borrow}" oninput="setWF('${esc(w.id)}','borrow',this.value)"/></td>
-      <td class="c"><button type="button" class="btn sm ${w.splitTo?'teal':'ghost'}" onclick="openSplit('${esc(w.id)}')">${w.splitTo?'⇄'+w.splitTo.slice(-1):'⇄'}</button></td>
+      <td class="c"><button type="button" class="btn sm ${spCls}" onclick="openSplit('${esc(w.id)}')">${esc(spLbl)}</button></td>
     </tr>`;
   }).join('')||'<tr><td colspan="8" class="c">No workers</td></tr>';
 }
 function cycW(id){const w=S.rollWorkers.find(x=>x.id===id);w.splitTo='';w.work=w.work>=1?.5:(w.work>=.5?0:1);if(w.work===0)w.ot=0;render();}
 function setWF(id,f,v){const w=S.rollWorkers.find(x=>x.id===id);if(w)w[f]=Number(v)||0;}
 function allFull(){S.rollWorkers.forEach(w=>{w.work=1;w.splitTo='';});render();}
-function openSplit(id){const w=S.rollWorkers.find(x=>x.id===id);SPLIT_WID=id;document.getElementById('splitWho').textContent=`${w.id} ${w.name} (0.5 ${w.project})`;const opts=S.allProjects?S.allProjects:S.projects;document.getElementById('splitSel').innerHTML='<option value="">No Split (1.0)</option>'+opts.filter(p=>p.code!==w.project).map(p=>`<option value="${esc(p.code)}" ${w.splitTo===p.code?'selected':''}>${esc(p.code)}</option>`).join('');show('splitMod');}
-function applySplit(){const w=S.rollWorkers.find(x=>x.id===SPLIT_WID);w.splitTo=document.getElementById('splitSel').value;if(w.splitTo)w.work=1;hide('splitMod');render();}
+
+function openSplit(id){
+  const w=S.rollWorkers.find(x=>x.id===id);
+  if(!w)return;
+  SPLIT_WID=id;
+  document.getElementById('splitWho').textContent=`${w.id} • ${w.name} ($${w.dailyRate}/d • $${w.otRate}/h OT)`;
+  document.getElementById('spNoteInp').value=w.note||'';
+  const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
+  const otherDefault=(allP.find(p=>p.code!==w.project)||allP[0]||{}).code||'';
+  SP_STATE={
+    mode:w.splitTo?'split':'full',
+    am:w.project,
+    pm:w.splitTo||otherDefault
+  };
+  renderSplitModal();
+  show('splitMod');
+}
+function setSplitMode(mode){
+  SP_STATE.mode=mode;
+  const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
+  if(mode==='split'&&(!SP_STATE.pm||SP_STATE.pm===SP_STATE.am)){
+    const alt=allP.find(p=>p.code!==SP_STATE.am);
+    SP_STATE.pm=alt?alt.code:'';
+  }
+  renderSplitModal();
+}
+function pickSplitProj(slot,code){
+  if(slot==='full'){SP_STATE.am=code;}
+  else if(slot==='am'){
+    SP_STATE.am=code;
+    if(SP_STATE.pm===code){
+      const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
+      const alt=allP.find(p=>p.code!==code);
+      SP_STATE.pm=alt?alt.code:'';
+    }
+  }else if(slot==='pm'){SP_STATE.pm=code;}
+  renderSplitModal();
+}
+function renderSplitModal(){
+  const w=S.rollWorkers.find(x=>x.id===SPLIT_WID);
+  const allP=S.allProjects&&S.allProjects.length?S.allProjects:S.projects;
+  const allowedMain=S.user.isAllProjects?allP:S.projects;
+  const isSplit=SP_STATE.mode==='split';
+  document.getElementById('spModeFull').className=isSplit?'':'on';
+  document.getElementById('spModeSplit').className=isSplit?'on':'';
+  document.getElementById('spFullWrap').classList.toggle('hidden',isSplit);
+  document.getElementById('spSplitWrap').classList.toggle('hidden',!isSplit);
+
+  document.getElementById('spFullChips').innerHTML=allowedMain.map(p=>
+    `<button type="button" class="chip ${SP_STATE.am===p.code?'on-blue':''}" onclick="pickSplitProj('full','${esc(p.code)}')">🏗️ ${esc(p.code)}</button>`
+  ).join('');
+  document.getElementById('spAmChips').innerHTML=allowedMain.map(p=>
+    `<button type="button" class="chip ${SP_STATE.am===p.code?'on-blue':''}" onclick="pickSplitProj('am','${esc(p.code)}')">☀️ ${esc(p.code)}</button>`
+  ).join('');
+  document.getElementById('spPmChips').innerHTML=allP.filter(p=>p.code!==SP_STATE.am).map(p=>
+    `<button type="button" class="chip ${SP_STATE.pm===p.code?'on':''}" onclick="pickSplitProj('pm','${esc(p.code)}')">🌤️ ${esc(p.code)}</button>`
+  ).join('')||'<span style="font-size:12px;color:#64748b;">Add a second project in Projects sheet to split.</span>';
+
+  const dr=w?w.dailyRate:12, or=w?w.otRate:2.5, ot=w?Number(w.ot)||0:0;
+  const gross=dr+ot*or;
+  const prev=document.getElementById('spCostPreview');
+  if(isSplit&&SP_STATE.pm){
+    const half=gross/2;
+    prev.innerHTML=`<b>Cost Split Preview (1.0d + ${ot}h OT = ${$(gross)}):</b><br/>• <b>${esc(SP_STATE.am)}</b> (AM): 0.5d → <b>${$(half)}</b><br/>• <b>${esc(SP_STATE.pm)}</b> (PM): 0.5d → <b>${$(half)}</b>`;
+  }else{
+    prev.innerHTML=`<b>Full Day Preview:</b><br/>• <b>${esc(SP_STATE.am)}</b>: 1.0d + ${ot}h OT → <b>${$(gross)}</b>`;
+  }
+}
+function applySplit(){
+  const w=S.rollWorkers.find(x=>x.id===SPLIT_WID);
+  if(!w)return;
+  w.project=SP_STATE.am||w.project;
+  w.note=document.getElementById('spNoteInp').value.trim();
+  if(SP_STATE.mode==='split'&&SP_STATE.pm&&SP_STATE.pm!==w.project){
+    w.splitTo=SP_STATE.pm;
+    w.work=1;
+  }else{
+    w.splitTo='';
+  }
+  hide('splitMod');
+  render();
+}
+
 async function repeatPrev(){const r=await rpc('POST',{api:'yesterday_attendance',date:S.date,project:document.getElementById('hdrProj').value});if(!r.ok){toast('No prev day');return;}const m={};r.items.forEach(i=>m[i.id]=i);S.rollWorkers.forEach(w=>{if(m[w.id]){w.work=m[w.id].work;w.splitTo=m[w.id].splitTo||'';w.ot=0;w.borrow=0;}});render();toast('Copied '+r.sourceDate);}
+
+/* GPS Check-In Guard + Anti-Spam Confirm for Save & Send PDF */
+function requestSaveAndSendPdf(btn){
+  if(!hasCheckedInToday()){
+    document.getElementById('gpsWarnDate').textContent=S.date;
+    show('gpsWarnMod');
+    return;
+  }
+  const curP=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
+  askConfirm(
+    '📄 Send Daily Attendance PDF?',
+    `This will save today's roll call (<b>${esc(S.date)}</b>) for <b>${esc(curP)}</b> and send the PDF to your Telegram group.<br/>Are you sure?`,
+    '📄 Yes, Save & Send',
+    'teal',
+    ()=>saveRoll(true,btn)
+  );
+}
+
 async function saveRoll(makePdf,btn){
   if(btn)btn.disabled=true;
   try{
-    const items=S.rollWorkers.map(w=>({id:w.id,work:w.work,ot:w.ot,borrow:w.borrow,project:w.project,splitTo:w.splitTo}));
+    const items=S.rollWorkers.map(w=>({id:w.id,work:w.work,ot:w.ot,borrow:w.borrow,project:w.project,splitTo:w.splitTo,note:w.note||''}));
     const r=await rpc('POST',{api:'save_attendance',clientReqId:'R'+Date.now(),date:S.date,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,items,makePdf});
     if(r&&r.ok){S=r;render();toast(r.message||'Saved!');if(makePdf){if(r.pdfUrl)window.open(r.pdfUrl,'_blank');else openDailyPdf(document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value);}}
     else toast((r&&r.message)||'Save failed');
@@ -583,8 +802,9 @@ async function saveNewW(btn){
   }finally{if(btn)btn.disabled=false;}
 }
 
+/* ---- 1.2 SELF GPS ---- */
 function renderGps(){
-  const t=S.selfCheckins.find(g=>g.date===S.date);
+  const t=S.selfCheckins.find(g=>g.date===S.date&&(!S.user.name||String(g.by||'').toLowerCase()===S.user.name.toLowerCase()));
   const p=document.getElementById('gpsPill');p.className='pill '+(t?'g':'a');p.textContent=t?`${t.time} • ${t.gpsStatus}`:'Not checked in';
   document.getElementById('gpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="c">-</td></tr>';
 }
@@ -597,6 +817,7 @@ function doCheckIn(btn){
   if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>send(p.coords.latitude,p.coords.longitude),()=>send(null,null),{enableHighAccuracy:true,timeout:7000});else send(null,null);
 }
 
+/* ---- 1.3 OPEN PAY WITH CONFIRM ALERTS ---- */
 function renderInPay(){
   document.getElementById('inPayBody').innerHTML=S.payrollRows.map((r,i)=>{
     const un=r.needToPayUsd>0;if(SEL_PAY[r.id]===undefined)SEL_PAY[r.id]=un;
@@ -609,41 +830,82 @@ function renderInPay(){
     </tr>`;
   }).join('')||'<tr><td colspan="10" class="c">No records</td></tr>';
 }
-function openPayModal(early){
-  window._earlyFlag=early;PROOF_B64='';
-  document.getElementById('payPhoto').value='';document.getElementById('proofPrev').innerHTML='';
+function getSelectedUnpaid(){
   const ids=Object.keys(SEL_PAY).filter(k=>SEL_PAY[k]);
   const rows=S.payrollRows.filter(r=>ids.includes(r.id)&&r.needToPayUsd>0);
   const tot=rows.reduce((a,b)=>a+b.needToPayUsd,0);
+  return{ids:rows.map(r=>r.id),rows,tot};
+}
+function openPayModal(early){
+  window._earlyFlag=early;PROOF_B64='';
+  document.getElementById('payPhoto').value='';document.getElementById('proofPrev').innerHTML='';
+  const sel=getSelectedUnpaid();
+  if(!sel.rows.length){toast('Select at least 1 unpaid worker first');return;}
   document.getElementById('payModTitle').textContent=early?'⚡ Early Payroll':'💵 Open Money';
-  document.getElementById('payModSum').innerHTML=`Workers: <b>${rows.length}</b> • Net: <b>${$(tot)}</b> (${khr(tot*S.usdToKhrRate)})`;
+  document.getElementById('payModSum').innerHTML=`Workers: <b>${sel.rows.length}</b> • Net: <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)})`;
   show('payMod');
 }
 function readProof(inp){compressImg(inp.files&&inp.files[0],520,b=>{PROOF_B64=b;document.getElementById('proofPrev').innerHTML=b?`<img src="${b}" style="max-height:70px;border-radius:8px;border:1px solid #cbd5e1;"/>`:'';});}
+
+function confirmOpenMoney(btn){
+  const sel=getSelectedUnpaid();
+  if(!sel.rows.length){toast('Select unpaid worker(s)');return;}
+  askConfirm(
+    '💵 Confirm Open Money (Cash)?',
+    `Pay <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)}) to <b>${sel.rows.length} worker(s)</b> from Petty Cash?<br/>This will deduct cash and send a payout PDF to Telegram.`,
+    '💵 Yes, Pay Cash Now',
+    'teal',
+    ()=>execOpenMoney(btn)
+  );
+}
+function confirmSubmitBatch(early,btn){
+  const sel=getSelectedUnpaid();
+  if(!sel.rows.length){toast('Select unpaid worker(s)');return;}
+  askConfirm(
+    '📤 Confirm Send to Manager?',
+    `Submit <b>${early?'⚡ Early':'Regular'} Payroll</b> for <b>${sel.rows.length} worker(s)</b> totaling <b>${$(sel.tot)}</b> (${khr(sel.tot*S.usdToKhrRate)})?<br/>This will send an approval request PDF to Telegram.`,
+    '📤 Yes, Send to Mgr',
+    '',
+    ()=>submitBatch(early,btn)
+  );
+}
 async function execOpenMoney(btn){
   if(btn)btn.disabled=true;
   try{
-    const wIds=Object.keys(SEL_PAY).filter(k=>SEL_PAY[k]);
+    const sel=getSelectedUnpaid();
     const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-    const r=await rpc('POST',{api:'open_money_now',clientReqId:'OP'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:wIds,early:window._earlyFlag,note:document.getElementById('payNote').value,proofBase64:PROOF_B64});
+    const r=await rpc('POST',{api:'open_money_now',clientReqId:'OP'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:sel.ids,early:window._earlyFlag,note:document.getElementById('payNote').value,proofBase64:PROOF_B64});
     if(r&&r.ok){S=r;hide('payMod');render();toast(r.message);if(r.pdfUrl)window.open(r.pdfUrl,'_blank');}else toast((r&&r.message)||'Failed');
   }finally{if(btn)btn.disabled=false;}
 }
 async function submitBatch(early,btn){
   if(btn)btn.disabled=true;
   try{
-    const wIds=Object.keys(SEL_PAY).filter(k=>SEL_PAY[k]);
+    const sel=getSelectedUnpaid();
     const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
-    const r=await rpc('POST',{api:'submit_payroll_batch',clientReqId:'SB'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:wIds,early:Boolean(early),note:document.getElementById('payNote').value});
+    const r=await rpc('POST',{api:'submit_payroll_batch',clientReqId:'SB'+Date.now(),date:S.date,project:proj,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value,workerIds:sel.ids,early:Boolean(early),note:document.getElementById('payNote').value});
     if(r&&r.ok){S=r;hide('payMod');render();toast(r.message);}else toast((r&&r.message)||'Failed');
   }finally{if(btn)btn.disabled=false;}
 }
+
+/* ---- 1.4 PETTY CASH ---- */
 function renderInCash(cash){
   document.getElementById('cashBalPill').textContent=$(cash);
   document.getElementById('inCashBody').innerHTML=S.moneyLedger.map(c=>`<tr><td>${esc(c.date)}</td><td>${esc(c.project)}</td><td><span class="pill ${c.type==='TOP_UP'?'g':'b'}">${esc(c.type)}</span></td><td class="r">${c.type==='TOP_UP'?'+':'-'}${$(c.amount)}</td><td>${esc(c.by)}</td></tr>`).join('');
 }
+function confirmTopUpReq(btn){
+  const amt=Number(document.getElementById('reqAmt').value);if(!amt||amt<=0){toast('Enter valid $ amount');return;}
+  const proj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
+  askConfirm(
+    '📩 Confirm Petty Cash Top-Up Request?',
+    `Request <b>${$(amt)}</b> Petty Cash for <b>${esc(proj)}</b> and notify Manager on Telegram?`,
+    '📩 Yes, Send Request',
+    'amber',
+    ()=>sendTopUpReq(btn)
+  );
+}
 async function sendTopUpReq(btn){
-  const amt=Number(document.getElementById('reqAmt').value);if(!amt){toast('Enter $');return;}
+  const amt=Number(document.getElementById('reqAmt').value);if(!amt)return;
   if(btn)btn.disabled=true;
   try{
     const r=await rpc('POST',{api:'request_topup',clientReqId:'TR'+Date.now(),date:S.date,project:document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value,amount:amt,reason:document.getElementById('reqWhy').value});
@@ -651,24 +913,95 @@ async function sendTopUpReq(btn){
   }finally{if(btn)btn.disabled=false;}
 }
 
+/* ---- 2.1 MANAGER CHECK ROLL CLIPS (FIXED APPROVE LOCK + MERGED PDF) ---- */
+function getProjectDecisions(dateStr){
+  return S.projects.map(p=>{
+    const rows=S.attendanceLogs.filter(l=>l.date===dateStr&&(l.project===p.code||l.splitTo===p.code));
+    const app=rows.filter(l=>l.approvalStatus==='Approved').length;
+    const rej=rows.filter(l=>l.approvalStatus==='Rejected').length;
+    const pend=rows.filter(l=>l.approvalStatus==='Pending').length;
+    let status='NO DATA';
+    if(rows.length){
+      if(app===rows.length)status='APPROVED';
+      else if(rej===rows.length)status='REJECTED';
+      else if(pend===rows.length)status='PENDING';
+      else status='PARTIAL';
+    }
+    return{code:p.code,name:p.name,rows,app,rej,pend,status};
+  });
+}
+
 function renderApAtt(){
   const gb=document.getElementById('ghostBox');
   if(S.ghostAlerts&&S.ghostAlerts.length){gb.classList.remove('hidden');gb.textContent='🚨 '+S.ghostAlerts.join(' • ');}else gb.classList.add('hidden');
+
+  /* Render Merged Summary Header Bar */
+  const decs=getProjectDecisions(S.date);
+  document.getElementById('mergeDateBadge').textContent=S.date;
+  document.getElementById('mergeStatusChips').innerHTML=decs.map(d=>{
+    const cls=d.status==='APPROVED'?'g':(d.status==='REJECTED'?'r':(d.status==='NO DATA'?'':'a'));
+    const ic=d.status==='APPROVED'?'✅':(d.status==='REJECTED'?'❌':(d.status==='NO DATA'?'⬜':'⏳'));
+    return `<span class="pill ${cls}">${ic} ${esc(d.code)}: ${esc(d.status)}</span>`;
+  }).join('');
+
   document.getElementById('clipList').innerHTML=S.projects.map(p=>{
     const rows=S.attendanceLogs.filter(l=>l.project===p.code||l.splitTo===p.code);
+    const notApproved=rows.filter(l=>l.approvalStatus!=='Approved').length;
+    const notRejected=rows.filter(l=>l.approvalStatus!=='Rejected').length;
     const pend=rows.filter(l=>l.approvalStatus==='Pending').length;
+    const allApproved=rows.length>0&&notApproved===0;
+    const allRejected=rows.length>0&&notRejected===0;
+    const badge=allApproved?'<span class="pill g">✅ All Approved</span>':(allRejected?'<span class="pill r">❌ All Rejected</span>':(pend?`<span class="pill a">${pend} Pend</span>`:'<span class="pill b">Mixed</span>'));
     return `<div class="clip"><div class="clip-hdr" onclick="this.nextElementSibling.classList.toggle('hidden')">
-      <span>🏗️ ${esc(p.code)} • ${rows.length} logs ${pend?`<span class="pill a">${pend} Pend</span>`:'<span class="pill g">Done ✓</span>'}</span>
-      <div style="display:flex;gap:5px;"><button type="button" class="btn sm ghost" onclick="event.stopPropagation();openDailyPdf('${esc(p.code)}')">📄 PDF</button>${pend?`<button type="button" class="btn sm green" onclick="event.stopPropagation();apProj('${esc(p.code)}')">✓ All</button>`:''}</div>
-    </div><div class="clip-body ${pend?'':'hidden'}"><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>ID</th><th>Name</th><th class="c">W</th><th class="c">OT</th><th class="r">Brw</th><th class="c">St</th><th class="c">Act</th></tr></thead><tbody>
-      ${rows.map(l=>`<tr><td>${esc(l.date.slice(5))}</td><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}${l.splitTo?` <span class="pill b">⇄${esc(l.splitTo.slice(-1))}</span>`:''}</td><td class="c">${l.work}</td><td class="c">${l.ot}h</td><td class="r">${$(l.borrow)}</td><td class="c"><span class="pill ${l.approvalStatus==='Approved'?'g':(l.approvalStatus==='Rejected'?'r':'a')}">${l.approvalStatus.slice(0,4)}</span></td><td class="c"><button type="button" class="btn sm green" onclick="apOne('${esc(l.logId)}','Approved')">✓</button> <button type="button" class="btn sm red" onclick="apOne('${esc(l.logId)}','Rejected')">✕</button></td></tr>`).join('')||'<tr><td colspan="8" class="c">-</td></tr>'}
+      <span>🏗️ ${esc(p.code)} • ${rows.length} logs ${badge}</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn sm ghost" onclick="event.stopPropagation();openDailyPdf('${esc(p.code)}')">📄 PDF</button>
+        ${notApproved?`<button type="button" class="btn sm green" onclick="event.stopPropagation();apProj('${esc(p.code)}','Approved')">✓ Approve All</button>`:''}
+        ${notRejected?`<button type="button" class="btn sm red" onclick="event.stopPropagation();apProj('${esc(p.code)}','Rejected')">✕ Reject All</button>`:''}
+      </div>
+    </div><div class="clip-body ${pend?'':'hidden'}"><div class="tbl-w"><table class="xl"><thead><tr><th>Date</th><th>ID</th><th>Name</th><th class="c">W</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Status</th><th class="c">Action</th></tr></thead><tbody>
+      ${rows.map(l=>{
+        const isApp=l.approvalStatus==='Approved', isRej=l.approvalStatus==='Rejected';
+        const actBtns=isApp
+          ? `<span class="pill g" style="margin-right:4px;">✓</span><button type="button" class="btn sm red" title="Reject" onclick="apOne('${esc(l.logId)}','Rejected')">✕</button>`
+          : (isRej
+              ? `<button type="button" class="btn sm green" title="Approve" onclick="apOne('${esc(l.logId)}','Approved')">✓</button>`
+              : `<button type="button" class="btn sm green" title="Approve" onclick="apOne('${esc(l.logId)}','Approved')">✓</button> <button type="button" class="btn sm red" title="Reject" onclick="apOne('${esc(l.logId)}','Rejected')">✕</button>`);
+        return `<tr><td>${esc(l.date.slice(5))}</td><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}${l.splitTo?` <span class="pill b">⇄${esc(l.splitTo.slice(-1))}</span>`:''}</td><td class="c">${l.work}</td><td class="c">${l.ot}h</td><td class="r">${$(l.borrow)}</td><td class="c"><span class="pill ${isApp?'g':(isRej?'r':'a')}">${esc(l.approvalStatus)}</span></td><td class="c" style="white-space:nowrap;">${actBtns}</td></tr>`;
+      }).join('')||'<tr><td colspan="8" class="c">-</td></tr>'}
     </tbody></table></div></div></div>`;
   }).join('');
   document.getElementById('apGpsBody').innerHTML=S.selfCheckins.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.by)}</td><td>${esc(g.project)}</td><td><span class="pill ${/Off-Site/.test(g.gpsStatus)?'r':'g'}">${esc(g.gpsStatus)}</span></td></tr>`).join('');
 }
-async function apOne(id,dec){const r=await rpc('POST',{api:'approve_attendance',clientReqId:'AP'+id+Date.now(),date:S.date,logIds:[id],decision:dec});if(r&&r.ok){S=r;render();toast(r.message);}}
-async function apProj(code){const ids=S.attendanceLogs.filter(l=>(l.project===code||l.splitTo===code)&&l.approvalStatus==='Pending').map(l=>l.logId);const r=await rpc('POST',{api:'approve_attendance',clientReqId:'APP'+code+Date.now(),date:S.date,logIds:ids,decision:'Approved'});if(r&&r.ok){S=r;render();toast(r.message);}}
+async function apOne(id,dec){const r=await rpc('POST',{api:'approve_attendance',clientReqId:'AP'+id+dec+Date.now(),date:S.date,logIds:[id],decision:dec});if(r&&r.ok){S=r;render();toast(r.message);}}
+async function apProj(code,dec){
+  const ids=S.attendanceLogs.filter(l=>(l.project===code||l.splitTo===code)&&l.approvalStatus!==dec).map(l=>l.logId);
+  if(!ids.length){toast('Already '+dec);return;}
+  const r=await rpc('POST',{api:'approve_attendance',clientReqId:'APP'+code+dec+Date.now(),date:S.date,logIds:ids,decision:dec});
+  if(r&&r.ok){S=r;render();toast(r.message);}
+}
 
+function confirmSendMergedPdf(btn){
+  const decs=getProjectDecisions(S.date);
+  const lines=decs.map(d=>`• <b>${esc(d.code)}</b>: ${esc(d.status)} (${d.rows.length} rows)`).join('<br/>');
+  askConfirm(
+    '📤 Send Merged Summary PDF?',
+    `Combine all projects for <b>${esc(S.date)}</b> into <b>1 single PDF</b> and send to Telegram?<br/><br/>${lines}`,
+    '📤 Yes, Merge & Send',
+    'teal',
+    ()=>sendMergedPdf(btn)
+  );
+}
+async function sendMergedPdf(btn){
+  if(btn)btn.disabled=true;
+  try{
+    const r=await rpc('POST',{api:'send_merged_summary_pdf',clientReqId:'MPDF'+Date.now(),date:S.date,projectFilter:document.getElementById('hdrProj').value,startDate:document.getElementById('pStart').value,endDate:document.getElementById('pEnd').value});
+    if(r&&r.ok){S=r;render();toast(r.message||'Merged PDF sent!');if(r.pdfUrl)window.open(r.pdfUrl,'_blank');}
+    else toast((r&&r.message)||'Failed to send merged PDF');
+  }finally{if(btn)btn.disabled=false;}
+}
+
+/* ---- 2.2 MONEY REPORT ---- */
 function renderMoney(){
   document.getElementById('moneyBody').innerHTML=S.projectSummary.map(p=>`<tr><td><b>${esc(p.code)}</b></td><td class="r">${$(p.laborBudget)}</td><td class="c">${p.presentToday}/${p.rosterCount}</td><td class="r">${p.otHoursTotal.toFixed(1)}h</td><td class="r" style="color:var(--red)">${$(p.borrowTotal)}</td><td class="r" style="color:var(--amber)"><b>${$(p.needToPay)}</b></td><td class="r" style="color:var(--green)"><b>${$(p.paidTotal)}</b></td><td class="r">${$(p.remainingCostLabor)}</td><td class="r"><b>${$(p.pettyCashOnHand)}</b></td></tr>`).join('');
   document.getElementById('topUpBox').innerHTML=S.topUpRequests.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px;margin-bottom:6px;flex-wrap:wrap;gap:6px;"><div><b>${esc(r.project)}</b> • ${$(r.amount)} • ${esc(r.reason)} <span class="pill ${r.status==='Funded'?'g':(r.status==='Pending'?'a':'r')}">${r.status}</span></div>${r.status==='Pending'?`<div><button type="button" class="btn sm green" onclick="doTop('${esc(r.reqId)}',true)">✓ Fund</button> <button type="button" class="btn sm red" onclick="doTop('${esc(r.reqId)}',false)">✕</button></div>`:''}</div>`).join('')||'<div style="color:#64748b">No requests</div>';
@@ -687,27 +1020,66 @@ async function doTop(id,ok){const r=await rpc('POST',{api:'handle_topup',clientR
 async function bAct(id,act){const r=await rpc('POST',{api:'payroll_batch_action',clientReqId:'BA'+id+act+Date.now(),date:S.date,batchId:id,action:act});if(r&&r.ok){S=r;render();toast(r.message);if(act==='APPROVE'&&r.pdfUrl)window.open(r.pdfUrl,'_blank');}}
 async function addCash(btn){const amt=Number(document.getElementById('pcAmt').value);if(!amt)return;if(btn)btn.disabled=true;try{const r=await rpc('POST',{api:'add_petty_cash',clientReqId:'PC'+Date.now(),date:S.date,project:document.getElementById('pcProj').value,amount:amt});if(r&&r.ok){S=r;document.getElementById('pcAmt').value='';render();toast(r.message);}}finally{if(btn)btn.disabled=false;}}
 
+/* ---- MANAGER DRILL-DOWN (BACK TO ALL PROJECTS + 1-TAP PROJECT SWITCHER) ---- */
 function openDrill(mode){
-  document.getElementById('drillTitle').textContent=mode==='need'?'⏳ Need to Pay — By Project':'✅ Paid History — By Project';
-  document.getElementById('drillContent').innerHTML=S.projectSummary.map(p=>`<button type="button" class="mcard ${mode==='need'?'amber':'green'}" onclick="openDrillProj('${mode}','${esc(p.code)}')"><div class="micon">${mode==='need'?'⏳':'✅'}</div><div><div class="mtitle">${esc(p.name)}</div><div class="msub">${mode==='need'?$(p.needToPay)+' unpaid':$(p.paidTotal)+' paid'}</div></div></button>`).join('');
+  document.getElementById('drillNavBar').innerHTML=`<button type="button" class="back" onclick="go('home')">← Menu</button>`;
+  document.getElementById('drillProjTabs').classList.add('hidden');
+  document.getElementById('drillTitle').textContent=mode==='need'?'⏳ Need to Pay — Select Project':'✅ Paid History — Select Project';
+  document.getElementById('drillContent').innerHTML=S.projectSummary.map(p=>`<button type="button" class="mcard ${mode==='need'?'amber':'green'}" onclick="openDrillProj('${mode}','${esc(p.code)}')"><div class="micon">${mode==='need'?'⏳':'✅'}</div><div><div class="mtitle">${esc(p.name)}</div><div class="msub">${mode==='need'?$(p.needToPay)+' unpaid • Cash: '+$(p.pettyCashOnHand):$(p.paidTotal)+' paid'}</div></div></button>`).join('');
   go('drill');
 }
 function openDrillProj(mode,code){
-  document.getElementById('drillTitle').textContent=`${mode==='need'?'⏳ Unpaid':'✅ Paid'} — ${code}`;
-  const bList=S.payrollBatches.filter(b=>b.project===code&&(mode==='need'?b.status!=='PAID':b.status==='PAID'));
-  document.getElementById('drillContent').innerHTML=bList.map(b=>`<div class="card"><b>${esc(b.batchId)}</b> • ${esc(b.type)} • ${$(b.netUsd)} <span class="pill ${b.status==='PAID'?'g':'a'}">${esc(b.status)}</span><div style="margin-top:6px;"><button type="button" class="btn sm ghost" onclick="openPayPdf('${esc(b.batchId)}')">📄 PDF</button> ${mode==='need'&&b.status==='Pending Approval'?`<button type="button" class="btn sm" onclick="bAct('${esc(b.batchId)}','APPROVE')">✓ Approve</button>`:''}</div></div>`).join('')||'<div style="color:#64748b">No batches in this project yet.</div>';
+  /* Back button returns to Project A/B/C picker + quick Menu button */
+  document.getElementById('drillNavBar').innerHTML=`
+    <button type="button" class="back primary" onclick="openDrill('${mode}')">← All Projects</button>
+    <button type="button" class="back" onclick="go('home')">🏠 Menu</button>
+  `;
+  /* 1-tap Project Switcher tabs for Project A / B / C */
+  const tabs=document.getElementById('drillProjTabs');
+  tabs.classList.remove('hidden');
+  tabs.innerHTML=S.projectSummary.map(p=>
+    `<button type="button" class="chip ${p.code===code?'on-blue':''}" onclick="openDrillProj('${mode}','${esc(p.code)}')">${esc(p.code)} (${mode==='need'?$(p.needToPay):$(p.paidTotal)})</button>`
+  ).join('');
+
+  document.getElementById('drillTitle').textContent=`${mode==='need'?'⏳ Need to Pay':'✅ Paid History'} — ${code}`;
+  const bList=S.payrollBatches.filter(b=>b.project===code&&(mode==='need'?b.status!=='PAID'&&b.status!=='Rejected':b.status==='PAID'));
+
+  let workersHtml='';
+  if(mode==='need'){
+    const unpaidW=S.payrollRows.filter(r=>r.project===code&&r.needToPayUsd>0);
+    workersHtml=`<div style="font-weight:800;font-size:12px;margin-bottom:6px;color:var(--navy);">Unpaid Workers (${unpaidW.length})</div>
+      <div class="tbl-w" style="margin-bottom:12px;"><table class="xl"><thead><tr><th>ID</th><th>Worker</th><th class="c">Days</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Brw</th><th class="r">Need $</th></tr></thead><tbody>
+        ${unpaidW.map(w=>`<tr><td><b>${esc(w.id)}</b></td><td>${esc(w.name)}</td><td class="c">${w.workDays.toFixed(1)}</td><td class="c">${w.otHours.toFixed(1)}h</td><td class="r">${$(w.grossUsd)}</td><td class="r" style="color:var(--red)">${$(w.borrowUsd)}</td><td class="r"><b>${$(w.needToPayUsd)}</b></td></tr>`).join('')||'<tr><td colspan="7" class="c" style="color:#64748b;">No unpaid workers in this period</td></tr>'}
+      </tbody></table></div>`;
+  }
+
+  const batchesHtml=`<div style="font-weight:800;font-size:12px;margin-bottom:6px;color:var(--navy);">${mode==='need'?'Pending / Approved Batches':'Paid Batches'} (${bList.length})</div>`+(bList.map(b=>`<div class="card" style="background:#f8fafc;">
+    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b>${esc(b.batchId)}</b> • ${esc(b.type)} • <b>${$(b.netUsd)}</b> <span class="pill ${b.status==='PAID'?'g':'a'}">${esc(b.status)}</span></div>
+    <div style="font-size:11.5px;color:#64748b;margin:4px 0;">${esc(b.periodStart)} → ${esc(b.periodEnd)} • ${b.workers}W • ${b.workDays}d</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+      <button type="button" class="btn sm ghost" onclick="openPayPdf('${esc(b.batchId)}')">📄 PDF</button>
+      ${mode==='need'&&b.status==='Pending Approval'?`<button type="button" class="btn sm" onclick="bAct('${esc(b.batchId)}','APPROVE')">✓ Approve</button>`:''}
+      ${mode==='need'&&b.status==='Approved'?`<button type="button" class="btn sm green" onclick="bAct('${esc(b.batchId)}','PAY_BANK')">🏦 Pay Bank</button>`:''}
+    </div></div>`).join('')||'<div style="color:#64748b;font-size:12px;">No batches in this project yet.</div>');
+
+  document.getElementById('drillContent').innerHTML=workersHtml+batchesHtml;
+  go('drill');
 }
 
-/* ---- A4 PDF VIEWER & GOOGLE DRIVE LINKS ---- */
+/* ---- A4 PDF VIEWER (LEFT = PREPARED, MIDDLE = CHECKED, RIGHT = APPROVED) ---- */
 function openPdfHub(){
+  const isAp=S.user.role==='APPROVER';
   const curProj=document.getElementById('hdrProj').value==='ALL'?(S.projects[0]?S.projects[0].code:'Project A'):document.getElementById('hdrProj').value;
   document.getElementById('pdfModTitle').textContent='📄 PDF Reports';
   document.getElementById('pdfBody').innerHTML=`<div class="g2" style="margin-bottom:10px;">
-    <button type="button" class="btn teal" onclick="openDailyPdf('${esc(curProj)}')">📄 Daily Report PDF</button>
+    <button type="button" class="btn teal" onclick="openDailyPdf('${esc(curProj)}')">📄 Daily Report (${esc(curProj)})</button>
     <button type="button" class="btn" onclick="openPayPdf('${S.payrollBatches[0]?esc(S.payrollBatches[0].batchId):''}')">📄 Latest Payroll PDF</button>
-  </div><div style="font-size:12px;color:#64748b;">PDFs archive automatically to Google Drive and post to your Telegram group with Approve buttons.</div>`;
+  </div>
+  ${isAp?`<button type="button" class="btn green w100" style="margin-bottom:10px;" onclick="openMergedPdf()">📊 Merged All-Project Summary PDF</button>`:''}
+  <div style="font-size:12px;color:#64748b;">PDFs archive automatically to Google Drive and post to your Telegram group.</div>`;
   show('pdfMod');
 }
+
 function openDailyPdf(proj){
   const rows=S.attendanceLogs.filter(l=>l.date===S.date&&(l.project===proj||l.splitTo===proj));
   let tw=0,to=0,tb=0,tc=0;
@@ -716,9 +1088,40 @@ function openDailyPdf(proj){
   document.getElementById('pdfModTitle').textContent=`DAR-${proj}-${S.date}.pdf`;
   document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">DAILY ATTENDANCE REPORT</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • របាយការណ៍វត្តមាន • ${S.date}</div></div><div class="a4-stamp ${allOk?'':'pend'}">${allOk?'CHECKED ✓<br>APPROVED':'PENDING<br>REVIEW'}</div></div>
     <h2>១. WORKER ATTENDANCE (${esc(proj)})</h2><table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Proj</th><th class="r">Cost</th></tr></thead><tbody>${tr||'<tr><td colspan="7" class="c">No records today</td></tr>'}</tbody><tfoot><tr><td colspan="2"><b>TOTAL</b></td><td class="c"><b>${tw.toFixed(1)}d</b></td><td class="c"><b>${to.toFixed(1)}h</b></td><td class="r"><b>${$(tb)}</b></td><td></td><td class="r"><b>${$(tc)}</b></td></tr></tfoot></table>
-    <div class="sigs"><div>Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>Checked By<div class="sigl">ហត្ថលេខា</div></div><div>Approved By<div class="sigl">ហត្ថលេខា</div></div></div></div>`;
+    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(S.user.name)}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">ហត្ថលេខា</div></div></div></div>`;
   show('pdfMod');
 }
+
+function openMergedPdf(){
+  const decs=getProjectDecisions(S.date);
+  let gDays=0,gOt=0,gBrw=0,gCost=0;
+  const ovRows=decs.map(d=>{
+    let pD=0,pO=0,pB=0,pC=0;
+    d.rows.forEach(l=>{const f=l.splitTo?.5:1;if(l.approvalStatus!=='Rejected'){pD+=l.work*f;pO+=l.ot*f;if(l.project===d.code)pB+=l.borrow;pC+=l.grossUsd*f;}});
+    if(d.status==='APPROVED'||d.status==='PARTIAL'){gDays+=pD;gOt+=pO;gBrw+=pB;gCost+=pC;}
+    const col=d.status==='APPROVED'?'#15803d':(d.status==='REJECTED'?'#dc2626':'#b45309');
+    return `<tr><td><b>${esc(d.name)}</b></td><td class="c" style="font-weight:800;color:${col};">${esc(d.status)}</td><td class="c">${pD.toFixed(1)}d</td><td class="c">${pO.toFixed(1)}h</td><td class="r">${$(pB)}</td><td class="r"><b>${$(pC)}</b></td></tr>`;
+  }).join('');
+
+  const sections=decs.map(d=>{
+    const col=d.status==='APPROVED'?'#15803d':(d.status==='REJECTED'?'#dc2626':'#b45309');
+    const trs=d.rows.map(l=>{
+      const f=l.splitTo?.5:1, isRej=l.approvalStatus==='Rejected';
+      return `<tr style="${isRej?'background:#fef2f2;color:#991b1b;':''}"><td><b>${esc(l.workerId)}</b></td><td>${esc(l.name)}</td><td class="c">${(l.work*f).toFixed(1)}</td><td class="c">${(l.ot*f).toFixed(1)}h</td><td class="r">${$(l.project===d.code?l.borrow:0)}</td><td class="c">${esc(l.approvalStatus)}</td><td class="r">${$(l.grossUsd*f)}</td></tr>`;
+    }).join('')||'<tr><td colspan="7" class="c" style="color:#64748b;">No records</td></tr>';
+    return `<div style="border-left:4px solid ${col};padding:4px 8px;background:#f8fafc;font-weight:800;margin-top:8px;color:${col};">${esc(d.name)} — ${esc(d.status)}</div>
+      <table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Work</th><th class="c">OT</th><th class="r">Brw</th><th class="c">Status</th><th class="r">Cost</th></tr></thead><tbody>${trs}</tbody></table>`;
+  }).join('');
+
+  document.getElementById('pdfModTitle').textContent=`SUM-ALL-${S.date}.pdf`;
+  document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">MERGED DAILY ATTENDANCE SUMMARY</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • សង្ខេបវត្តមានគ្រប់គម្រោង • ${S.date}</div></div><div class="a4-stamp">ALL PROJECTS<br>${S.date}</div></div>
+    <h2>១. PROJECT APPROVAL SUMMARY</h2>
+    <table class="xl"><thead><tr><th>Project</th><th class="c">Decision</th><th class="c">Days</th><th class="c">OT</th><th class="r">Brw</th><th class="r">Approved Cost</th></tr></thead><tbody>${ovRows}</tbody><tfoot><tr><td colspan="2"><b>TOTAL APPROVED</b></td><td class="c"><b>${gDays.toFixed(1)}d</b></td><td class="c"><b>${gOt.toFixed(1)}h</b></td><td class="r"><b>${$(gBrw)}</b></td><td class="r"><b>${$(gCost)}</b></td></tr></tfoot></table>
+    <h2>២. WORKER DETAILS BY PROJECT</h2>${sections}
+    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">Site Engineering Teams</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">ហត្ថលេខា</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">${esc(S.user.name)} • ${S.date}</div></div></div></div>`;
+  show('pdfMod');
+}
+
 function openPayPdf(bid){
   const b=S.payrollBatches.find(x=>x.batchId===bid)||S.payrollBatches[0];if(!b){toast('No batch');return;}
   if(b.pdfUrl){window.open(b.pdfUrl,'_blank');return;}
@@ -731,7 +1134,7 @@ function openPayPdf(bid){
   document.getElementById('pdfBody').innerHTML=`<div class="a4"><div class="a4-top"><div><b style="font-size:14px;">PAYROLL RELEASE SHEET (${esc(b.type)})</b><div style="color:#0f766e;font-weight:700;">${esc(S.company)} • ប័ណ្ណបើកប្រាក់ឈ្នួល • ${esc(b.project)}</div></div><div class="a4-stamp ${/Approved|PAID/.test(b.status)?'':'pend'}">${esc(b.status)}<br>${esc(b.approvedBy||'')}</div></div>
     <div style="background:#eff6ff;border:1px solid #1d4ed8;padding:8px;margin-bottom:8px;"><b>${esc(b.batchId)}</b> • ${b.periodStart} → ${b.periodEnd} • NET: <b>${$(b.netUsd)} (${khr(b.netKhr)})</b></div>
     <table class="xl"><thead><tr><th>ID</th><th>Name</th><th class="c">Days</th><th class="c">OT</th><th class="r">Gross</th><th class="r">Brw</th><th class="r">Net USD</th><th class="c">Worker Sign / ស្នាមមេដៃ</th></tr></thead><tbody>${wRows}</tbody></table>
-    <div class="sigs"><div>Disbursed By<div class="sigl">${esc(b.submittedBy)}</div></div><div>Approved By<div class="sigl">${esc(b.approvedBy||'Manager')}</div></div><div>Audited By<div class="sigl">${esc(b.verifyStatus||'Audit')}</div></div></div></div>`;
+    <div class="sigs"><div>អ្នករៀបចំ / Prepared By<div class="sigl">${esc(b.submittedBy||'Site Engineer')}</div></div><div>អ្នកត្រួតពិនិត្យ / Checked By<div class="sigl">${esc(b.verifyStatus||'ហត្ថលេខា / Audit')}</div></div><div>អ្នកអនុម័ត / Approved By<div class="sigl">${esc(b.approvedBy||'Manager')}</div></div></div></div>`;
   show('pdfMod');
 }
 function showSlip(i){
